@@ -1,5 +1,5 @@
 name: Actualización Semanal de Resultados (RFETM & FCTT)
-
+- run: python update_results.py
 on:
   schedule:
     - cron: '30 7 * * 1'
