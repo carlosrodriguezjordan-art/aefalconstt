@@ -9,7 +9,7 @@ correspondientes a la temporada 2026-2027 y actualiza limpiamente:
 
 No requiere Node.js ni pasos de compilación; mantiene la arquitectura 100% estática.
 """
-
+- run: python update_results.py
 from __future__ import annotations
 
 import datetime
