@@ -1,0 +1,2791 @@
+// public.js - Handlers for public pages
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    
+    if (navbar) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    }
+
+    // 2. Mobile Menu Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navLinksContainer = document.querySelector('.nav-links');
+
+    if (hamburger && navLinksContainer) {
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isActive = hamburger.classList.toggle('active');
+            navLinksContainer.classList.toggle('active');
+        });
+
+        const links = navLinksContainer.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinksContainer.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (navLinksContainer.classList.contains('active')) {
+                if (!navLinksContainer.contains(e.target) && !hamburger.contains(e.target)) {
+                    hamburger.classList.remove('active');
+                    navLinksContainer.classList.remove('active');
+                }
+            }
+        });
+    }
+
+    // 3. Active link highlight and Team Hash handling
+    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.nav-links a');
+    
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href');
+        if (href === currentPath) {
+            link.classList.add('active');
+        }
+    });
+
+    if (currentPath === 'teams.html' || currentPath.includes('teams.html')) {
+        const hash = window.location.hash.replace('#', '');
+        if (hash && typeof showLeagueFromSelect === 'function') {
+            const selector = document.getElementById('team-select');
+            if (selector && document.getElementById('league-' + hash)) {
+                selector.value = hash;
+                showLeagueFromSelect(hash);
+            }
+        }
+    }
+
+    window.addEventListener('hashchange', () => {
+        if (window.location.pathname.includes('teams.html')) {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && typeof showLeagueFromSelect === 'function') {
+                const selector = document.getElementById('team-select');
+                if (selector && document.getElementById('league-' + hash)) {
+                    selector.value = hash;
+                    showLeagueFromSelect(hash);
+                }
+            }
+        }
+    });
+
+    initI18n();
+
+    // 6. WhatsApp Floating Button
+    const waBtn = document.createElement('a');
+    waBtn.href = "https://wa.me/34620806458";
+    waBtn.classList.add('whatsapp-float');
+    waBtn.target = "_blank";
+    waBtn.innerHTML = `
+        <svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.1-16.4-14.6-27.4-32.7-30.6-38.2-3.2-5.6-.3-8.6 2.5-11.3 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.3 3.7-5.6 5.5-9.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.7 23.5 9.2 31.6 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+    `;
+    document.body.appendChild(waBtn);
+
+    // 7. Instagram Floating Button
+    const igBtn = document.createElement('a');
+    igBtn.href = "https://www.instagram.com/falconstt/?hl=es";
+    igBtn.classList.add('instagram-float');
+    igBtn.target = "_blank";
+    igBtn.innerHTML = `
+        <svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+            <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+        </svg>
+    `;
+    document.body.appendChild(igBtn);
+});
+
+const translations = {
+    'ca': {
+        'nav_home': 'Inici',
+        'nav_news': 'Notícies',
+        'nav_next': 'Pròxima Jornada',
+        'nav_balance': 'Balanç Jornada',
+        'balance_title': 'Balanç per <span class="text-primary">Jornada</span>',
+        'balance_subtitle': 'Resum global del club jornada a jornada: resultats dels 14 equips, jugadors amb ple de victòries, equips en ratxa i posicions d’ascens.',
+        'nav_coaches': 'Staff Tècnic',
+        'nav_activities': 'Activitats',
+        'nav_teams': 'Equips',
+        'nav_fctt_calendar': 'Calendari FCTT',
+        'nav_ppxtt': 'Tornejos PPXTT',
+        'nav_info': 'Informació',
+        'nav_installations': 'Instal·lacions',
+        'nav_login': 'Accés',
+        'nav_logout': 'Tancar Sessió',
+        'hero_title': '<span class="text-primary">Enforteix</span><br>La Teva Determinació',
+        'hero_p': "Uneix-te a la vibrant comunitat de l'AE Falcons de Sabadell. Gaudeix d'entrenamientos exclusius, les millors instal·lacions i un ambient immillorable per assolir el teu màxim nivell esportiu.",
+        'hero_btn_join': 'Unir-se / Provar',
+        'hero_btn_activities': 'Veure Activitats',
+        'values_title': 'Els Nostres <span class="text-primary">Valors</span>',
+        'val_comp_h3': 'Compromís',
+        'val_comp_p': "La nostra dedicació a l'esport i al club és total. Entrenem fort per superar els nostres límits diaris i assolir els objectius proposats.",
+        'val_resp_h3': 'Respecte',
+        'val_resp_p': "Fomentem la companyonia i el joc net dins i fora de les pistes. Som una família unida per la passió esportiva.",
+        'val_exc_h3': 'Excel·lència',
+        'val_exc_p': "Busquem la màxima qualitat en els nostres mètodes de formació, con entrenadors capacitats i una preparació molt competitiva.",
+        'news_section_title': 'Últimes <span class="text-primary">Notícies</span>',
+        'news_section_p': 'Informa’t de tutta l’actualitat de l’AE Falcons Sabadell.',
+        'read_more': 'Llegir més',
+        'footer_rights': '© 2026 Tots els drets reservats.',
+        'next_jornada_title': 'Pròxima <span class="text-primary">Jornada</span>',
+        'next_jornada_p': 'Consulta els detalls del pròxim encontre de tots els nostres equips.',
+        'next_match_status': 'Pròxim Partit / Estat',
+        'no_scheduled': 'No hi ha partits pendents programats.',
+        'local': 'Local',
+        'visitante': 'Visitant',
+        'pending': 'Pendent',
+        'venue_header': 'Seu / Rival',
+        'staff_title': 'El Nostre <span class="text-primary">Staff Tècnic</span>',
+        'staff_p': 'Coneix els professionals que guien, entrenen i preparem els nostres jugadors cada dia per assolir l’excel·lència.',
+        'role_director': 'Director Tècnic',
+        'role_head': 'Entrenador Principal',
+        'role_coach_player': 'Entrenador i Jugador',
+        'role_sparring': 'Cantera / Sparring',
+        'desc_carlos': 'Jugador de Primera divisió nacional masculina i director tècnic del club.',
+        'desc_rafael': 'Experiència internacional i nombroses medalles en Campionats d’Espanya.',
+        'role_sparring_only': 'Sparring',
+        'desc_nuria': 'Experiència en lligues nacionals i medalles en Campionats de Catalunya.',
+        'desc_josep': 'Jugador format a la cantera que actua com a sparring per a la millora de l’equip.',
+        'desc_marti': 'Jugador de la cantera i sparring habitual en la preparació de competicions.',
+        'activities_title': 'Pràctiques i <span class="text-primary">Activitats</span>',
+        'activities_p': 'Oferim programes adaptats a tots els nivells, des de qui tot just descobreix l’esport fins a competidors d’alt rendiment.',
+        'act_init_h3': 'Iniciació',
+        'act_init_p': 'Dissenyat per aprendre els fonaments tècnics essencials, la coordinació i les regles del joc en un ambient divertit i segur.',
+        'act_tec_h3': 'Tecnificació',
+        'act_tec_p': 'Perfeccionament tècnic i tàctic d’alta intensitat per a jugadors de competició.',
+        'act_adult_h3': 'Grup Adults',
+        'act_adult_p': 'Entrenament adaptat per a jugadors adults. Perfecte per mantenir-se en forma i gaudir de l’esport després de la jornada laboral.',
+        'act_free_h3': 'Ús Lliure de Sala',
+        'act_free_p': 'Gaudeix de les nostres instal·lacions lliurement per practicar saques, jugar partits amistosos amb companys o simplement divertir-te.',
+        'level_init': 'Nivell Iniciació',
+        'level_med': 'Nivell Mitjà / Alt',
+        'level_ages': 'Totes les edats',
+        'level_all': 'Tots els Nivells',
+        'schedule': 'Horaris',
+        'mon_thu': 'Dilluns a Dijous',
+        'mon_tue_thu': 'Dilluns, Dimarts i Dijous',
+        'friday': 'Divendres',
+        'info_title': 'Informació i <span class="text-primary">Quotes</span>',
+        'section_info_title': 'Informació i <span class="text-primary">Quotes</span>',
+        'section_info_p': 'Detalls sobre el club, quotes d’entrenament i contacte.',
+        'rates_title': "Opcions d'Entrenament – <span class='text-primary'>Quotes</span>",
+        'rates_p': 'Aquestes són les quotes per a la temporada 2025-2026.',
+        'col_quota': 'Tipus Quota',
+        'col_annual': 'Anualitat',
+        'col_payment': 'Fraccionament Pagament',
+        'col_monthly': 'Quota Mensual',
+        'col_obs': 'Observacions',
+        'type_federat': 'Federat',
+        'type_federat_fem': 'Federat Fem',
+        'type_extern': 'Extern',
+        'type_escola': 'Escola TT',
+        'type_escola_fem': 'Escola TT Fem',
+        'obs_federat': '1/2/3/4 dies setmana amb entrenador jugadors federats',
+        'obs_extern': "Jugadors d'altres clubs que venen a entrenar",
+        'obs_escola': '1/2/3/4 dies a la setmana amb entrenador sense federar',
+        'discounts_title': 'Descomptes Familiars',
+        'disc_10_cond': 'Mínim tres membres familiars "directes"',
+        'disc_10_desc': 'Apliquem un 10% a totes les quotes de la família',
+        'disc_15_cond': 'Mínim quatre membres familiars "directes"',
+        'disc_15_desc': 'Apliquem un 15% a totes les quotes de la família',
+        'payment_methods_title': 'Mètodes de Pagament',
+        'pay_method_card': 'Targeta (al club)',
+        'pay_method_transfer': 'Transferència Bancària',
+        'pay_method_cash': 'Efectiu (al club)',
+        'contact_title': 'Contacte',
+        'address_label': 'Adreça',
+        'email_label': 'Correu Electrònic',
+        'phone_label': 'Telèfon',
+        'form_send': 'Enviar Sol·licitud',
+        'form_name': 'Nom i Cognoms',
+        'form_age': 'Edat',
+        'form_email': 'Correu Electrònic',
+        'form_phone': 'Telèfon de Contacte',
+        'trial_title': 'Sol·licitar Prova Gratuïta',
+        'trial_p': 'Vine a provar un entrenament sense compromís i descobreix l’ambient del nostre club.',
+        'trial_alert': '¡Sol·licitud enviada correctament!',
+        'section_teams_title': 'Els Nostres <span class="text-primary">Equips</span> i Clasificacions',
+        'section_teams_p': 'Segueix el rendiment de tots els nostres equips en les seves respectives categories.',
+        'pos_header': 'Pos',
+        'team_header': 'Equip',
+        'ej_header': 'EJ',
+        'eg_header': 'EG',
+        'ep_header': 'EP',
+        'pf_header': 'PF',
+        'pc_header': 'PC',
+        'pts_header': 'Pts',
+        'official_source': '📄 Veure Font Oficial',
+        'results_calendar': 'Calendari i Resultats',
+        'inst_title': 'Les nostres <span class="text-primary">Instal·lacions</span>',
+        'inst_p': 'Vine a gaudir de la nostra sala d’entrenament totalment equipada.',
+        'inst_address': 'Adreça',
+        'inst_features': 'Equipament i serveis',
+        'inst_f1': 'Sala amb 12 taules professionals',
+        'inst_f1_masia': 'Sala amb 2 taules professionals',
+        'inst_f2': 'Terra de cautxú esportiu antilliscant',
+        'inst_f3': 'Vestidors i zona de descans',
+        'inst_f4': 'Sistema d’il·luminació LED d’alta resolució',
+        'ppxtt_title': 'Tornejos <span class="text-primary">PPXTT</span> i Opens',
+        'ppxtt_p': 'Participa en els tornejos populars i opens organitzats per l’AE Falcons Sabadell.',
+        'next_tournaments': 'Pròxims <span class="text-primary">Tornejos PPXTT</span>',
+        'april': 'd’Abril',
+        'ppxtt_desc_1': 'Competició popular oberta a tots els nivells.',
+        'ppxtt_desc_2': 'Jornada festiva de tennis de mesa popular.',
+        'ppxtt_desc_3': 'Competició puntuable per al rànquing PPXTT.',
+        'all_categories': '👥 Totes les categories',
+        'limit': 'Límit',
+        'places': 'places',
+        'want_join': 'Vols participar?',
+        'join_desc': 'Les inscripcions es realitzen directament a la nostra sala o contactant amb el club.',
+        'ppxtt_official_link': 'Inscripcions i Resultats (Web Oficial)',
+        'role_board': 'Junta Directiva',
+        'role_coach': 'Entrenador',
+        'role_player': 'Jugador',
+        'win_pct': '% Victòries',
+        'victories_label': 'Victòries',
+        'squad_title': 'Plantilla de l’Equip',
+        'played_short': 'PJ',
+        'won_short': 'PG',
+        'view_general': 'Vista General',
+        'manage_users': 'Gestionar Usuaris',
+        'attendance_nav': 'Assistència',
+        'nav_trials_dash': 'Proves Gratuïtes',
+        'global_chat': 'Xat Global',
+        'nav_teams_dash': 'Equips',
+        'nav_players_dash': 'Jugadors',
+        'nav_callups_dash': 'Convocatòries',
+        'nav_profile': 'Perfil',
+        'nav_u21_comps': 'Competicions U21',
+        'nav_calendar': 'Calendari',
+        'nav_my_callup': 'La meva Convocatòria',
+        'nav_availability': 'Disponibilitat',
+        'board_panel': 'Panell de Junta Directiva',
+        'users_registered': 'Usuaris Registrats',
+        'chat_messages': 'Missatges de Xat',
+        'manage_users_title': 'Gestió d\'Usuaris',
+        'system_users': 'Usuaris del Sistema',
+        'new_user': 'Nou Usuari',
+        'name_header': 'Nom',
+        'user_header': 'Usuari',
+        'role_header': 'Rol',
+        'actions_header': 'Accions',
+        'delete_btn': 'Eliminar',
+        'manage_teams_title': 'Gestió d\'Equips',
+        'next_match_dash': 'Pròxim Partit',
+        'away_loc': 'Fora',
+        'home_loc': 'Casa',
+        'no_players': 'No hi ha jugadors assignats.',
+        'more_info': 'Més informació',
+        'db_players': 'Base de Dades de Jugadors',
+        'gender_header': 'Gènere',
+        'age_header': 'Edat',
+        'category_header': 'Categoria',
+        'team_header_dash': 'Equip Principal',
+        'licenses_header': 'Llicències',
+        'edit_btn': 'Editar',
+        'mark_attendance': 'Marcar Assistència',
+        'save_attendance_btn': 'Guardar Assistència',
+        'save_draft_btn': 'Guardar Esborrany',
+        'attendance_finalized': 'Finalitzat',
+        'attendance_list_view': 'Llista de Sessions',
+        'attendance_monthly_view': 'Resum Mensual',
+        'attendance_closed_msg': 'Aquesta sessió ja està tancada.',
+        'editable_until': 'Editable fins a les',
+        'confirm_delete_attendance': 'Segur que vols eliminar aquesta sessió d\'assistència?',
+        'saturation_label': 'Saturació de Sala',
+        'attendance_max_info': 'Capacitat màxima recomanada: 20 jugadors.',
+        'avail_view_title': 'Convocatòries i Disponibilitat',
+        'selection_status': 'Estat de Selecció',
+        'avail_info_p': 'Gestiona la disponibilitat dels jugadors per a les pròximes jornades.',
+        'save_callup_btn': 'Guardar Convocatòria',
+        'selected': 'Seleccionat',
+        'avail_available': 'Disponible',
+        'avail_not_avail': 'No Disponible',
+        'avail_pending': 'Pendent',
+        'profile_title': 'El Meu Perfil',
+        'gender_label': 'Gènere',
+        'not_specified': 'No especificat',
+        'lic_esp': 'Llicència Espanya',
+        'lic_cat': 'Llicència Catalana',
+        'next_jornadas': 'Pròximes Jornades',
+        'calendar_p': 'Calendari d\'encontres per a la temporada actual.',
+        'jornada_header': 'Jornada',
+        'date_label': 'Data',
+        'rival_venue': 'Rival / Seu',
+        'location_header': 'Ubicació',
+        'no_jornadas': 'No hi ha jornades programades.',
+        'no_team': 'Sense Equip',
+        'you_are_called': '¡Estàs convocat!',
+        'you_are_not_called': 'No estàs convocat',
+        'no_callup_yet': 'La convocatòria encara no ha estat publicada.',
+        'confirm_avail_title': 'Confirmar Disponibilitat',
+        'no_pending_jornadas': 'No hi ha jornades pendents per confirmar.',
+        'your_avail': 'La teva Disponibilitat',
+        'avail_coach_p': 'Indica al teu entrenador si podràs assistir als pròxims partits.',
+        'confirm_my_avail_btn': 'Confirmar la meva Assistència',
+        'yes_btn': 'SÍ',
+        'no_btn': 'NO',
+        'trials_view_title': 'Solicituds de Prova',
+        'contacted': 'Contactat',
+        'no_trials': 'No hi ha sol·licituds de prova.',
+        'trial_form_delivered': 'Full lliurat',
+        'trial_form_filled': 'Inscripció feta',
+        'mark_contacted': 'Marcar com contactat',
+        'trials_info_box': 'Gestió d\'Inscripcions',
+        'total': 'Total',
+        'contact_header': 'Contacte',
+        'status_header': 'Estat',
+        'trial_contacted': 'Contactat',
+        'trial_first_day': '1r Dia',
+        'trial_second_day': '2n Dia',
+        'trial_form_collected': 'Recollit Full',
+        'trial_form_returned': 'Retornat Full',
+        'manage_news_title': 'Gestió de Notícies',
+        'new_article': 'Nova Notícia',
+        'news_date': 'Data de Publicació',
+        'news_title_es': 'Títol (ES)',
+        'news_title_ca': 'Títol (CA)',
+        'news_title_en': 'Títol (EN)',
+        'news_content_es': 'Contingut (ES)',
+        'news_content_ca': 'Contingut (CA)',
+        'news_content_en': 'Contingut (EN)',
+        'news_image_url': 'URL de la Imatge',
+        'save_news': 'Guardar Notícia',
+        'edit_news': 'Editar Notícia',
+        'pass_error_match': 'Les contrasenyes no coincideixen.',
+        'add_player_title': 'Afegir Nou Jugador',
+        'full_name_ph': 'Nom i Cognoms',
+        'phone_ph': 'Telèfon',
+        'user_ph': 'Nom d\'Usuari',
+        'email_ph': 'Correu Electrònic',
+        'pass_ph': 'Contrasenya',
+        'pass_ph_verify': 'Verificar Contrasenya',
+        'birth_label': 'Data de Naixement',
+        'select_ph': 'Seleccionar...',
+        'team_female_senior': 'Equip Femení (si escau)',
+        'team_veteran': 'Equip Veterans (si escau)',
+        'wood_ph': 'Fusta',
+        'rubber_f': 'Goma Dreta',
+        'rubber_b': 'Goma Revés',
+        'cancel_btn': 'Cancel·lar',
+        'create_btn': 'Crear Usuari',
+        'edit_form_title': 'Editar Fitxa del Jugador',
+        'save_btn': 'Guardar Canvis',
+        'convocation': 'Convocatòria',
+        'back_to_comps': 'Tornar a Competicions',
+        'comp_promesas': 'Circuit Promeses',
+        'comp_cat': 'Campionat de Catalunya',
+        'comp_open': 'Open Catalunya',
+        'comp_esp': 'Campionat d\'Espanya',
+        'comp_details_btn': 'Veure Detalls',
+        'no_comps_assigned': 'No se t\'ha assignat cap competició extra.',
+        'comp_promesas_desc': 'Circuit de competició per a joves jugadors de toda Catalunya.',
+        'comp_esp_desc': 'La competició més important a nivell nacional.',
+        'comp_esp_dates': 'Juny 2026',
+        'comp_esp_location': 'Sede TBD',
+        'comp_esp_cats': 'Totes les categories edat',
+        'cat_benj': 'Benjamí',
+        'cat_ben1': 'BEN1',
+        'cat_ben2': 'BEN2',
+        'cat_alev': 'Aleví',
+        'cat_ale1': 'ALE1',
+        'cat_ale2': 'ALE2',
+        'cat_inf': 'Infantil',
+        'cat_inf1': 'INF1',
+        'cat_inf2': 'INF2',
+        'cat_cad': 'Cadet',
+        'cat_cad1': 'CAD1',
+        'cat_cad2': 'CAD2',
+        'cat_juv': 'Juvenil',
+        'cat_juv1': 'JUV1',
+        'cat_juv2': 'JUV2',
+        'cat_sub21': 'Sub-21',
+        'cat_s21_1': 'S21-1',
+        'cat_s21_2': 'S21-2',
+        'cat_s21_3': 'S21-3',
+        'cat_senior': 'Senior',
+        'cat_vet40': 'Veterà +40',
+        'cat_vet50': 'Veterà +50',
+        'cat_vet60': 'Veterà +60',
+        'cat_vet70': 'Veterà +70',
+        'boy': 'Noi',
+        'girl': 'Noia',
+        'cat_boy': 'Noi',
+        'cat_girl': 'Noia',
+        'cat_boys': 'Nois',
+        'cat_girls': 'Noies',
+        'Primera Nacional Masculina': 'Primera Nacional Masculina',
+        'Tercera Nacional Masculina': 'Tercera Nacional Masculina',
+        'División de Honor Femenina': 'Divisió d\'Honor Femenina',
+        'Primera Nacional Femenina': 'Primera Nacional Femenina',
+        'Preferente': 'Preferent',
+        '2ª A "A"': '2a A "A"',
+        '2ª A "B"': '2a A "B"',
+        '2ª B': '2a B',
+        '3ª A "A"': '3a A "A"',
+        '3ª A "B"': '3a A "B"',
+        'Primera Comarcal': 'Primera Comarcal',
+        'Segunda Comarcal': 'Segona Comarcal',
+        '3ª B de Veteranos': '3a B de Veterans',
+        '4ª C de Veteranos': '4a C de Veterans',
+        'Sin Equipo': 'Sense Equip',
+        'Escuela': 'Escola',
+        'global_chat_title': 'Comunitat AE Falcons',
+        'from_msg': 'De',
+        'send_notice': 'Enviar Avís o Missatge',
+        'type_msg': 'Escriu el teu missatge aquí...',
+        'post_btn': 'Publicar Missatge',
+        'next_match_dash': 'PROPERA JORNADA',
+        'home_loc': 'Local',
+        'away_loc': 'Fora',
+        'read_only_chat': 'Pots llegir els avisos dels entrenadors i la junta.',
+        'msg_history': 'Historial de Missatges',
+        'no_msgs': 'No hi ha missatges al xat.',
+        'shift_header': 'Torn',
+        'attendees_header': 'Assistents',
+        'saturation_header': 'Saturació (màx 20)',
+        'players_header': 'Jugadors',
+        'no_attendance_records': 'No hi ha registres d\'assistència',
+        'attendance_day_warning': 'Solament es permet assistència de Dilluns a Dijous.',
+        'attendance_day_warning_alert': 'Solament es permet registrar assistència de Dilluns a Dijous.',
+        'msg_posted_alert': 'Missatge publicat.',
+        'user_deleted_alert': 'Usuari eliminat.',
+        'user_created_alert': 'Usuari creat.',
+        'firebase_error': 'Error de Firebase',
+        'avail_confirmed_alert': 'Disponibilitat confirmada per a les pròximes jornades.',
+        'profile_updated_alert': 'Fitxa actualitzada.',
+        'confirm_delete_trial': 'Vols eliminar aquesta sol·licitud?',
+        'news_saved_alert': 'Notícia guardada amb èxit',
+        'loading_data': 'Carregant dades globals...',
+        'none': 'Cap',
+        'conv_regular': 'Titular',
+        'conv_reserve': 'Reserva',
+        'callup_success': 'Convocatòria guardada amb èxit.',
+        'nav_callups_summary': 'Resum Convocatòries',
+        'callups_summary_title': 'Resum Global de Convocatòries',
+        'export_callups': 'Exportar Convocatòries PDF',
+        'nav_stats': 'Estadístiques',
+        'team_results_title': 'Classificacions i Resultats',
+        'search_placeholder': 'Cercar jugador...'
+    },
+    'es': {
+        'nav_home': 'Inicio',
+        'nav_news': 'Noticias',
+        'nav_next': 'Próxima Jornada',
+        'nav_balance': 'Balance Jornada',
+        'balance_title': 'Balance por <span class="text-primary">Jornada</span>',
+        'balance_subtitle': 'Resumen global del club jornada a jornada: resultados de los 14 equipos, jugadores con pleno de victorias, equipos en racha y posiciones de ascenso.',
+        'nav_coaches': 'Staff Técnico',
+        'nav_activities': 'Actividades',
+        'nav_teams': 'Equipos',
+        'nav_fctt_calendar': 'Calendario FCTT',
+        'nav_ppxtt': 'PPXTT',
+        'nav_info': 'Información',
+        'nav_installations': 'Instalaciones',
+        'nav_login': 'Login',
+        'nav_logout': 'Cerrar Sesión',
+        'hero_title': '<span class="text-primary">Fortalece</span><br>Tu Determinación',
+        'hero_p': 'Únete a la vibrante comunidad del AE Falcons de Sabadell. Disfruta de entrenamientos exclusivos, las mejores instalaciones y un ambiente inmejorable para alcanzar tu máximo nivel deportivo.',
+        'hero_btn_join': 'Unirse / Probar',
+        'hero_btn_activities': 'Ver Actividades',
+        'values_title': 'Nuestros <span class="text-primary">Valores</span>',
+        'val_comp_h3': 'Compromiso',
+        'val_comp_p': 'Nuestra dedicación al deporte y al club es total. Entrenamos duro para superar nuestros límites diarios y alcanzar los objetivos propuestos.',
+        'val_resp_h3': 'Respeto',
+        'val_resp_p': 'Fomentamos el compañerismo y el juego limpio dentro y fuera de las pistas. Somos una familia unida por la pasión deportiva.',
+        'val_exc_h3': 'Excelencia',
+        'val_exc_p': 'Buscamos la máxima calidad en nuestros métodos de formación, con entrenadores capacitados y una preparación muy competitiva.',
+        'news_section_title': 'Últimas <span class="text-primary">Noticias</span>',
+        'news_section_p': 'Infórmate de toda la actualidad del AE Falcons Sabadell.',
+        'read_more': 'Leer más',
+        'footer_rights': '© 2026 Todos los derechos reservados.',
+        'next_jornada_title': 'Próxima <span class="text-primary">Jornada</span>',
+        'next_jornada_p': 'Consulta los detalles del próximo encuentro de todos nuestros equipos.',
+        'next_match_status': 'Próximo Partido / Estado',
+        'no_scheduled': 'No hay partidos pendientes programados.',
+        'local': 'Local',
+        'visitante': 'Visitante',
+        'pending': 'Pendiente',
+        'venue_header': 'Sede / Rival',
+        'staff_title': 'Nuestro <span class="text-primary">Staff Técnico</span>',
+        'staff_p': 'Conoce a los profesionales que guían, entrenan y preparan a nuestros jugadores cada día para alcanzar la excelencia.',
+        'role_director': 'Director Técnico',
+        'role_head': 'Entrenador Principal',
+        'role_coach_player': 'Entrenador y Jugador',
+        'role_sparring': 'Cantera / Sparring',
+        'desc_carlos': 'Jugador de Primera división nacional masculina y director técnico del club.',
+        'desc_rafael': 'Experiencia internacional y numerosas medallas en Campeonatos de España.',
+        'role_sparring_only': 'Sparring',
+        'desc_nuria': 'Experiencia en ligas nacionales y medallas en Campeonatos de Cataluña.',
+        'desc_josep': 'Jugador formado en la cantera que actúa como sparring para la mejora del equipo.',
+        'desc_marti': 'Jugador de la cantera y sparring habitual en la preparación de competiciones.',
+        'activities_title': 'Prácticas y <span class="text-primary">Actividades</span>',
+        'activities_p': 'Ofrecemos programas adaptados a todos los niveles, desde quienes recién descubren el deporte hasta competidores de alto rendimiento.',
+        'act_init_h3': 'Iniciación',
+        'act_init_p': 'Diseñado para aprender los fundamentos técnicos esenciales, la coordinación y las reglas del juego en un ambiente divertido y seguro.',
+        'act_tec_h3': 'Tecnificación',
+        'act_tec_p': 'Perfeccionamiento técnico y táctico de alta intensidad para jugadores de competición.',
+        'act_adult_h3': 'Grupo Adultos',
+        'act_adult_p': 'Entrenamiento adaptado para jugadores adultos. Perfecto para mantenerse en forma y disfrutar del deporte tras la jornada laborar.',
+        'act_free_h3': 'Uso Libre de Sala',
+        'act_free_p': 'Disfruta de nuestras instalaciones libremente para practicar saques, jugar partidos amistosos con compañeros o simplemente divertirte.',
+        'level_init': 'Nivel Iniciación',
+        'level_med': 'Nivel Medio / Alto',
+        'level_ages': 'Todas las edades',
+        'level_all': 'Todos los Niveles',
+        'schedule': 'Horarios',
+        'mon_thu': 'Lunes a Jueves',
+        'mon_tue_thu': 'Lunes, Martes y Jueves',
+        'friday': 'Viernes',
+        'info_title': 'Información y <span class="text-primary">Cuotas</span>',
+        'section_info_title': 'Información y <span class="text-primary">Cuotas</span>',
+        'section_info_p': 'Detalles sobre el club, cuotas de entrenamiento y contacto.',
+        'rates_title': "Opciones de Entrenamiento – <span class='text-primary'>Cuotas</span>",
+        'rates_p': 'Estas son las cuotas para la temporada 2025-2026.',
+        'col_quota': 'Tipo Quota',
+        'col_annual': 'Anualidad',
+        'col_payment': 'Fraccionamiento Pago',
+        'col_monthly': 'Cuota Mensual',
+        'col_obs': 'Observaciones',
+        'type_federat': 'Federado',
+        'type_federat_fem': 'Federado Fem',
+        'type_extern': 'Externo',
+        'type_escola': 'Escuela TT',
+        'type_escola_fem': 'Escuela TT Fem',
+        'obs_federat': '1/2/3/4 días semana con entrenador jugadores federados',
+        'obs_extern': 'Jugadores de otros clubes que vienen a entrenar',
+        'obs_escola': '1/2/3/4 días a la semana con entrenador sin federar',
+        'discounts_title': 'Descuentos Familiares',
+        'disc_10_cond': 'Mínim tres miembros familiares "directos"',
+        'disc_10_desc': 'Aplicamos un 10% a todas las cuotas de la familia',
+        'disc_15_cond': 'Mínimo cuatro miembros familiares "directos"',
+        'disc_15_desc': 'Aplicamos un 15% a todas las cuotas de la familia',
+        'payment_methods_title': 'Métodos de Pago',
+        'pay_method_card': 'Tarjeta (en el club)',
+        'pay_method_transfer': 'Transferencia Bancaria',
+        'pay_method_cash': 'Efectivo (en el club)',
+        'contact_title': 'Contacto',
+        'address_label': 'Dirección',
+        'email_label': 'Correo Electrónico',
+        'phone_label': 'Teléfono',
+        'form_send': 'Enviar Solicitud',
+        'form_name': 'Nombre y Apellidos',
+        'form_age': 'Edad',
+        'form_email': 'Correo Electrónico',
+        'form_phone': 'Teléfono de Contacte',
+        'trial_title': 'Solicitar Prueba Gratuita',
+        'trial_p': 'Ven a probar un entrenamiento sin compromiso y descubre el ambiente de nuestro club.',
+        'trial_alert': '¡Solicitud enviada correctamente!',
+        'section_teams_title': 'Nuestros <span class="text-primary">Equipos</span> y Clasificaciones',
+        'section_teams_p': 'Sigue el rendimiento de todos nuestros equipos en sus respectivas categorías.',
+        'pos_header': 'Pos',
+        'team_header': 'Equipo',
+        'ej_header': 'EJ',
+        'eg_header': 'EG',
+        'ep_header': 'EP',
+        'pf_header': 'PF',
+        'pc_header': 'PC',
+        'pts_header': 'Pts',
+        'official_source': '📄 Ver Fuente Oficial',
+        'results_calendar': 'Calendario y Resultados',
+        'inst_title': 'Nuestras <span class="text-primary">Instalaciones</span>',
+        'inst_p': 'Ven a disfrutar de nuestra sala de entrenamiento totalmente equipada.',
+        'inst_address': 'Dirección',
+        'inst_features': 'Equipamiento y servicios',
+        'inst_f1': 'Sala con 12 mesas profesionales',
+        'inst_f1_masia': 'Sala con 2 mesas profesionales',
+        'inst_f2': 'Suelo de caucho deportivo antideslizante',
+        'inst_f3': 'Vestuarios y zona de descanso',
+        'inst_f4': 'Sistema de iluminación LED de alta resolución',
+        'ppxtt_title': 'Torneos <span class="text-primary">PPXTT</span> y Opens',
+        'ppxtt_p': 'Participa en los torneos populares y opens organizados por el AE Falcons Sabadell.',
+        'next_tournaments': 'Próximos <span class="text-primary">Torneos PPXTT</span>',
+        'april': 'de Abril',
+        'ppxtt_desc_1': 'Competición popular abierta a todos los niveles.',
+        'ppxtt_desc_2': 'Jornada festiva de tenis de mesa popular.',
+        'ppxtt_desc_3': 'Competición puntuable para el ranking PPXTT.',
+        'all_categories': '👥 Todas las categorías',
+        'limit': 'Límite',
+        'places': 'plazas',
+        'want_join': '¿Quieres participar?',
+        'join_desc': 'Las inscripciones se realizan directamente en nuestra sala o contactando con el club.',
+        'ppxtt_official_link': 'Inscripciones y Resultados (Web Oficial)',
+        'role_board': 'Junta Directiva',
+        'role_coach': 'Entrenador',
+        'role_player': 'Jugador',
+        'win_pct': '% Victorias',
+        'victories_label': 'Victorias',
+        'squad_title': 'Plantilla del Equipo',
+        'played_short': 'PJ',
+        'won_short': 'PG',
+        'view_general': 'Vista General',
+        'manage_users': 'Gestionar Usuarios',
+        'attendance_nav': 'Asistencia',
+        'nav_trials_dash': 'Pruebas Gratuitas',
+        'global_chat': 'Chat Global',
+        'nav_teams_dash': 'Equipos',
+        'nav_players_dash': 'Jugadores',
+        'nav_callups_dash': 'Convocatorias',
+        'nav_profile': 'Perfil',
+        'nav_u21_comps': 'Competiciones U21',
+        'nav_calendar': 'Calendario',
+        'nav_my_callup': 'Mi Convocatoria',
+        'nav_availability': 'Disponibilidad',
+        'board_panel': 'Panel de Junta Directiva',
+        'users_registered': 'Usuarios Registrados',
+        'chat_messages': 'Mensajes de Chat',
+        'manage_users_title': 'Gestión de Usuarios',
+        'system_users': 'Usuarios del Sistema',
+        'new_user': 'Nuevo Usuario',
+        'name_header': 'Nombre',
+        'user_header': 'Usuario',
+        'role_header': 'Rol',
+        'actions_header': 'Acciones',
+        'delete_btn': 'Eliminar',
+        'manage_teams_title': 'Gestión de Equipos',
+        'next_match_dash': 'Próximo Partido',
+        'away_loc': 'Fuera',
+        'home_loc': 'Casa',
+        'no_players': 'No hay jugadores asignados.',
+        'more_info': 'Más información',
+        'db_players': 'Base de Datos de Jugadores',
+        'gender_header': 'Género',
+        'age_header': 'Edad',
+        'category_header': 'Categoría',
+        'team_header_dash': 'Equipo Principal',
+        'licenses_header': 'Licencias',
+        'edit_btn': 'Editar',
+        'mark_attendance': 'Marcar Asistencia',
+        'save_attendance_btn': 'Guardar Asistencia',
+        'save_draft_btn': 'Guardar Borrador',
+        'attendance_finalized': 'Finalizado',
+        'attendance_list_view': 'Lista de Sesiones',
+        'attendance_monthly_view': 'Resumen Mensual',
+        'attendance_closed_msg': 'Esta sesión ya está cerrada.',
+        'editable_until': 'Editable hasta las',
+        'confirm_delete_attendance': '¿Seguro que quieres eliminar esta sesión de asistencia?',
+        'saturation_label': 'Saturación de Sala',
+        'attendance_max_info': 'Capacidad máxima recomendada: 20 jugadores.',
+        'avail_view_title': 'Convocatorias y Disponibilidad',
+        'selection_status': 'Estado de Selección',
+        'avail_info_p': 'Gestiona la disponibilidad de los jugadores para las próximas jornadas.',
+        'save_callup_btn': 'Guardar Convocatoria',
+        'selected': 'Seleccionado',
+        'avail_available': 'Disponible',
+        'avail_not_avail': 'No Disponible',
+        'avail_pending': 'Pendiente',
+        'profile_title': 'Mi Perfil',
+        'gender_label': 'Género',
+        'not_specified': 'No especificado',
+        'lic_esp': 'Licencia España',
+        'lic_cat': 'Licencia Catalana',
+        'next_jornadas': 'Próximas Jornadas',
+        'calendar_p': 'Calendario de encuentros para la temporada actual.',
+        'jornada_header': 'Jornada',
+        'date_label': 'Fecha',
+        'rival_venue': 'Rival / Sede',
+        'location_header': 'Ubicación',
+        'no_jornadas': 'No hay jornadas programadas.',
+        'no_team': 'Sin Equipo',
+        'you_are_called': '¡Estás convocado!',
+        'you_are_not_called': 'No estás convocado',
+        'no_callup_yet': 'La convocatoria aún no ha sido publicada.',
+        'confirm_avail_title': 'Confirmar Disponibilidad',
+        'no_pending_jornadas': 'No hay jornadas pendientes por confirmar.',
+        'your_avail': 'Tu Disponibilidad',
+        'avail_coach_p': 'Indica a tu entrenador si podrás asistir a los próximos partidos.',
+        'confirm_my_avail_btn': 'Confirmar mi Asistencia',
+        'yes_btn': 'SÍ',
+        'no_btn': 'NO',
+        'trials_view_title': 'Solicitudes de Prueba',
+        'contacted': 'Contactado',
+        'no_trials': 'No hay solicitudes de prueba.',
+        'trial_form_delivered': 'Hoja entregada',
+        'trial_form_filled': 'Inscripción hecha',
+        'mark_contacted': 'Marcar como contactado',
+        'trials_info_box': 'Gestión de Inscripciones',
+        'total': 'Total',
+        'contact_header': 'Contacto',
+        'status_header': 'Estado',
+        'trial_contacted': 'Contactado',
+        'trial_first_day': '1er Día',
+        'trial_second_day': '2º Día',
+        'trial_form_collected': 'Recogido Hoja',
+        'trial_form_returned': 'Devuelto Hoja',
+        'manage_news_title': 'Gestión de Noticias',
+        'new_article': 'Nuevo Artículo',
+        'news_date': 'Fecha de Publicación',
+        'news_title_es': 'Título (ES)',
+        'news_title_ca': 'Título (CA)',
+        'news_title_en': 'Título (EN)',
+        'news_content_es': 'Contenido (ES)',
+        'news_content_ca': 'Contenido (CA)',
+        'news_content_en': 'Contenido (EN)',
+        'news_image_url': 'URL de la Imagen',
+        'save_news': 'Guardar Noticia',
+        'edit_news': 'Editar Noticia',
+        'pass_error_match': 'Las contraseñas no coinciden.',
+        'add_player_title': 'Añadir Nuevo Jugador',
+        'full_name_ph': 'Nombre y Apellidos',
+        'phone_ph': 'Teléfono',
+        'user_ph': 'Nombre de Usuario',
+        'email_ph': 'Correo Electrónico',
+        'pass_ph': 'Contraseña',
+        'pass_ph_verify': 'Verificar Contraseña',
+        'birth_label': 'Fecha de Nacimiento',
+        'select_ph': 'Seleccionar...',
+        'team_female_senior': 'Equipo Femenino (si procede)',
+        'team_veteran': 'Equipo Veterano (si procede)',
+        'wood_ph': 'Madera',
+        'rubber_f': 'Goma Derecha',
+        'rubber_b': 'Goma Revés',
+        'cancel_btn': 'Cancelar',
+        'create_btn': 'Crear Usuario',
+        'edit_form_title': 'Editar Ficha del Jugador',
+        'save_btn': 'Guardar Cambios',
+        'convocation': 'Convocatoria',
+        'back_to_comps': 'Volver a Competiciones',
+        'comp_promesas': 'Circuito Promesas',
+        'comp_cat': 'Campeonato de Cataluña',
+        'comp_open': 'Open Cataluña',
+        'comp_esp': 'Campeonato de España',
+        'comp_details_btn': 'Ver Detalles',
+        'no_comps_assigned': 'No se te ha asignado ninguna competición extra.',
+        'comp_promesas_desc': 'Circuito de competición para jóvenes jugadores de toda Cataluña.',
+        'comp_esp_desc': 'La competición más importante a nivel nacional.',
+        'comp_esp_dates': 'Junio 2026',
+        'comp_esp_location': 'Sede TBD',
+        'comp_esp_cats': 'Todas las categorías edad',
+        'cat_benj': 'Benjamín',
+        'cat_ben1': 'BEN1',
+        'cat_ben2': 'BEN2',
+        'cat_alev': 'Alevín',
+        'cat_ale1': 'ALE1',
+        'cat_ale2': 'ALE2',
+        'cat_inf': 'Infantil',
+        'cat_inf1': 'INF1',
+        'cat_inf2': 'INF2',
+        'cat_cad': 'Cadete',
+        'cat_cad1': 'CAD1',
+        'cat_cad2': 'CAD2',
+        'cat_juv': 'Juvenil',
+        'cat_juv1': 'JUV1',
+        'cat_juv2': 'JUV2',
+        'cat_sub21': 'Sub-21',
+        'cat_s21_1': 'S21-1',
+        'cat_s21_2': 'S21-2',
+        'cat_s21_3': 'S21-3',
+        'cat_senior': 'Senior',
+        'cat_vet40': 'Veterano +40',
+        'cat_vet50': 'Veterano +50',
+        'cat_vet60': 'Veterano +60',
+        'cat_vet70': 'Veterano +70',
+        'boy': 'Chico',
+        'girl': 'Chica',
+        'cat_boy': 'Chico',
+        'cat_girl': 'Chica',
+        'cat_boys': 'Chicos',
+        'cat_girls': 'Chicas',
+        'Primera Nacional Masculina': 'Primera Nacional Masculina',
+        'Tercera Nacional Masculina': 'Tercera Nacional Masculina',
+        'División de Honor Femenina': 'División de Honor Femenina',
+        'Primera Nacional Femenina': 'Primera Nacional Femenina',
+        'Preferente': 'Preferente',
+        '2ª A "A"': '2ª A "A"',
+        '2ª A "B"': '2ª A "B"',
+        '2ª B': '2ª B',
+        '3ª A "A"': '3ª A "A"',
+        '3ª A "B"': '3ª A "B"',
+        'Primera Comarcal': 'Primera Comarcal',
+        'Segunda Comarcal': 'Segunda Comarcal',
+        '3ª B de Veteranos': '3ª B de Veteranos',
+        '4ª C de Veteranos': '4ª C de Veteranos',
+        'Sin Equipo': 'Sin Equipo',
+        'Escuela': 'Escuela',
+        'global_chat_title': 'Comunidad AE Falcons',
+        'from_msg': 'De',
+        'send_notice': 'Enviar Aviso o Mensaje',
+        'type_msg': 'Escribe tu mensaje aquí...',
+        'post_btn': 'Publicar Mensaje',
+        'next_match_dash': 'PRÓXIMA JORNADA',
+        'home_loc': 'Local',
+        'away_loc': 'Fuera',
+        'read_only_chat': 'Puedes leer los avisos de los entrenadores y la junta.',
+        'msg_history': 'Historial de Mensajes',
+        'no_msgs': 'No hay mensajes en el chat.',
+        'shift_header': 'Turno',
+        'attendees_header': 'Asistentes',
+        'saturation_header': 'Saturación (máx 20)',
+        'players_header': 'Jugadores',
+        'no_attendance_records': 'No hay registros de asistencia',
+        'attendance_day_warning': 'Solo se permite asistencia de Lunes a Jueves.',
+        'attendance_day_warning_alert': 'Solo se permite registrar asistencia de Lunes a Jueves.',
+        'msg_posted_alert': 'Mensaje publicado.',
+        'user_deleted_alert': 'Usuario eliminado.',
+        'user_created_alert': 'Usuario creado.',
+        'firebase_error': 'Error de Firebase',
+        'avail_confirmed_alert': 'Disponibilidad confirmada para tus próximas jornadas.',
+        'profile_updated_alert': 'Ficha actualizada.',
+        'confirm_delete_trial': '¿Eliminar esta solicitud?',
+        'news_saved_alert': 'Noticia guardada con éxito',
+        'loading_data': 'Cargando datos globales...',
+        'none': 'Ninguno',
+        'conv_regular': 'Titular',
+        'conv_reserve': 'Reserva',
+        'callup_success': 'Convocatoria guardada con éxito.',
+        'nav_callups_summary': 'Resumen Convocatorias',
+        'callups_summary_title': 'Resumen Global de Convocatorias',
+        'export_callups': 'Exportar Convocatorias PDF',
+        'nav_stats': 'Estadísticas',
+        'team_results_title': 'Clasificaciones y Resultados',
+        'search_placeholder': 'Buscar jugador...'
+    },
+    'en': {
+        'nav_home': 'Home',
+        'nav_news': 'News',
+        'nav_next': 'Next Matchday',
+        'nav_balance': 'Round Summary',
+        'balance_title': 'Matchday <span class="text-primary">Summary</span>',
+        'balance_subtitle': 'Club-wide round overview: results across all 14 teams, undefeated 2-point players, winning streaks, and promotion-zone standings.',
+        'nav_coaches': 'Technical Staff',
+        'nav_activities': 'Activities',
+        'nav_teams': 'Teams',
+        'nav_fctt_calendar': 'FCTT Calendar',
+        'nav_ppxtt': 'PPXTT',
+        'nav_info': 'Information',
+        'nav_installations': 'Facilities',
+        'nav_login': 'Login',
+        'nav_logout': 'Logout',
+        'hero_title': '<span class="text-primary">Strengthen</span><br>Your Determination',
+        'hero_p': 'Join the vibrant community of AE Falcons de Sabadell. Enjoy exclusive training, the best facilities and an unbeatable atmosphere to reach your maximum sports level.',
+        'hero_btn_join': 'Join / Try',
+        'hero_btn_activities': 'View Activities',
+        'values_title': 'Our <span class="text-primary">Values</span>',
+        'val_comp_h3': 'Commitment',
+        'val_comp_p': 'Our dedication to the sport and the club is total. We train hard to exceed our daily limits and achieve our goals.',
+        'val_resp_h3': 'Respect',
+        'val_resp_p': 'We foster companionship and fair play on and off the courts. We are a family united by sporting passion.',
+        'val_exc_h3': 'Excellence',
+        'val_exc_p': 'We seek maximum quality in our training methods, with qualified coaches and very competitive preparation.',
+        'news_section_title': 'Latest <span class="text-primary">News</span>',
+        'news_section_p': 'Keep up to date with all the latest news from AE Falcons Sabadell.',
+        'read_more': 'Read more',
+        'footer_rights': '© 2026 All rights reserved.',
+        'next_jornada_title': 'Next <span class="text-primary">Jornada</span>',
+        'next_jornada_p': 'Check the details of the next match of all our teams.',
+        'next_match_status': 'Next Match / Status',
+        'no_scheduled': 'No pending matches scheduled.',
+        'local': 'Home',
+        'visitante': 'Away',
+        'pending': 'Pending',
+        'venue_header': 'Venue / Rival',
+        'staff_title': 'Our <span class="text-primary">Technical Staff</span>',
+        'staff_p': 'Meet the professionals who guide, train and prepare our players every day to achieve excellence.',
+        'role_director': 'Technical Director',
+        'role_head': 'Head Coach',
+        'role_coach_player': 'Coach and Player',
+        'role_sparring': 'Academy / Sparring',
+        'desc_carlos': 'National first division player and technical director of the club.',
+        'desc_rafael': 'International experience and numerous medals in Spanish Championships.',
+        'role_sparring_only': 'Sparring',
+        'desc_nuria': 'Experience in national leagues and medals in Catalan Championships.',
+        'desc_josep': 'Player formed in the academy who acts as a sparring for team improvement.',
+        'desc_marti': 'Academy player and regular sparring partner in competition prep.',
+        'activities_title': 'Practice and <span class="text-primary">Activities</span>',
+        'activities_p': 'We offer programs adapted to all levels, from those just discovering the sport to high-performance competitors.',
+        'act_init_h3': 'Beginners',
+        'act_init_p': 'Designed to learn the essential technical fundamentals, coordination and rules of the game in a fun and safe environment.',
+        'act_tec_h3': 'Technification',
+        'act_tec_p': 'High intensity technical and tactical improvement for competitive players.',
+        'act_adult_h3': 'Adults Group',
+        'act_adult_p': 'Adapted training for adult players. Perfect for staying in shape and enjoying the sport after the workday.',
+        'act_free_h3': 'Free Hall Use',
+        'act_free_p': 'Enjoy our facilities freely to practice serves, play friendly matches with teammates or just have fun.',
+        'level_init': 'Beginner Level',
+        'level_med': 'Intermediate / High Level',
+        'level_ages': 'All ages',
+        'level_all': 'All Levels',
+        'schedule': 'Schedules',
+        'mon_thu': 'Monday to Thursday',
+        'mon_tue_thu': 'Monday, Tuesday and Thursday',
+        'friday': 'Friday',
+        'info_title': 'Information and <span class="text-primary">Fees</span>',
+        'section_info_title': 'Information and <span class="text-primary">Fees</span>',
+        'section_info_p': 'Details about the club, training fees and contact information.',
+        'rates_title': "Training Options – <span class='text-primary'>Fees</span>",
+        'rates_p': 'These are the fees for the 2025-2026 season.',
+        'col_quota': 'Fee Type',
+        'col_annual': 'Annual Total',
+        'col_payment': 'Instalments',
+        'col_monthly': 'Monthly Fee',
+        'col_obs': 'Remarks',
+        'type_federat': 'Federated',
+        'type_federat_fem': 'Federated Women',
+        'type_extern': 'External',
+        'type_escola': 'Academy',
+        'type_escola_fem': 'Academy Women',
+        'obs_federat': '1/2/3/4 days per week with coach (federated players)',
+        'obs_extern': 'Players from other clubs who come to train',
+        'obs_escola': '1/2/3/4 days per week with coach (non-federated)',
+        'discounts_title': 'Family Discounts',
+        'disc_10_cond': 'At least three "direct" family members',
+        'disc_10_desc': '10% discount applied to all family fees',
+        'disc_15_cond': 'At least four "direct" family members',
+        'disc_15_desc': '15% discount applied to all family fees',
+        'payment_methods_title': 'Payment Methods',
+        'pay_method_card': 'Card (at the club)',
+        'pay_method_transfer': 'Bank Transfer',
+        'pay_method_cash': 'Cash (at the club)',
+        'contact_title': 'Contact',
+        'address_label': 'Address',
+        'email_label': 'Email Address',
+        'phone_label': 'Phone',
+        'form_send': 'Send Request',
+        'form_name': 'Full Name',
+        'form_age': 'Age',
+        'form_email': 'Email Address',
+        'form_phone': 'Phone Number',
+        'trial_title': 'Request Free Trial',
+        'trial_p': 'Come and try a session without commitment and discover our club atmosphere.',
+        'trial_alert': 'Request sent successfully!',
+        'section_teams_title': 'Our <span class="text-primary">Teams</span> and Standings',
+        'section_teams_p': 'Follow the performance of all our teams in their respective categories.',
+        'pos_header': 'Pos',
+        'team_header': 'Team',
+        'ej_header': 'GP',
+        'eg_header': 'GW',
+        'ep_header': 'GL',
+        'pf_header': 'PF',
+        'pc_header': 'PA',
+        'pts_header': 'Pts',
+        'official_source': '📄 View Official Source',
+        'results_calendar': 'Calendar and Results',
+        'inst_title': 'Our <span class="text-primary">Facilities</span>',
+        'inst_p': 'Come and enjoy our fully equipped training room.',
+        'inst_address': 'Address',
+        'inst_features': 'Equipment and services',
+        'inst_f1': 'Room with 12 professional tables',
+        'inst_f1_masia': 'Room with 2 professional tables',
+        'inst_f2': 'Non-slip sports rubber floor',
+        'inst_f3': 'Locker rooms and rest area',
+        'inst_f4': 'High resolution LED lighting system',
+        'ppxtt_title': 'Torneos <span class="text-primary">PPXTT</span> and Opens',
+        'ppxtt_p': 'Participate in the popular tournaments and opens organized by AE Falcons Sabadell.',
+        'next_tournaments': 'Upcoming <span class="text-primary">PPXTT Tournaments</span>',
+        'april': 'of April',
+        'ppxtt_desc_1': 'Popular competition open to all levels.',
+        'ppxtt_desc_2': 'Festive day of popular table tennis.',
+        'ppxtt_desc_3': 'Ranking competition for PPXTT.',
+        'all_categories': '👥 All categories',
+        'limit': 'Limit',
+        'places': 'places',
+        'want_join': 'Want to participate?',
+        'join_desc': 'Registrations are made directly in our room or by contacting the club.',
+        'ppxtt_official_link': 'Registrations and Results (Official Web)',
+        'role_board': 'Board of Directors',
+        'role_coach': 'Coach',
+        'role_player': 'Player',
+        'win_pct': 'Win %',
+        'victories_label': 'Wins',
+        'squad_title': 'Team Squad',
+        'played_short': 'GP',
+        'won_short': 'GW',
+        'view_general': 'General View',
+        'manage_users': 'Manage Users',
+        'attendance_nav': 'Attendance',
+        'nav_trials_dash': 'Trial Requests',
+        'global_chat': 'Global Chat',
+        'nav_teams_dash': 'Teams',
+        'nav_players_dash': 'Players',
+        'nav_callups_dash': 'Callups',
+        'nav_profile': 'Profile',
+        'nav_u21_comps': 'U21 Competitions',
+        'nav_calendar': 'Calendar',
+        'nav_my_callup': 'My Callup',
+        'nav_availability': 'Availability',
+        'board_panel': 'Board of Directors Panel',
+        'users_registered': 'Registered Users',
+        'chat_messages': 'Chat Messages',
+        'manage_users_title': 'User Management',
+        'system_users': 'System Users',
+        'new_user': 'New User',
+        'name_header': 'Name',
+        'user_header': 'Username',
+        'role_header': 'Role',
+        'actions_header': 'Actions',
+        'delete_btn': 'Delete',
+        'manage_teams_title': 'Team Management',
+        'next_match_dash': 'Next Match',
+        'away_loc': 'Away',
+        'home_loc': 'Home',
+        'no_players': 'No players assigned.',
+        'more_info': 'More info',
+        'db_players': 'Players Database',
+        'gender_header': 'Gender',
+        'age_header': 'Age',
+        'category_header': 'Category',
+        'team_header_dash': 'Main Team',
+        'licenses_header': 'Licenses',
+        'edit_btn': 'Edit',
+        'mark_attendance': 'Mark Attendance',
+        'save_attendance_btn': 'Save Attendance',
+        'save_draft_btn': 'Save Draft',
+        'attendance_finalized': 'Finalized',
+        'attendance_list_view': 'Sessions List',
+        'attendance_monthly_view': 'Monthly Summary',
+        'attendance_closed_msg': 'This session is now closed.',
+        'editable_until': 'Editable until',
+        'confirm_delete_attendance': 'Are you sure you want to delete this attendance session?',
+        'saturation_label': 'Hall Saturation',
+        'attendance_max_info': 'Maximum recommended capacity: 20 players.',
+        'avail_view_title': 'Callups and Availability',
+        'selection_status': 'Selection Status',
+        'avail_info_p': 'Manage player availability for upcoming matchdays.',
+        'save_callup_btn': 'Save Callup',
+        'selected': 'Selected',
+        'avail_available': 'Available',
+        'avail_not_avail': 'Not Available',
+        'avail_pending': 'Pending',
+        'profile_title': 'My Profile',
+        'gender_label': 'Gender',
+        'not_specified': 'Not specified',
+        'lic_esp': 'Spanish License',
+        'lic_cat': 'Catalan License',
+        'next_jornadas': 'Upcoming Matchdays',
+        'calendar_p': 'Match schedule for the current season.',
+        'jornada_header': 'Matchday',
+        'date_label': 'Date',
+        'rival_venue': 'Rival / Venue',
+        'location_header': 'Location',
+        'no_jornadas': 'No matches scheduled.',
+        'no_team': 'No Team',
+        'you_are_called': 'You are called up!',
+        'you_are_not_called': 'You are not called up',
+        'no_callup_yet': 'The callup has not been published yet.',
+        'confirm_avail_title': 'Confirm Availability',
+        'no_pending_jornadas': 'No pending matchdays to confirm.',
+        'your_avail': 'Your Availability',
+        'avail_coach_p': 'Tell your coach if you will be available for upcoming matches.',
+        'confirm_my_avail_btn': 'Confirm my Attendance',
+        'yes_btn': 'YES',
+        'no_btn': 'NO',
+        'trials_view_title': 'Trial Requests',
+        'contacted': 'Contacted',
+        'no_trials': 'No trial requests.',
+        'trial_form_delivered': 'Sheet delivered',
+        'trial_form_filled': 'Registration done',
+        'mark_contacted': 'Mark as contacted',
+        'trials_info_box': 'Registration Management',
+        'total': 'Total',
+        'contact_header': 'Contact',
+        'status_header': 'Status',
+        'trial_contacted': 'Contacted',
+        'trial_first_day': 'Day 1',
+        'trial_second_day': 'Day 2',
+        'trial_form_collected': 'Form Coll.',
+        'trial_form_returned': 'Form Ret.',
+        'manage_news_title': 'News Management',
+        'new_article': 'New Article',
+        'news_date': 'Publication Date',
+        'news_title_es': 'Title (ES)',
+        'news_title_ca': 'Title (CA)',
+        'news_title_en': 'Title (EN)',
+        'news_content_es': 'Content (ES)',
+        'news_content_ca': 'Content (CA)',
+        'news_content_en': 'Content (EN)',
+        'news_image_url': 'Image URL',
+        'save_news': 'Save News',
+        'edit_news': 'Edit News',
+        'pass_error_match': 'Passwords do not match.',
+        'add_player_title': 'Add New Player',
+        'full_name_ph': 'Full Name',
+        'phone_ph': 'Phone',
+        'user_ph': 'Username',
+        'email_ph': 'Email Address',
+        'pass_ph': 'Password',
+        'pass_ph_verify': 'Verify Password',
+        'birth_label': 'Date of Birth',
+        'select_ph': 'Select...',
+        'team_female_senior': 'Female Team (if applies)',
+        'team_veteran': 'Veteran Team (if applies)',
+        'wood_ph': 'Wood',
+        'rubber_f': 'Forehand Rubber',
+        'rubber_b': 'Backhand Rubber',
+        'cancel_btn': 'Cancel',
+        'create_btn': 'Create User',
+        'edit_form_title': 'Edit Player File',
+        'save_btn': 'Save Changes',
+        'convocation': 'Callup',
+        'back_to_comps': 'Back to Competitions',
+        'comp_promesas': 'Promesas Circuit',
+        'comp_cat': 'Catalan Championship',
+        'comp_open': 'Catalonia Open',
+        'comp_esp': 'Spanish Championship',
+        'comp_details_btn': 'View Details',
+        'no_comps_assigned': 'No extra competitions assigned.',
+        'comp_promesas_desc': 'Competition circuit for young players across Catalonia.',
+        'comp_esp_desc': 'The most important national competition.',
+        'comp_esp_dates': 'June 2026',
+        'comp_esp_location': 'Venue TBD',
+        'comp_esp_cats': 'All age categories',
+        'cat_benj': 'Benjamin',
+        'cat_ben1': 'BEN1',
+        'cat_ben2': 'BEN2',
+        'cat_alev': 'Alevin',
+        'cat_ale1': 'ALE1',
+        'cat_ale2': 'ALE2',
+        'cat_inf': 'Infantile',
+        'cat_inf1': 'INF1',
+        'cat_inf2': 'INF2',
+        'cat_cad': 'Cadet',
+        'cat_cad1': 'CAD1',
+        'cat_cad2': 'CAD2',
+        'cat_juv': 'Junior',
+        'cat_juv1': 'JUV1',
+        'cat_juv2': 'JUV2',
+        'cat_sub21': 'Sub-21',
+        'cat_s21_1': 'S21-1',
+        'cat_s21_2': 'S21-2',
+        'cat_s21_3': 'S21-3',
+        'cat_senior': 'Senior',
+        'cat_vet40': 'Veteran +40',
+        'cat_vet50': 'Veteran +50',
+        'cat_vet60': 'Veteran +60',
+        'cat_vet70': 'Veteran +70',
+        'boy': 'Boy',
+        'girl': 'Girl',
+        'cat_boy': 'Boy',
+        'cat_girl': 'Girl',
+        'cat_boys': 'Boys',
+        'cat_girls': 'Girls',
+        'Primera Nacional Masculina': 'Men\'s First National Division',
+        'Tercera Nacional Masculina': 'Men\'s Third National Division',
+        'División de Honor Femenina': 'Women\'s Honor Division',
+        'Primera Nacional Femenina': 'Women\'s National First Division',
+        'Preferente': 'Preferent',
+        '2ª A "A"': '2nd A "A"',
+        '2ª A "B"': '2nd A "B"',
+        '2ª B': '2nd B',
+        '3ª A "A"': '3rd A "A"',
+        '3ª A "B"': '3rd A "B"',
+        'Primera Comarcal': 'First Comarcal',
+        'Segunda Comarcal': 'Second Comarcal',
+        '3ª B de Veteranos': 'Veterans 3rd B',
+        '4ª C de Veteranos': 'Veterans 4th C',
+        'Sin Equipo': 'No Team',
+        'Escuela': 'School',
+        'global_chat_title': 'AE Falcons Community',
+        'from_msg': 'From',
+        'send_notice': 'Send Notice or Message',
+        'type_msg': 'Type your message here...',
+        'post_btn': 'Post Message',
+        'next_match_dash': 'NEXT MATCH',
+        'home_loc': 'Home',
+        'away_loc': 'Away',
+        'read_only_chat': 'You can read notices from coaches and the board.',
+        'msg_history': 'Message History',
+        'no_msgs': 'No messages in chat.',
+        'shift_header': 'Shift',
+        'attendees_header': 'Attendees',
+        'saturation_header': 'Saturation (max 20)',
+        'players_header': 'Players',
+        'no_attendance_records': 'No attendance records found',
+        'attendance_day_warning': 'Only Monday to Thursday attendance is allowed.',
+        'attendance_day_warning_alert': 'Only Monday to Thursday attendance recording is allowed.',
+        'msg_posted_alert': 'Message posted.',
+        'user_deleted_alert': 'User deleted.',
+        'user_created_alert': 'User created.',
+        'firebase_error': 'Firebase Error',
+        'avail_confirmed_alert': 'Availability confirmed for your upcoming matchdays.',
+        'profile_updated_alert': 'Profile updated.',
+        'confirm_delete_trial': 'Delete this request?',
+        'news_saved_alert': 'News saved successfully',
+        'loading_data': 'Loading global data...',
+        'none': 'None',
+        'conv_regular': 'Regular',
+        'conv_reserve': 'Reserve',
+        'callup_success': 'Callup saved successfully.',
+        'nav_callups_summary': 'Callups Summary',
+        'callups_summary_title': 'Global Callups Summary',
+        'export_callups': 'Export Callups PDF',
+        'nav_stats': 'Statistics',
+        'team_results_title': 'Standings and Results',
+        'search_placeholder': 'Search player...'
+    }
+};
+
+function initI18n() {
+    const langIcons = document.querySelectorAll('.lang-icon');
+    let currentLang = localStorage.getItem('selectedLang') || 'es';
+
+    applyLanguage(currentLang);
+
+    langIcons.forEach(icon => {
+        icon.addEventListener('click', (e) => {
+            e.preventDefault();
+            const lang = icon.getAttribute('data-lang') || (icon.title.includes('Catal') ? 'ca' : icon.title.includes('English') ? 'en' : 'es');
+            if (lang) {
+                localStorage.setItem('selectedLang', lang);
+                applyLanguage(lang);
+            }
+        });
+    });
+}
+
+function applyLanguage(lang) {
+    const elements = document.querySelectorAll('[data-i18n]');
+    const dict = translations[lang];
+
+    if (!dict) return;
+
+    elements.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+            if (el.tagName === 'INPUT' && el.getAttribute('placeholder')) {
+                el.placeholder = dict[key];
+            } else {
+                // Preserving HTML if key contains tags
+                el.innerHTML = dict[key];
+            }
+        }
+    });
+
+    // Update active flag state
+    document.querySelectorAll('.lang-icon').forEach(icon => {
+        const iLang = icon.getAttribute('data-lang');
+        if (iLang === lang) {
+            icon.classList.add('active');
+        } else {
+            icon.classList.remove('active');
+        }
+    });
+    
+    document.documentElement.lang = lang;
+
+    if (typeof window.onLangChange === 'function') {
+        window.onLangChange(lang);
+    }
+}
+
+async function loadFirebaseScripts() {
+    if (window.firebase && window.db) return true;
+    
+    function loadScript(src) {
+        return new Promise((resolve, reject) => {
+            if (document.querySelector(`script[src="${src}"]`)) {
+                resolve();
+                return;
+            }
+            const s = document.createElement('script');
+            s.src = src;
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+        });
+    }
+    
+    try {
+        await loadScript('https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js');
+        await loadScript('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js');
+        await loadScript('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js');
+        await loadScript('js/firebase-config.js'); // Uses compat now
+        return true;
+    } catch (e) {
+        console.error("Error cargando Firebase scripts", e);
+        return false;
+    }
+}
+
+async function renderNewsSection() {
+    const container = document.getElementById('news-container');
+    if (!container) return;
+
+    const lang = localStorage.getItem('selectedLang') || 'es';
+    let news = [];
+
+    try {
+        const loaded = await loadFirebaseScripts();
+        if (loaded && window.db) {
+            const querySnapshot = await window.db.collection("news").get();
+            news = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        } else {
+            throw new Error("No db");
+        }
+    } catch (e) {
+        console.warn("Firebase no disponible en noticias, usando datos locales.", e);
+        news = (typeof mockData !== 'undefined' && mockData.news) ? mockData.news : [];
+    }
+    
+    if (news.length === 0) {
+        container.innerHTML = '<p class="text-gray" style="text-align:center;">No hay noticias disponibles.</p>';
+        return;
+    }
+
+    const latestNews = news.slice().sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
+
+    container.innerHTML = latestNews.map(n => `
+        <div class="card news-card">
+            <div style="height:200px; overflow:hidden;">
+                <img src="${n.image}" alt="${n.title[lang]}" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div style="padding:20px; flex-grow:1; display:flex; flex-direction:column;">
+                <div style="font-size:0.75rem; color:var(--color-primary); font-weight:bold; margin-bottom:10px; text-transform:uppercase;">${n.date}</div>
+                <h3 style="margin-bottom:10px; font-size:1.2rem; color:white;">${n.title[lang]}</h3>
+                <p style="font-size:0.9rem; color:var(--color-text-gray); line-height:1.6; margin-bottom:20px;">${n.content[lang].slice(0, 100)}${n.content[lang].length > 100 ? '...' : ''}</p>
+                <a href="#" class="btn btn-outline" style="margin-top:auto; width:fit-content; border-color:var(--color-primary); font-size:0.8rem;">${t('read_more')}</a>
+            </div>
+        </div>
+    `).join('');
+}
+
+function getPlayerStats(player, teamName, rankingsData) {
+    if (!rankingsData) {
+        if (typeof mockData !== 'undefined' && mockData.rankings) {
+            rankingsData = mockData.rankings;
+        } else {
+            return null;
+        }
+    }
+    
+    const normalize = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+    const espLic = player.n_ficha_esp ? String(player.n_ficha_esp) : null;
+    const catLic = player.n_ficha_cat ? String(player.n_ficha_cat) : null;
+    const normName = player.name ? normalize(player.name) : '';
+
+    let rankingsMatch = (espLic ? rankingsData[espLic] : null) || (catLic ? rankingsData[catLic] : null);
+    
+    if (!rankingsMatch && normName) {
+        if (rankingsData[normName]) {
+            rankingsMatch = rankingsData[normName];
+        } else {
+            const keys = Object.keys(rankingsData);
+            const matchingKey = keys.find(k => {
+                const normK = normalize(k);
+                return normK.includes(normName) || normName.includes(normK);
+            });
+            if (matchingKey) rankingsMatch = rankingsData[matchingKey];
+        }
+    }
+
+    if (!rankingsMatch) return null;
+    if (teamName && rankingsMatch[teamName]) return rankingsMatch[teamName];
+    
+    const values = Object.values(rankingsMatch);
+    return values.length > 0 ? values[0] : null;
+}
+
+function calculateCategory(birthday) {
+    if (!birthday) return 'N/A';
+    const birthYear = new Date(birthday).getFullYear();
+    const currentYear = new Date().getFullYear(); // 2026
+    const ageForCategory = (currentYear - birthYear) - 1;
+
+    if (ageForCategory <= 10) {
+        if (ageForCategory <= 8) return t('cat_benj'); 
+        return birthYear === 2016 ? t('cat_ben1') : t('cat_ben2');
+    }
+    if (ageForCategory <= 12) return birthYear === 2014 ? t('cat_ale1') : t('cat_ale2');
+    if (ageForCategory <= 14) return birthYear === 2012 ? t('cat_inf1') : t('cat_inf2');
+    if (ageForCategory <= 16) return birthYear === 2010 ? t('cat_cad1') : t('cat_cad2');
+    if (ageForCategory <= 18) return birthYear === 2008 ? t('cat_juv1') : t('cat_juv2');
+    if (ageForCategory <= 21) {
+        if (birthYear === 2006) return t('cat_s21_1');
+        if (birthYear === 2005) return t('cat_s21_2');
+        return t('cat_s21_3');
+    }
+    if (ageForCategory < 39) return t('cat_senior');
+    if (ageForCategory < 50) return t('cat_vet40');
+    if (ageForCategory < 60) return t('cat_vet50');
+    if (ageForCategory < 70) return t('cat_vet60');
+    return t('cat_vet70');
+}
+
+async function renderSquads() {
+    const containers = document.querySelectorAll('.squad-container');
+    if (containers.length === 0) return;
+
+    const lang = localStorage.getItem('selectedLang') || 'es';
+    let users = [];
+    let rankingsData = null;
+
+    try {
+        const loaded = await loadFirebaseScripts();
+        if (loaded && window.db) {
+            const uSnap = await window.db.collection("users").get();
+            users = uSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            
+            const rSnap = await window.db.collection("settings").doc("rankings").get();
+            if (rSnap.exists) rankingsData = rSnap.data();
+        } else {
+            throw new Error('No db');
+        }
+    } catch (e) {
+        console.warn("Firebase no disponible en squads, usando local", e);
+        users = (typeof mockData !== 'undefined' && mockData.users) ? mockData.users : [];
+    }
+
+    containers.forEach(container => {
+        const teamName = container.getAttribute('data-team');
+        const players = users.filter(u => u.role === 'player' && u.team === teamName);
+        
+        if (players.length === 0) {
+            container.innerHTML = '';
+            return;
+        }
+
+        let html = `
+            <div style="margin-top: 30px; border-top: 1px solid #333; padding-top: 25px;">
+                <h4 style="color: var(--color-primary); font-family: var(--font-heading); text-transform: uppercase; font-size: 1.1rem; margin-bottom: 20px;">
+                    ${t('squad_title')}
+                </h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+        `;
+
+        players.forEach(p => {
+            const stats = getPlayerStats(p, teamName, rankingsData);
+            const category = calculateCategory(p.birthday);
+            html += `
+                <div class="card" style="padding: 15px; background: rgba(255,255,255,0.03); border: 1px solid #222; border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
+                        <div style="font-weight: 500; color: white;">${p.name}</div>
+                        <span style="font-size: 0.65rem; background: rgba(255,255,255,0.1); padding: 2px 5px; border-radius: 4px; color: var(--color-primary); font-weight: bold;">${category}</span>
+                    </div>
+                    ${stats ? `
+                        <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px;">
+                            <span style="font-size: 1.1rem; font-weight: bold; color: #4caf50;">${stats.pct}</span>
+                            <div style="font-size: 0.75rem; color: #888; line-height: 1.2;">
+                                <div>${stats.pg} ${t('won_short')}</div>
+                                <div>${stats.pj} ${t('played_short')}</div>
+                            </div>
+                        </div>
+                    ` : `
+                        <div style="font-size: 0.7rem; color: #555; margin-top: 8px;">Sin datos recientes</div>
+                    `}
+                </div>
+            `;
+        });
+
+        html += `</div></div>`;
+        container.innerHTML = html;
+    });
+}
+
+async function renderNextJornadaPublic() {
+    const container = document.getElementById('next-jornada-container');
+    if (!container) return;
+    
+    // Attempt to sync from Firebase if we have the configuration
+    if (window.db && typeof window.syncDataFromFirebase === 'function') {
+        await window.syncDataFromFirebase();
+    }
+    
+    const calendar = (typeof mockData !== 'undefined' && mockData.calendar) ? mockData.calendar : [];
+    
+    const summaryTeams = [
+        'Primera Nacional Masculina', 'Tercera Nacional Masculina',
+        'División de Honor Femenina', 'Primera Nacional Femenina',
+        'Preferente', '2ª A "A"', '2ª A "B"', '2ª B',
+        '3ª A "A"', '3ª A "B"', 'Primera Comarcal', 'Segunda Comarcal',
+        '3ª B de Veteranos', '4ª C de Veteranos'
+    ];
+    
+    let html = '';
+    
+    const getLocationBadge = (loc) => {
+        if (loc === 'Local') return '🏠 Local';
+        if (loc === 'Visitante') return '✈️ Visitante';
+        if (loc === 'Descansa') return '💤 Descansa';
+        return loc || '';
+    };
+
+    // Sort teams to ensure consistency
+    summaryTeams.forEach(tn => {
+        const nextMatch = calendar.filter(m => m.team === tn && !m.played)
+                          .sort((a,b) => new Date(a.date) - new Date(b.date))
+                          .find(m => new Date(m.date) >= new Date().setHours(0,0,0,0));
+        
+        const displayTeamName = t(tn);
+
+        if (!nextMatch || nextMatch.location === 'Descansa') {
+            html += `
+                <div class="team-block">
+                    <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 15px;">
+                        <h2 class="font-heading" style="margin: 0; font-size: 1.4rem; color: #fff;">
+                            ${displayTeamName}
+                        </h2>
+                    </div>
+                    <div class="match-info" style="padding: 0 10px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                ${nextMatch && nextMatch.jornada ? `<span class="badge badge-jornada" style="margin-right: 10px;">${nextMatch.jornada}</span>` : ''}
+                                <span style="color: #aaa; font-size: 1rem;">Jornada de descanso</span>
+                            </div>
+                            <span style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; color: #90caf9; font-weight: 700;">
+                                💤 Descansa
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        html += `
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 15px;">
+                    <h2 class="font-heading" style="margin: 0; font-size: 1.4rem; color: #fff;">
+                        ${displayTeamName}
+                    </h2>
+                </div>
+                
+                <div class="match-info" style="padding: 0 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                        <div>
+                            <span class="badge badge-jornada" style="margin-right: 10px;">
+                                ${nextMatch.jornada || '---'}
+                            </span>
+                            <span style="color: #888; font-size: 0.9rem; font-weight: 500;">
+                                <i class="far fa-calendar-alt" style="margin-right: 5px;"></i> ${nextMatch.date} 
+                                ${nextMatch.time ? `<i class="far fa-clock" style="margin-left: 10px; margin-right: 5px;"></i> ${nextMatch.time}h` : ''}
+                            </span>
+                        </div>
+                        <span style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; color: ${nextMatch.location === 'Local' ? 'var(--color-primary)' : '#888'}; font-weight: 700;">
+                            ${getLocationBadge(nextMatch.location)}
+                        </span>
+                    </div>
+                    
+                    <div style="font-size: 1.2rem; color: white; font-weight: 700; line-height: 1.3; margin-bottom: 8px; font-family: var(--font-heading); letter-spacing: 0.5px;">
+                        ${nextMatch.location === 'Local' ? `FALCONS SABADELL <span style="color:var(--color-primary); margin: 0 10px;">VS</span> ${nextMatch.opponent}` : `${nextMatch.opponent} <span style="color:var(--color-primary); margin: 0 10px;">VS</span> FALCONS SABADELL`}
+                    </div>
+                    <div style="color: #666; font-size: 0.85rem; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-map-marker-alt" style="color: #444;"></i> 
+                        <span>${nextMatch.venue || (nextMatch.location === 'Local' ? 'Sabadell (Can Balsach)' : 'Per confirmar')}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html || `<div class="text-center text-gray" style="padding: 100px 20px; background: var(--color-bg-card); border-radius: 8px;">
+        <i class="fas fa-calendar-times" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.3;"></i>
+        <p style="font-size: 1.2rem;">${t('no_jornadas')}</p>
+    </div>`;
+}
+
+function t(key) {
+    const lang = localStorage.getItem('lang') || 'es';
+    return (translations[lang] && translations[lang][key]) ? translations[lang][key] : key;
+}
+
+// Global scope for dashboard
+window.t = t;
+
+// =========================================================================
+// Actas Oficiales de Partidos (Modal en teams.html)
+// =========================================================================
+const TEAM_LEAGUE_ID_MAP = {
+    'Primera Nacional Masculina': 'league-primn',
+    'Tercera Nacional Masculina': 'league-termn',
+    'División de Honor Femenina': 'league-dhf',
+    'Primera Nacional Femenina': 'league-primf',
+    'Preferente': 'league-pref',
+    '2ª A "A"': 'league-segaa',
+    '2ª A "B"': 'league-segab',
+    '2ª B': 'league-segb',
+    '3ª A "A"': 'league-teraa',
+    '3ª A "B"': 'league-terab',
+    'Primera Comarcal': 'league-primc',
+    'Segunda Comarcal': 'league-segc',
+    '3ª B de Veteranos': 'league-vet3b',
+    '4ª C de Veteranos': 'league-vet4c'
+};
+
+function escapeActaHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function ensureActaModal() {
+    let overlay = document.getElementById('acta-modal-overlay');
+    if (overlay) return overlay;
+
+    overlay = document.createElement('div');
+    overlay.id = 'acta-modal-overlay';
+    overlay.className = 'acta-modal-overlay';
+    overlay.innerHTML = `
+        <div class="acta-modal" role="dialog" aria-modal="true" aria-labelledby="acta-modal-title">
+            <div class="acta-modal-header">
+                <div>
+                    <div id="acta-modal-subtitle" style="font-size:0.78rem; text-transform:uppercase; letter-spacing:1px; color:var(--color-primary); font-weight:600;"></div>
+                    <h3 id="acta-modal-title" class="font-heading" style="margin:4px 0 0; font-size:1.35rem; color:#fff;">Acta Oficial del Partido</h3>
+                </div>
+                <button type="button" class="acta-modal-close" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="acta-modal-body" id="acta-modal-body"></div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const close = () => {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+    };
+    overlay.querySelector('.acta-modal-close').addEventListener('click', close);
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) close();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+    });
+
+    return overlay;
+}
+
+function openActaModal(match) {
+    if (!match || !match.acta) return;
+    const acta = match.acta;
+    const overlay = ensureActaModal();
+    const subtitleEl = document.getElementById('acta-modal-subtitle');
+    const titleEl = document.getElementById('acta-modal-title');
+    const bodyEl = document.getElementById('acta-modal-body');
+
+    const isWin = (() => {
+        const res = String(match.result || '').split('-').map(Number);
+        return res.length === 2 && res[0] > res[1];
+    })();
+    const scoreColor = isWin ? '#4CAF50' : '#f44336';
+    const condIcon = acta.condicion === 'Local' ? '🏠 Local' : '✈️ Visitante';
+    const dateParts = String(acta.fecha || '').split('-');
+    const dateLabel = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : (acta.fecha || '');
+
+    subtitleEl.textContent = `${acta.categoria || match.team} · Temporada ${acta.temporada || '2026-2027'}`;
+    titleEl.textContent = `Acta Oficial — Jornada ${acta.jornada}`;
+
+    const falconsIsLocal = acta.condicion === 'Local';
+    const renderLineup = (players) => (players || []).map(p => `
+        <div class="acta-player-row">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <span class="acta-letter">${escapeActaHtml(p.letra)}</span>
+                <span style="color:#eee; font-weight:500;">${escapeActaHtml(p.nombre)}</span>
+            </div>
+            <span class="acta-license">Lic. ${escapeActaHtml(p.licencia)}</span>
+        </div>
+    `).join('');
+
+    const rowsHtml = (acta.encuentros || []).map(enc => {
+        const wonEnc = Number(enc.sets_falcons) > Number(enc.sets_rival);
+        const setColor = wonEnc ? '#4CAF50' : '#f44336';
+        const isDoubles = String(enc.tipo || '').toLowerCase().includes('dobl');
+        const chips = (enc.parciales || []).map(par => `<span class="acta-set-chip">${escapeActaHtml(par)}</span>`).join('');
+        return `
+            <tr>
+                <td style="text-align:center; color:#888; font-weight:600;">${escapeActaHtml(enc.orden)}</td>
+                <td><span class="acta-type-badge${isDoubles ? ' is-doubles' : ''}">${escapeActaHtml(enc.tipo)}</span></td>
+                <td style="color:#fff; font-weight:500;">${escapeActaHtml(enc.jugador_falcons)}</td>
+                <td><div class="acta-sets-wrap">${chips}</div></td>
+                <td style="text-align:center; font-weight:700; font-size:0.95rem; color:${setColor}; white-space:nowrap;">${escapeActaHtml(enc.sets_falcons)} - ${escapeActaHtml(enc.sets_rival)}</td>
+                <td style="color:#ccc;">${escapeActaHtml(enc.jugador_rival)}</td>
+                <td style="text-align:center; font-weight:600; color:#ddd; white-space:nowrap;">${escapeActaHtml(enc.marcador_acumulado)}</td>
+            </tr>
+        `;
+    }).join('');
+
+    bodyEl.innerHTML = `
+        <div class="acta-scoreboard">
+            <div class="acta-team-name${falconsIsLocal ? ' is-falcons' : ''}">${escapeActaHtml(acta.local)}</div>
+            <div class="acta-score-big" style="color:${scoreColor};">${escapeActaHtml(acta.marcador_global)}</div>
+            <div class="acta-team-name${!falconsIsLocal ? ' is-falcons' : ''}">${escapeActaHtml(acta.visitante)}</div>
+        </div>
+
+        <div class="acta-meta-bar">
+            <span>📅 <strong>${escapeActaHtml(dateLabel)}</strong> · ${escapeActaHtml(acta.hora || '')}</span>
+            <span>${condIcon}</span>
+            <span>📍 ${escapeActaHtml(acta.pabellon || match.venue || '')}</span>
+            <span>⚖️ Árbitro: <strong>${escapeActaHtml(acta.arbitro || '-')}</strong></span>
+        </div>
+
+        <div class="acta-lineups">
+            <div class="acta-lineup-card">
+                <h4>Alineación Falcons</h4>
+                ${renderLineup(acta.alineacion_falcons)}
+            </div>
+            <div class="acta-lineup-card">
+                <h4>Alineación Rival</h4>
+                ${renderLineup(acta.alineacion_rival)}
+            </div>
+        </div>
+
+        <div class="acta-table-wrap">
+            <table class="acta-table">
+                <thead>
+                    <tr>
+                        <th style="text-align:center;">#</th>
+                        <th>Tipo</th>
+                        <th>Jugador Falcons</th>
+                        <th>Parciales</th>
+                        <th style="text-align:center;">Sets</th>
+                        <th>Jugador Rival</th>
+                        <th style="text-align:center;">Global</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rowsHtml}
+                </tbody>
+            </table>
+        </div>
+
+        ${acta.totales ? `
+        <div class="acta-totals">
+            <span>🏓 Juegos totales: <strong style="color:#fff;">${escapeActaHtml(acta.totales.juegos)}</strong></span>
+            <span>🎯 Puntos totales: <strong style="color:#fff;">${escapeActaHtml(acta.totales.puntos)}</strong></span>
+        </div>` : ''}
+    `;
+
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function initMatchActas() {
+    const calendar = (typeof mockData !== 'undefined' && Array.isArray(mockData.calendar))
+        ? mockData.calendar
+        : (typeof defaultCalendar !== 'undefined' && Array.isArray(defaultCalendar) ? defaultCalendar : []);
+
+    const matchesWithActa = calendar.filter(m => m && m.acta);
+    if (matchesWithActa.length === 0) return;
+
+    matchesWithActa.forEach(match => {
+        const leagueId = TEAM_LEAGUE_ID_MAP[match.team];
+        if (!leagueId) return;
+        const leagueEl = document.getElementById(leagueId);
+        if (!leagueEl) return;
+
+        const cards = leagueEl.querySelectorAll('.matches-section .card');
+        const targetPrefix = String(match.jornada || '').trim().toLowerCase();
+        const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+        const targetOpp = norm(match.opponent);
+
+        cards.forEach(card => {
+            if (card.dataset.actaBound === '1') return;
+            const firstSpan = card.querySelector('span');
+            if (!firstSpan) return;
+            const spanText = firstSpan.textContent.trim().toLowerCase();
+            if (!(spanText === targetPrefix || spanText.startsWith(targetPrefix + ' ') || spanText.startsWith(targetPrefix + '•'))) {
+                return;
+            }
+            // Si hay varios partidos en la misma jornada (ej. concentraciones de 1ª Nacional Femenina), verificar rival
+            const strongEl = card.querySelector('strong');
+            if (strongEl && targetOpp) {
+                const cardOpp = norm(strongEl.textContent);
+                if (cardOpp && !cardOpp.includes(targetOpp) && !targetOpp.includes(cardOpp)) {
+                    return;
+                }
+            }
+
+            card.dataset.actaBound = '1';
+            card.classList.add('has-acta');
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'acta-btn';
+            btn.innerHTML = '📋 Ver Acta Oficial';
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openActaModal(match);
+            });
+            card.appendChild(btn);
+
+            card.addEventListener('click', () => openActaModal(match));
+        });
+    });
+}
+
+window.openActaModal = openActaModal;
+
+// =========================================================================
+// Estadísticas de Jugadores (Calculadas dinámicamente desde las actas)
+// =========================================================================
+function computeTeamPlayerStats(matchesWithActa) {
+    const playersMap = new Map();
+
+    matchesWithActa.forEach(match => {
+        const acta = match.acta;
+        if (!acta || !Array.isArray(acta.encuentros)) return;
+
+        // Mapa de licencias y nombres de la alineación de Falcons en esta acta
+        const lineupByLetter = {};
+        const lineupByName = {};
+        (acta.alineacion_falcons || []).forEach(p => {
+            if (p.letra) lineupByLetter[String(p.letra).trim().toUpperCase()] = p;
+            if (p.nombre) lineupByName[String(p.nombre).trim().toUpperCase()] = p;
+        });
+
+        acta.encuentros.forEach(enc => {
+            const tipo = String(enc.tipo || '').toLowerCase();
+            if (tipo.includes('dobl')) return; // Solo individuales
+
+            const rawName = String(enc.jugador_falcons || '').trim();
+            const letterMatch = rawName.match(/\(([A-Z])\)\s*$/i);
+            const letter = letterMatch ? letterMatch[1].toUpperCase() : '';
+            const cleanName = rawName.replace(/\s*\([A-Z]\)\s*$/i, '').trim();
+
+            const lineupInfo = lineupByName[cleanName.toUpperCase()] || lineupByLetter[letter] || null;
+            const canonicalName = lineupInfo ? lineupInfo.nombre : cleanName;
+            const license = lineupInfo ? lineupInfo.licencia : '-';
+            const key = canonicalName.toUpperCase();
+
+            if (!playersMap.has(key)) {
+                playersMap.set(key, {
+                    name: canonicalName,
+                    license: license,
+                    pj: 0,
+                    pg: 0,
+                    pp: 0,
+                    juegosFavor: 0,
+                    juegosContra: 0,
+                    puntosFavor: 0,
+                    puntosContra: 0,
+                    history: []
+                });
+            }
+
+            const p = playersMap.get(key);
+            if (p.license === '-' && license !== '-') p.license = license;
+
+            const sf = Number(enc.sets_falcons) || 0;
+            const sr = Number(enc.sets_rival) || 0;
+            const won = sf > sr;
+
+            p.pj += 1;
+            if (won) p.pg += 1;
+            else p.pp += 1;
+            p.juegosFavor += sf;
+            p.juegosContra += sr;
+
+            const parciales = Array.isArray(enc.parciales) ? enc.parciales : [];
+            parciales.forEach(par => {
+                const nums = String(par).split('-').map(Number);
+                if (nums.length === 2 && !isNaN(nums[0]) && !isNaN(nums[1])) {
+                    p.puntosFavor += nums[0];
+                    p.puntosContra += nums[1];
+                }
+            });
+
+            const clubRival = acta.condicion === 'Local' ? acta.visitante : acta.local;
+            p.history.push({
+                jornada: Number(acta.jornada) || 0,
+                fecha: acta.fecha || match.date || '',
+                clubRival: clubRival || match.opponent || '',
+                condicion: acta.condicion || match.location || '',
+                jugadorFalcons: rawName,
+                jugadorRival: String(enc.jugador_rival || ''),
+                parciales: parciales,
+                setsFalcons: sf,
+                setsRival: sr,
+                won: won
+            });
+        });
+    });
+
+    const list = Array.from(playersMap.values());
+    list.forEach(p => {
+        p.pct = p.pj > 0 ? Math.round((p.pg / p.pj) * 100) : 0;
+        p.juegosDif = p.juegosFavor - p.juegosContra;
+        p.puntosDif = p.puntosFavor - p.puntosContra;
+        p.history.sort((a, b) => b.jornada - a.jornada || b.fecha.localeCompare(a.fecha));
+    });
+
+    list.sort((a, b) =>
+        b.pct - a.pct ||
+        b.pg - a.pg ||
+        b.juegosDif - a.juegosDif ||
+        b.puntosDif - a.puntosDif ||
+        a.name.localeCompare(b.name)
+    );
+
+    return list;
+}
+
+function formatDiffHtml(diff) {
+    if (diff > 0) return `<span class="stats-diff-pos">+${diff}</span>`;
+    if (diff < 0) return `<span class="stats-diff-neg">${diff}</span>`;
+    return `<span class="stats-diff-zero">0</span>`;
+}
+
+function formatIsoShortDate(iso) {
+    const parts = String(iso || '').split('-');
+    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : (iso || '');
+}
+
+function renderPlayerDetailPanel(container, player) {
+    const totalJuegos = player.juegosFavor + player.juegosContra;
+    const totalPuntos = player.puntosFavor + player.puntosContra;
+
+    const historyRows = player.history.map(h => {
+        const setsCols = [0, 1, 2, 3, 4].map(idx => {
+            const val = h.parciales[idx] || '—';
+            return `<td class="set-cell">${escapeActaHtml(val)}</td>`;
+        }).join('');
+        const resClass = h.won ? 'win' : 'loss';
+        return `
+            <tr>
+                <td style="white-space:nowrap;">
+                    <strong style="color:#fff;">J${escapeActaHtml(h.jornada)}</strong>
+                    <div style="font-size:0.72rem; color:#888;">${escapeActaHtml(formatIsoShortDate(h.fecha))}</div>
+                </td>
+                <td style="color:#ccc;">${escapeActaHtml(h.clubRival)}</td>
+                <td style="color:#fff; font-weight:500;">${escapeActaHtml(h.jugadorFalcons)}</td>
+                <td style="color:#ccc;">${escapeActaHtml(h.jugadorRival)}</td>
+                ${setsCols}
+                <td style="text-align:center;"><span class="res-pill ${resClass}">${h.setsFalcons} - ${h.setsRival}</span></td>
+            </tr>
+        `;
+    }).join('');
+
+    container.style.display = 'block';
+    container.innerHTML = `
+        <div class="player-detail-header">
+            <div>
+                <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--color-primary); font-weight:600;">Ficha Individual · Estadísticas RFETM</div>
+                <h3 class="font-heading" style="margin:4px 0 0; font-size:1.3rem; color:#fff;">
+                    ${escapeActaHtml(player.name)}
+                    <span class="stats-lic">Lic. ${escapeActaHtml(player.license)}</span>
+                </h3>
+            </div>
+            <button type="button" class="acta-modal-close" id="close-player-detail" aria-label="Cerrar ficha">&times;</button>
+        </div>
+
+        <div class="player-summary-grid">
+            <div class="player-summary-card">
+                <h4>Partidos Individuales</h4>
+                <div class="player-kpi-grid">
+                    <div class="player-kpi-item"><span class="player-kpi-label">Jugados</span><span class="player-kpi-val">${player.pj}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">% Victorias</span><span class="player-kpi-val" style="color:${player.pct >= 50 ? '#4CAF50' : '#ff8a80'};">${player.pct}%</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">Ganados</span><span class="player-kpi-val" style="color:#4CAF50;">${player.pg}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">Perdidos</span><span class="player-kpi-val" style="color:#f44336;">${player.pp}</span></div>
+                </div>
+            </div>
+            <div class="player-summary-card">
+                <h4>Juegos (Sets) Disputados</h4>
+                <div class="player-kpi-grid">
+                    <div class="player-kpi-item"><span class="player-kpi-label">Total</span><span class="player-kpi-val">${totalJuegos}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">Diferencia</span><span class="player-kpi-val">${formatDiffHtml(player.juegosDif)}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">A favor</span><span class="player-kpi-val">${player.juegosFavor}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">En contra</span><span class="player-kpi-val">${player.juegosContra}</span></div>
+                </div>
+            </div>
+            <div class="player-summary-card">
+                <h4>Puntos Disputados</h4>
+                <div class="player-kpi-grid">
+                    <div class="player-kpi-item"><span class="player-kpi-label">Total</span><span class="player-kpi-val">${totalPuntos}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">Diferencia</span><span class="player-kpi-val">${formatDiffHtml(player.puntosDif)}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">A favor</span><span class="player-kpi-val">${player.puntosFavor}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">En contra</span><span class="player-kpi-val">${player.puntosContra}</span></div>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="font-heading" style="margin:0 0 12px; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.8px; color:#ccc;">Historial de Partidos Individuales</h4>
+        <div class="stats-table-wrap">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Jornada / Fecha</th>
+                        <th>Club Rival</th>
+                        <th>Jugador Falcons</th>
+                        <th>Jugador Rival</th>
+                        <th style="text-align:center;">J1</th>
+                        <th style="text-align:center;">J2</th>
+                        <th style="text-align:center;">J3</th>
+                        <th style="text-align:center;">J4</th>
+                        <th style="text-align:center;">J5</th>
+                        <th style="text-align:center;">Sets</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${historyRows}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    const closeBtn = container.querySelector('#close-player-detail');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            container.style.display = 'none';
+            const parentSection = container.closest('.player-stats-section');
+            if (parentSection) {
+                parentSection.querySelectorAll('.player-stat-row').forEach(r => r.classList.remove('active-player'));
+            }
+        });
+    }
+    container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function initPlayerStats() {
+    const calendar = (typeof mockData !== 'undefined' && Array.isArray(mockData.calendar))
+        ? mockData.calendar
+        : (typeof defaultCalendar !== 'undefined' && Array.isArray(defaultCalendar) ? defaultCalendar : []);
+
+    // Agrupar actas por equipo
+    const byTeam = {};
+    calendar.forEach(m => {
+        if (m && m.acta && m.team) {
+            if (!byTeam[m.team]) byTeam[m.team] = [];
+            byTeam[m.team].push(m);
+        }
+    });
+
+    Object.keys(byTeam).forEach(teamName => {
+        const leagueId = TEAM_LEAGUE_ID_MAP[teamName];
+        if (!leagueId) return;
+        const leagueEl = document.getElementById(leagueId);
+        if (!leagueEl || leagueEl.dataset.statsInit === '1') return;
+
+        const players = computeTeamPlayerStats(byTeam[teamName]);
+        if (players.length === 0) return;
+
+        leagueEl.dataset.statsInit = '1';
+
+        // Localizar elementos existentes dentro del bloque del equipo (header, standings, matches)
+        const children = Array.from(leagueEl.children);
+        const headerDiv = children[0];
+        const contentPanels = children.slice(1); // tabla clasificación + sección partidos
+
+        // Envolver el contenido original (Clasificación y Jornadas)
+        const overviewWrap = document.createElement('div');
+        overviewWrap.className = 'league-overview-panel';
+        contentPanels.forEach(el => overviewWrap.appendChild(el));
+
+        // Crear barra de sub-pestañas
+        const subtabs = document.createElement('div');
+        subtabs.className = 'league-subtabs';
+        subtabs.innerHTML = `
+            <button type="button" class="league-subtab-btn active" data-subtab="overview">📊 Clasificación y Jornadas</button>
+            <button type="button" class="league-subtab-btn" data-subtab="stats">🏓 Estadísticas de Jugadores (${players.length})</button>
+        `;
+
+        // Crear panel de Estadísticas de Jugadores
+        const statsSection = document.createElement('div');
+        statsSection.className = 'player-stats-section';
+        statsSection.style.display = 'none';
+
+        const rowsHtml = players.map((p, idx) => {
+            const barColor = p.pct >= 60 ? '#4CAF50' : (p.pct >= 40 ? '#ff9800' : '#f44336');
+            return `
+                <tr class="player-stat-row" data-player-idx="${idx}">
+                    <td>
+                        <strong style="color:#fff;">${escapeActaHtml(p.name)}</strong>
+                        <span class="stats-lic">Lic. ${escapeActaHtml(p.license)}</span>
+                    </td>
+                    <td style="text-align:center; font-weight:600;">${p.pj}</td>
+                    <td style="text-align:center; color:#4CAF50; font-weight:700;">${p.pg}</td>
+                    <td style="text-align:center; color:#f44336; font-weight:700;">${p.pp}</td>
+                    <td>
+                        <div class="stats-pct-wrap">
+                            <span style="font-weight:700; color:#fff; min-width:38px;">${p.pct} %</span>
+                            <div class="stats-pct-bar"><div class="stats-pct-fill" style="width:${p.pct}%; background:${barColor};"></div></div>
+                        </div>
+                    </td>
+                    <td style="white-space:nowrap;">${p.juegosFavor} / ${p.juegosContra} (${formatDiffHtml(p.juegosDif)})</td>
+                    <td style="white-space:nowrap;">${p.puntosFavor} / ${p.puntosContra} (${formatDiffHtml(p.puntosDif)})</td>
+                    <td style="text-align:right;"><button type="button" class="stats-history-btn">Ver historial</button></td>
+                </tr>
+            `;
+        }).join('');
+
+        statsSection.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <h3 class="font-heading" style="margin:0; color:#fff;">Estadísticas de Jugadores — ${escapeActaHtml(teamName)}</h3>
+                <span class="text-gray" style="font-size:0.82rem;">Calculado automáticamente desde ${byTeam[teamName].length} actas oficiales · Pulsa un jugador para ver su historial</span>
+            </div>
+            <div class="stats-table-wrap">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>Jugador</th>
+                            <th style="text-align:center;">PJ</th>
+                            <th style="text-align:center;">PG</th>
+                            <th style="text-align:center;">PP</th>
+                            <th>% Victorias</th>
+                            <th>Juegos (Sets)</th>
+                            <th>Puntos</th>
+                            <th style="text-align:right;">Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+            </div>
+            <div class="player-detail-panel" style="display:none;"></div>
+        `;
+
+        // Insertar en el DOM después de la cabecera del equipo
+        headerDiv.insertAdjacentElement('afterend', subtabs);
+        subtabs.insertAdjacentElement('afterend', overviewWrap);
+        overviewWrap.insertAdjacentElement('afterend', statsSection);
+
+        // Lógica de cambio de sub-pestaña
+        const btnOverview = subtabs.querySelector('[data-subtab="overview"]');
+        const btnStats = subtabs.querySelector('[data-subtab="stats"]');
+        btnOverview.addEventListener('click', () => {
+            btnOverview.classList.add('active');
+            btnStats.classList.remove('active');
+            overviewWrap.style.display = 'block';
+            statsSection.style.display = 'none';
+        });
+        btnStats.addEventListener('click', () => {
+            btnStats.classList.add('active');
+            btnOverview.classList.remove('active');
+            overviewWrap.style.display = 'none';
+            statsSection.style.display = 'block';
+        });
+
+        // Lógica de clic en jugador para desplegar ficha RFETM
+        const detailPanel = statsSection.querySelector('.player-detail-panel');
+        const statRows = statsSection.querySelectorAll('.player-stat-row');
+        statRows.forEach(row => {
+            row.addEventListener('click', () => {
+                const idx = Number(row.getAttribute('data-player-idx'));
+                const player = players[idx];
+                if (!player) return;
+                statRows.forEach(r => r.classList.remove('active-player'));
+                row.classList.add('active-player');
+                renderPlayerDetailPanel(detailPanel, player);
+            });
+        });
+    });
+}
+
+// ==========================================
+// BALANCE POR JORNADA (balance.html)
+// ==========================================
+const BALANCE_CONCENTRATION_TEAMS = new Set(['Primera Nacional Femenina']);
+const BALANCE_VETERAN_TEAMS = new Set(['3ª B de Veteranos', '4ª C de Veteranos']);
+const BALANCE_DAY_MS = 86400000;
+
+function parseBalanceJornadaNum(jornadaStr) {
+    const m = String(jornadaStr || '').match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : 0;
+}
+
+function parseBalanceIsoMs(isoStr) {
+    const m = String(isoStr || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    return Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+}
+
+function formatUtcMsShort(ms) {
+    const d = new Date(ms);
+    const dd = String(d.getUTCDate()).padStart(2, '0');
+    const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const yyyy = d.getUTCFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+}
+
+function getWeekendSaturdayMs(ms) {
+    const dow = new Date(ms).getUTCDay(); // 0=Dom, 1=Lun, ..., 5=Vie, 6=Sab
+    if (dow === 6) return ms;
+    if (dow === 0) return ms - BALANCE_DAY_MS;
+    if (dow === 5) return ms + BALANCE_DAY_MS;
+    // Lun(1)..Jue(4): sábado inmediatamente anterior
+    return ms - (dow + 1) * BALANCE_DAY_MS;
+}
+
+function parseBalanceResult(resStr) {
+    if (!resStr) return { played: false };
+    const m = String(resStr).trim().match(/^(\d+)\s*-\s*(\d+)$/);
+    if (!m) return { played: false };
+    const gf = parseInt(m[1], 10);
+    const gc = parseInt(m[2], 10);
+    const outcome = gf > gc ? 'win' : (gf < gc ? 'loss' : 'draw');
+    return { played: true, gf, gc, outcome, text: `${gf} - ${gc}` };
+}
+
+function initBalancePage() {
+    const root = document.getElementById('balance-page-root');
+    if (!root) return;
+
+    const selectEl = document.getElementById('balance-jornada-select');
+    const prevBtn = document.getElementById('balance-prev-btn');
+    const nextBtn = document.getElementById('balance-next-btn');
+    const metaEl = document.getElementById('balance-jornada-meta');
+    const summaryEl = document.getElementById('balance-summary-block');
+    const plenoEl = document.getElementById('balance-pleno-block');
+    const streaksEl = document.getElementById('balance-streaks-block');
+    const promoEl = document.getElementById('balance-promotion-block');
+
+    const calendar = (typeof mockData !== 'undefined' && Array.isArray(mockData.calendar))
+        ? mockData.calendar
+        : (typeof defaultCalendar !== 'undefined' && Array.isArray(defaultCalendar) ? defaultCalendar : []);
+
+    const rankingsMeta = (typeof mockData !== 'undefined' && mockData.rankings && mockData.rankings.meta)
+        ? mockData.rankings.meta
+        : {};
+
+    const allTeams = Object.keys(rankingsMeta).length > 0
+        ? Object.keys(rankingsMeta)
+        : Object.keys(TEAM_LEAGUE_ID_MAP);
+
+    // 1. Construir calendario de fines de semana de referencia desde Liga Sènior / Provinciales / Comarcales
+    const refSatCountsByJornada = new Map();
+    const playedRefJornadasSet = new Set();
+    const allRefJornadasSet = new Set();
+
+    calendar.forEach(m => {
+        if (!m || !m.team) return;
+        if (BALANCE_CONCENTRATION_TEAMS.has(m.team) || BALANCE_VETERAN_TEAMS.has(m.team)) return;
+        const j = parseBalanceJornadaNum(m.jornada);
+        if (j <= 0) return;
+
+        allRefJornadasSet.add(j);
+        if (parseBalanceResult(m.result).played) {
+            playedRefJornadasSet.add(j);
+        }
+
+        const ms = parseBalanceIsoMs(m.date);
+        if (ms !== null) {
+            const satMs = getWeekendSaturdayMs(ms);
+            if (!refSatCountsByJornada.has(j)) refSatCountsByJornada.set(j, new Map());
+            const counts = refSatCountsByJornada.get(j);
+            counts.set(satMs, (counts.get(satMs) || 0) + 1);
+        }
+    });
+
+    // Para cada jornada de referencia, escoger el sábado más frecuente (moda) como fecha base del fin de semana
+    const refWeekends = new Map();
+    refSatCountsByJornada.forEach((counts, j) => {
+        let bestSat = null;
+        let bestCount = -1;
+        counts.forEach((cnt, satMs) => {
+            if (cnt > bestCount || (cnt === bestCount && (bestSat === null || satMs < bestSat))) {
+                bestCount = cnt;
+                bestSat = satMs;
+            }
+        });
+        if (bestSat !== null) {
+            refWeekends.set(j, {
+                jornada: j,
+                satMs: bestSat,
+                sunMs: bestSat + BALANCE_DAY_MS,
+                // Ventana de fin de semana para concentraciones (Viernes a Lunes)
+                weekendStartMs: bestSat - BALANCE_DAY_MS,
+                weekendEndMs: bestSat + 2 * BALANCE_DAY_MS,
+                // Ventana semanal para Veteranos (Viernes anterior a Jueves siguiente)
+                weekStartMs: bestSat - BALANCE_DAY_MS,
+                weekEndMs: bestSat + 5 * BALANCE_DAY_MS
+            });
+        }
+    });
+
+    const refWeekendList = Array.from(refWeekends.values()).sort((a, b) => a.satMs - b.satMs);
+
+    // 2. Vincular cada partido de Veteranos a la jornada de Liga Sènior más cercana en fecha
+    // (priorizando la ventana viernes anterior .. jueves siguiente; máx. 6 días de diferencia)
+    const veteranMatchToRefJornada = new Map();
+    calendar.forEach(m => {
+        if (!m || !BALANCE_VETERAN_TEAMS.has(m.team)) return;
+        const ms = parseBalanceIsoMs(m.date);
+        if (ms === null || refWeekendList.length === 0) return;
+
+        // Primero buscar coincidencia dentro de [viernes anterior .. jueves siguiente]
+        let chosen = null;
+        let bestDist = Infinity;
+        refWeekendList.forEach(w => {
+            if (ms >= w.weekStartMs && ms <= w.weekEndMs) {
+                const dist = Math.abs(ms - w.sunMs);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    chosen = w.jornada;
+                }
+            }
+        });
+
+        // Fallback: jornada de fin de semana más cercana si está a <= 6 días
+        if (chosen === null) {
+            refWeekendList.forEach(w => {
+                const dist = Math.abs(ms - w.sunMs);
+                if (dist <= 6 * BALANCE_DAY_MS && dist < bestDist) {
+                    bestDist = dist;
+                    chosen = w.jornada;
+                }
+            });
+        }
+
+        if (chosen !== null) {
+            veteranMatchToRefJornada.set(m, chosen);
+        }
+    });
+
+    function getMatchesForRound(jNum) {
+        const ref = refWeekends.get(jNum) || null;
+        return calendar.filter(m => {
+            if (!m || !m.team) return false;
+
+            // Excepción 1: Primera Nacional Femenina (Concentraciones por fin de semana)
+            if (BALANCE_CONCENTRATION_TEAMS.has(m.team)) {
+                if (!ref) return false;
+                const ms = parseBalanceIsoMs(m.date);
+                return ms !== null && ms >= ref.weekendStartMs && ms <= ref.weekendEndMs;
+            }
+
+            // Excepción 2: Equipos de Veteranos (vinculación por proximidad de fechas a la jornada Sènior)
+            if (BALANCE_VETERAN_TEAMS.has(m.team)) {
+                return veteranMatchToRefJornada.get(m) === jNum;
+            }
+
+            // Resto de ligas Sènior / Provinciales / Comarcales
+            return parseBalanceJornadaNum(m.jornada) === jNum;
+        });
+    }
+
+    const playedJornadas = Array.from(playedRefJornadasSet).sort((a, b) => a - b);
+    const availableJornadas = playedJornadas.length > 0
+        ? playedJornadas
+        : Array.from(allRefJornadasSet).sort((a, b) => a - b);
+
+    if (availableJornadas.length === 0) {
+        summaryEl.innerHTML = '<p class="text-gray">No hay jornadas disponibles para mostrar.</p>';
+        return;
+    }
+
+    const latestPlayed = playedJornadas.length > 0
+        ? playedJornadas[playedJornadas.length - 1]
+        : availableJornadas[0];
+
+    selectEl.innerHTML = availableJornadas.map(j => {
+        const ref = refWeekends.get(j);
+        const dateHint = ref ? ` (${formatUtcMsShort(ref.satMs)} - ${formatUtcMsShort(ref.sunMs)})` : '';
+        return `<option value="${j}" ${j === latestPlayed ? 'selected' : ''}>Jornada ${j}${dateHint}</option>`;
+    }).join('');
+
+    let currentActaMatches = [];
+
+    function renderJornada(jNum) {
+        currentActaMatches = [];
+
+        // Actualizar estado de botones prev/next
+        const idx = availableJornadas.indexOf(jNum);
+        prevBtn.disabled = idx <= 0;
+        nextBtn.disabled = idx < 0 || idx >= availableJornadas.length - 1;
+
+        const ref = refWeekends.get(jNum) || null;
+        if (ref) {
+            metaEl.innerHTML = `<i class="far fa-calendar-alt text-primary"></i> Fin de semana: <strong>${formatUtcMsShort(ref.satMs)} — ${formatUtcMsShort(ref.sunMs)}</strong> <span style="color:#888;">(incluye Veteranos de la semana)</span>`;
+        } else {
+            metaEl.innerHTML = `<i class="far fa-calendar-alt text-primary"></i> Temporada 2026-2027`;
+        }
+
+        const jornadaMatchesAll = getMatchesForRound(jNum);
+
+        // ------------------------------------------
+        // BLOQUE 1: Resumen Global + 14 Equipos
+        // ------------------------------------------
+        let played = 0, wins = 0, losses = 0, draws = 0;
+        const teamCardsHtml = [];
+
+        allTeams.forEach(teamName => {
+            const matches = jornadaMatchesAll.filter(m => m.team === teamName);
+            const leagueId = TEAM_LEAGUE_ID_MAP[teamName] || '';
+            const teamAnchor = leagueId ? `teams.html#${leagueId.replace(/^league-/, '')}` : 'teams.html';
+            const isConcentration = BALANCE_CONCENTRATION_TEAMS.has(teamName);
+            const isVeteran = BALANCE_VETERAN_TEAMS.has(teamName);
+
+            if (matches.length === 0) {
+                const emptySubtitle = isConcentration
+                    ? 'Sin concentración este fin de semana'
+                    : (isVeteran ? 'Sin partido de Veteranos esta semana' : `Sin partido en Jornada ${jNum}`);
+                const emptyPill = isConcentration ? 'Sin concentración' : 'Descansa';
+                teamCardsHtml.push(`
+                    <div class="balance-team-row status-rest">
+                        <div class="balance-team-info">
+                            <a href="${teamAnchor}" class="balance-team-name">${escapeActaHtml(teamName)}</a>
+                            <span class="balance-team-rival">${emptySubtitle}</span>
+                        </div>
+                        <div class="balance-team-right">
+                            <span class="balance-pill pill-rest">${emptyPill}</span>
+                        </div>
+                    </div>
+                `);
+                return;
+            }
+
+            matches.forEach(m => {
+                const parsed = parseBalanceResult(m.result);
+                let rowClass = 'status-pending';
+                let pillHtml = '<span class="balance-pill pill-pending">Pendiente</span>';
+
+                if (parsed.played) {
+                    played++;
+                    if (parsed.outcome === 'win') {
+                        wins++;
+                        rowClass = 'status-win';
+                        pillHtml = `<span class="balance-pill pill-win">${parsed.text}</span>`;
+                    } else if (parsed.outcome === 'loss') {
+                        losses++;
+                        rowClass = 'status-loss';
+                        pillHtml = `<span class="balance-pill pill-loss">${parsed.text}</span>`;
+                    } else {
+                        draws++;
+                        rowClass = 'status-draw';
+                        pillHtml = `<span class="balance-pill pill-draw">${parsed.text}</span>`;
+                    }
+                }
+
+                let actaBtnHtml = '';
+                if (m.acta) {
+                    const actaIdx = currentActaMatches.length;
+                    currentActaMatches.push(m);
+                    actaBtnHtml = `<button type="button" class="balance-acta-btn" data-acta-idx="${actaIdx}" title="Ver Acta Oficial"><i class="fas fa-clipboard-list"></i> Acta</button>`;
+                }
+
+                const locIcon = String(m.location || '').toLowerCase() === 'local' ? '🏠' : '✈️';
+                const mJNum = parseBalanceJornadaNum(m.jornada);
+                let prefixTag = '';
+                if (isConcentration) {
+                    prefixTag = `<span style="color:#ff8a80; font-weight:600;">[Concentración J${mJNum}]</span> `;
+                } else if (isVeteran) {
+                    const shortD = m.date ? formatIsoShortDate(m.date) : '';
+                    prefixTag = `<span style="color:#ffb74d; font-weight:600;">[J${mJNum} Vet${shortD ? ' · ' + shortD : ''}]</span> `;
+                }
+                const rivalText = m.opponent
+                    ? `${prefixTag}${locIcon} vs ${escapeActaHtml(m.opponent)}`
+                    : `${prefixTag}Rival por confirmar`;
+
+                teamCardsHtml.push(`
+                    <div class="balance-team-row ${rowClass}">
+                        <div class="balance-team-info">
+                            <a href="${teamAnchor}" class="balance-team-name">${escapeActaHtml(teamName)}</a>
+                            <span class="balance-team-rival">${rivalText}</span>
+                        </div>
+                        <div class="balance-team-right">
+                            ${actaBtnHtml}
+                            ${pillHtml}
+                        </div>
+                    </div>
+                `);
+            });
+        });
+
+        const winPct = played > 0 ? Math.round((wins / played) * 100) : 0;
+        const lossPct = played > 0 ? Math.round((losses / played) * 100) : 0;
+        const drawChip = draws > 0 ? `<div class="balance-kpi-card kpi-draw"><span class="balance-kpi-val">${draws}</span><span class="balance-kpi-label">Empates</span></div>` : '';
+
+        summaryEl.innerHTML = `
+            <div class="balance-block-header">
+                <div>
+                    <span class="balance-kicker">Marcador Global del Club · Semana de Referencia</span>
+                    <h2 class="font-heading balance-block-title">Resumen de la Jornada ${jNum}</h2>
+                </div>
+                <span class="balance-eff-badge ${winPct >= 50 ? 'eff-good' : 'eff-low'}">${winPct}% Efectividad</span>
+            </div>
+
+            <div class="balance-kpi-grid ${draws > 0 ? 'has-draws' : ''}">
+                <div class="balance-kpi-card">
+                    <span class="balance-kpi-val">${played}</span>
+                    <span class="balance-kpi-label">Partidos Jugados</span>
+                </div>
+                <div class="balance-kpi-card kpi-win">
+                    <span class="balance-kpi-val">${wins}</span>
+                    <span class="balance-kpi-label">Victorias</span>
+                </div>
+                <div class="balance-kpi-card kpi-loss">
+                    <span class="balance-kpi-val">${losses}</span>
+                    <span class="balance-kpi-label">Derrotas</span>
+                </div>
+                ${drawChip}
+                <div class="balance-kpi-card kpi-pct">
+                    <span class="balance-kpi-val">${winPct}%</span>
+                    <span class="balance-kpi-label">Efectividad Global</span>
+                </div>
+            </div>
+
+            <div class="balance-progress-wrap" aria-label="Proporción de victorias y derrotas">
+                <div class="balance-progress-win" style="width:${winPct}%;"></div>
+                <div class="balance-progress-loss" style="width:${lossPct}%;"></div>
+            </div>
+
+            <div class="balance-results-grid">
+                ${teamCardsHtml.join('')}
+            </div>
+        `;
+
+        // Vincular botones de Acta Oficial
+        summaryEl.querySelectorAll('.balance-acta-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const m = currentActaMatches[Number(btn.getAttribute('data-acta-idx'))];
+                if (m && typeof window.openActaModal === 'function') {
+                    window.openActaModal(m);
+                }
+            });
+        });
+
+        // ------------------------------------------
+        // BLOQUE 2: Jugadores Destacados ("Pleno de 2 Puntos")
+        // ------------------------------------------
+        const plenos = [];
+        jornadaMatchesAll.forEach(m => {
+            if (!m.acta || !Array.isArray(m.acta.encuentros)) return;
+            const acta = m.acta;
+            const rivalClub = m.opponent || (acta.condicion === 'Local' ? acta.visitante : acta.local) || '';
+            const playerMap = new Map();
+
+            acta.encuentros.forEach(enc => {
+                if (String(enc.tipo || 'Individual').toLowerCase() === 'dobles') return;
+                const rawName = String(enc.jugador_falcons || '').trim();
+                if (!rawName || rawName === '-') return;
+                const key = rawName.toUpperCase();
+                if (!playerMap.has(key)) {
+                    playerMap.set(key, {
+                        name: rawName,
+                        team: m.team,
+                        rivalClub: rivalClub,
+                        pj: 0,
+                        pg: 0,
+                        winScores: [],
+                        matchRef: m
+                    });
+                }
+                const entry = playerMap.get(key);
+                const sf = Number(enc.sets_falcons) || 0;
+                const sr = Number(enc.sets_rival) || 0;
+                entry.pj += 1;
+                if (sf > sr) {
+                    entry.pg += 1;
+                    entry.winScores.push({ score: `${sf}-${sr}`, rival: String(enc.jugador_rival || '') });
+                }
+            });
+
+            playerMap.forEach(p => {
+                if (p.pg >= 2) {
+                    plenos.push(p);
+                }
+            });
+        });
+
+        plenos.sort((a, b) =>
+            b.pg - a.pg ||
+            allTeams.indexOf(a.team) - allTeams.indexOf(b.team) ||
+            a.name.localeCompare(b.name)
+        );
+
+        const plenoCardsHtml = plenos.length > 0
+            ? plenos.map(p => {
+                const isPerfect = p.pg === p.pj;
+                const badgeText = isPerfect ? `⭐ Pleno ${p.pg}/${p.pj}` : `⭐ ${p.pg}/${p.pj} pts`;
+                const scoresJoined = p.winScores.map(w => `<strong>${escapeActaHtml(w.score)}</strong>`).join(' y ');
+                return `
+                    <div class="pleno-card">
+                        <div class="pleno-card-top">
+                            <span class="pleno-badge">${badgeText}</span>
+                            <span class="pleno-team">${escapeActaHtml(p.team)}</span>
+                        </div>
+                        <div class="pleno-player-name">${escapeActaHtml(p.name)}</div>
+                        <div class="pleno-detail">
+                            <span>vs ${escapeActaHtml(p.rivalClub)}</span>
+                            <span class="pleno-scores">Sets: ${scoresJoined}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('')
+            : `<div class="balance-empty-state">Ningún jugador registró 2 o más victorias individuales en las actas disponibles de la Jornada ${jNum}.</div>`;
+
+        plenoEl.innerHTML = `
+            <div class="balance-block-header">
+                <div>
+                    <span class="balance-kicker">Rendimiento Individual · Actas Oficiales</span>
+                    <h2 class="font-heading balance-block-title">Jugadores Destacados · Pleno de 2 Puntos</h2>
+                </div>
+                <span class="balance-count-badge">${plenos.length} ${plenos.length === 1 ? 'jugador' : 'jugadores'}</span>
+            </div>
+            <div class="pleno-grid">
+                ${plenoCardsHtml}
+            </div>
+        `;
+
+        // ------------------------------------------
+        // BLOQUE 3: Equipos en Racha (>= 2 victorias seguidas hasta el cierre de la semana seleccionada)
+        // ------------------------------------------
+        const cutoffMs = ref ? ref.weekEndMs : null;
+        const streaks = [];
+        allTeams.forEach(teamName => {
+            const teamPlayed = calendar
+                .filter(m => {
+                    if (!m || m.team !== teamName || !parseBalanceResult(m.result).played) return false;
+                    if (cutoffMs !== null) {
+                        const ms = parseBalanceIsoMs(m.date);
+                        if (ms !== null) return ms <= cutoffMs;
+                    }
+                    return parseBalanceJornadaNum(m.jornada) <= jNum;
+                })
+                .sort((a, b) => {
+                    const ma = parseBalanceIsoMs(a.date);
+                    const mb = parseBalanceIsoMs(b.date);
+                    if (ma !== null && mb !== null && ma !== mb) return ma - mb;
+                    return parseBalanceJornadaNum(a.jornada) - parseBalanceJornadaNum(b.jornada);
+                });
+
+            let streak = 0;
+            for (let i = teamPlayed.length - 1; i >= 0; i--) {
+                const res = parseBalanceResult(teamPlayed[i].result);
+                if (res.outcome === 'win') streak++;
+                else break;
+            }
+
+            if (streak >= 2) {
+                const lastMatch = teamPlayed[teamPlayed.length - 1];
+                const lastFive = teamPlayed.slice(-5).map(m => parseBalanceResult(m.result).outcome);
+                streaks.push({
+                    team: teamName,
+                    streak,
+                    lastMatch,
+                    lastFive
+                });
+            }
+        });
+
+        streaks.sort((a, b) => b.streak - a.streak || allTeams.indexOf(a.team) - allTeams.indexOf(b.team));
+
+        const streakCardsHtml = streaks.length > 0
+            ? streaks.map(s => {
+                const leagueId = TEAM_LEAGUE_ID_MAP[s.team] || '';
+                const teamAnchor = leagueId ? `teams.html#${leagueId.replace(/^league-/, '')}` : 'teams.html';
+                const dotsHtml = s.lastFive.map(o =>
+                    `<span class="form-dot form-${o}" title="${o === 'win' ? 'Victoria' : (o === 'loss' ? 'Derrota' : 'Empate')}">${o === 'win' ? 'V' : (o === 'loss' ? 'D' : 'E')}</span>`
+                ).join('');
+                return `
+                    <div class="streak-card">
+                        <div class="streak-card-main">
+                            <a href="${teamAnchor}" class="streak-team-name">${escapeActaHtml(s.team)}</a>
+                            <span class="streak-badge">🔥 Racha de ${s.streak} victorias seguidas</span>
+                        </div>
+                        <div class="streak-card-sub">
+                            <span>Último: ${escapeActaHtml(s.lastMatch.result)} vs ${escapeActaHtml(s.lastMatch.opponent || '')}</span>
+                            <div class="form-dots">${dotsHtml}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('')
+            : `<div class="balance-empty-state">No hay equipos con 2 o más victorias consecutivas hasta la Jornada ${jNum}.</div>`;
+
+        streaksEl.innerHTML = `
+            <div class="balance-block-header">
+                <div>
+                    <span class="balance-kicker">Dinámica Positiva · Hasta J${jNum}</span>
+                    <h2 class="font-heading balance-block-title">Equipos en Racha</h2>
+                </div>
+                <span class="balance-count-badge">${streaks.length}</span>
+            </div>
+            <div class="streak-list">
+                ${streakCardsHtml}
+            </div>
+        `;
+
+        // ------------------------------------------
+        // BLOQUE 4: Equipos en Posición de Ascenso / Play-Off
+        // ------------------------------------------
+        const promoTeams = [];
+        allTeams.forEach(teamName => {
+            const info = rankingsMeta[teamName];
+            if (info && typeof info.pos === 'number' && info.pos >= 1 && info.pos <= 3) {
+                promoTeams.push({
+                    team: teamName,
+                    ...info
+                });
+            }
+        });
+
+        promoTeams.sort((a, b) => a.pos - b.pos || (b.pts || 0) - (a.pts || 0) || allTeams.indexOf(a.team) - allTeams.indexOf(b.team));
+
+        const promoCardsHtml = promoTeams.length > 0
+            ? promoTeams.map(t => {
+                const leagueId = TEAM_LEAGUE_ID_MAP[t.team] || '';
+                const teamAnchor = leagueId ? `teams.html#${leagueId.replace(/^league-/, '')}` : 'teams.html';
+                const posClass = t.pos === 1 ? 'pos-gold' : (t.pos === 2 ? 'pos-promo' : 'pos-playoff');
+                const statusLabel = t.pos === 1
+                    ? '🏆 Líder · Ascenso'
+                    : (t.pos === 2 ? '⬆️ Posición de Ascenso' : '🎯 Zona Play-Off');
+                return `
+                    <div class="promo-card ${posClass}">
+                        <div class="promo-pos-circle">${t.pos}º</div>
+                        <div class="promo-info">
+                            <div class="promo-top-row">
+                                <a href="${teamAnchor}" class="promo-team-name">${escapeActaHtml(t.team)}</a>
+                                <span class="promo-status-badge">${statusLabel}</span>
+                            </div>
+                            <div class="promo-meta-row">
+                                <span><strong>${t.pts}</strong> pts</span>
+                                <span>·</span>
+                                <span>${t.ej} PJ (${t.eg} PG / ${t.ep} PP)</span>
+                                <span>·</span>
+                                <a href="${teamAnchor}" class="promo-link">Ver tabla →</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('')
+            : `<div class="balance-empty-state">Actualmente no hay equipos clasificados en los 3 primeros puestos.</div>`;
+
+        promoEl.innerHTML = `
+            <div class="balance-block-header">
+                <div>
+                    <span class="balance-kicker">Clasificación Actual · Top 3</span>
+                    <h2 class="font-heading balance-block-title">Posición de Ascenso / Play-Off</h2>
+                </div>
+                <span class="balance-count-badge">${promoTeams.length}</span>
+            </div>
+            <div class="promo-list">
+                ${promoCardsHtml}
+            </div>
+        `;
+    }
+
+    selectEl.addEventListener('change', () => {
+        renderJornada(parseInt(selectEl.value, 10));
+    });
+    prevBtn.addEventListener('click', () => {
+        const cur = parseInt(selectEl.value, 10);
+        const idx = availableJornadas.indexOf(cur);
+        if (idx > 0) {
+            selectEl.value = String(availableJornadas[idx - 1]);
+            renderJornada(availableJornadas[idx - 1]);
+        }
+    });
+    nextBtn.addEventListener('click', () => {
+        const cur = parseInt(selectEl.value, 10);
+        const idx = availableJornadas.indexOf(cur);
+        if (idx >= 0 && idx < availableJornadas.length - 1) {
+            selectEl.value = String(availableJornadas[idx + 1]);
+            renderJornada(availableJornadas[idx + 1]);
+        }
+    });
+
+    renderJornada(latestPlayed);
+}
+
+// Initial calls
+document.addEventListener('DOMContentLoaded', () => {
+    initI18n();
+    renderNewsSection();
+    renderSquads();
+    renderNextJornadaPublic();
+    initMatchActas();
+    initPlayerStats();
+    initBalancePage();
+});
+

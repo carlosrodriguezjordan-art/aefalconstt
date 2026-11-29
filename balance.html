@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance por Jornada - AE Falcons</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .page-header { padding-top: 150px; padding-bottom: 45px; text-align: center; background: linear-gradient(to bottom, #111, var(--color-bg-dark)); }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <a href="index.html" class="logo" style="display:flex; align-items:center;">
+            <img src="images/Logo.jpg" alt="AE Falcons">
+            <span style="color:white; margin-left:15px; font-weight:700; font-family:var(--font-heading); font-size:1.4rem;">AE Falcons Sabadell</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-i18n="nav_home">Inicio</a></li>
+            <li><a href="index.html#news" data-i18n="nav_news">Noticias</a></li>
+            <li><a href="activities.html" data-i18n="nav_activities">Actividades</a></li>
+            <li><a href="installations.html" data-i18n="nav_installations">Instalaciones</a></li>
+            <li><a href="info.html" data-i18n="nav_info">Información</a></li>
+            <li><a href="coaches.html" data-i18n="nav_coaches">Staff Técnico</a></li>
+            <li><a href="teams.html" data-i18n="nav_teams">Equipos</a></li>
+            <li><a href="next.html" data-i18n="nav_next">Próxima Jornada</a></li>
+            <li><a href="balance.html" class="active" data-i18n="nav_balance">Balance Jornada</a></li>
+            <li><a href="calendar.html" data-i18n="nav_fctt_calendar">Calendari FCTT</a></li>
+            <li><a href="ppxtt.html" data-i18n="nav_ppxtt">PPXTT</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="lang-switcher">
+                <a href="#" class="lang-icon" data-lang="ca" title="Català">
+                    <svg viewBox="0 0 1350 900" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="1350" height="900" fill="#f1bf00"/>
+                        <rect width="1350" height="100" y="100" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="300" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="500" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="700" fill="#d32f2f"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon active" data-lang="es" title="Español">
+                    <svg viewBox="0 0 750 500" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="750" height="500" fill="#c60b1e"/>
+                        <rect width="750" height="250" y="125" fill="#ffc400"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon" data-lang="en" title="English">
+                    <svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                    </svg>
+                </a>
+            </div>
+            <a href="login.html" class="btn btn-outline" data-i18n="nav_login">Login</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="section-title" data-i18n="balance_title">Balance por <span class="text-primary">Jornada</span></h1>
+            <p class="text-gray" style="max-width: 680px; margin: -25px auto 0;" data-i18n="balance_subtitle">Resumen global del club jornada a jornada: resultados de los 14 equipos, jugadores con pleno de victorias, equipos en racha y posiciones de ascenso.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 25px;">
+        <div class="container" id="balance-page-root">
+            <!-- Selector de Jornada -->
+            <div class="balance-controls">
+                <div class="balance-controls-left">
+                    <span class="balance-controls-label"><i class="fas fa-calendar-week text-primary"></i> Seleccionar Jornada</span>
+                    <div class="balance-select-group">
+                        <button type="button" id="balance-prev-btn" class="balance-nav-btn" aria-label="Jornada anterior"><i class="fas fa-chevron-left"></i></button>
+                        <select id="balance-jornada-select" class="balance-select" aria-label="Seleccionar jornada"></select>
+                        <button type="button" id="balance-next-btn" class="balance-nav-btn" aria-label="Jornada siguiente"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="balance-controls-meta" id="balance-jornada-meta"></div>
+            </div>
+
+            <!-- Bloque 1: Resumen Global de Victorias y Derrotas -->
+            <div class="balance-section-card" id="balance-summary-block"></div>
+
+            <!-- Bloque 2: Jugadores Destacados ("Pleno de 2 Puntos") -->
+            <div class="balance-section-card" id="balance-pleno-block"></div>
+
+            <!-- Bloque 3 y 4 en Grid Responsive -->
+            <div class="balance-two-col">
+                <!-- Bloque 3: Equipos en Racha -->
+                <div class="balance-section-card" id="balance-streaks-block"></div>
+
+                <!-- Bloque 4: Equipos en Posición de Ascenso / Play-Off -->
+                <div class="balance-section-card" id="balance-promotion-block"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3 class="font-heading" style="display:flex; align-items:center; justify-content:center;"><img src="images/Logo.jpg" alt="AE Falcons" style="height:120px; width:auto; mix-blend-mode: screen; filter: brightness(1.1);"></h3>
+        <p class="text-gray" style="margin-top: 10px; font-size: 0.9rem;">Formando campeones desde la base hasta la élite.</p>
+    </footer>
+
+    <!-- Core Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/public.js"></script>
+</body>
+</html>

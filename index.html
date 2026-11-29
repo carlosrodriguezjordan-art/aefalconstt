@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AE Falcons de Sabadell</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+            <nav class="navbar">
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <a href="index.html" class="logo" style="display:flex; align-items:center;">
+            <img src="images/Logo.jpg" alt="AE Falcons">
+            <span style="color:white; margin-left:15px; font-weight:700; font-family:var(--font-heading); font-size:1.4rem;">AE Falcons Sabadell</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-i18n="nav_home">Inicio</a></li>
+            <li><a href="index.html#news" data-i18n="nav_news">Noticias</a></li>
+            <li><a href="activities.html" data-i18n="nav_activities">Actividades</a></li>
+            <li><a href="installations.html" data-i18n="nav_installations">Instalaciones</a></li>
+            <li><a href="info.html" data-i18n="nav_info">Información</a></li>
+            <li><a href="coaches.html" data-i18n="nav_coaches">Staff Técnico</a></li>
+            <li><a href="teams.html" data-i18n="nav_teams">Equipos</a></li>
+            <li><a href="next.html" data-i18n="nav_next">Próxima Jornada</a></li>
+            <li><a href="balance.html" data-i18n="nav_balance">Balance Jornada</a></li>
+            <li><a href="calendar.html" data-i18n="nav_fctt_calendar">Calendari FCTT</a></li>
+            <li><a href="ppxtt.html" data-i18n="nav_ppxtt">PPXTT</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="lang-switcher">
+                <a href="#" class="lang-icon" data-lang="ca" title="Català">
+                    <svg viewBox="0 0 1350 900" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="1350" height="900" fill="#f1bf00"/>
+                        <rect width="1350" height="100" y="100" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="300" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="500" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="700" fill="#d32f2f"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon active" data-lang="es" title="Español">
+                    <svg viewBox="0 0 750 500" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="750" height="500" fill="#c60b1e"/>
+                        <rect width="750" height="250" y="125" fill="#ffc400"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon" data-lang="en" title="English">
+                    <svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                    </svg>
+                </a>
+            </div>
+            <a href="login.html" class="btn btn-outline" data-i18n="nav_login">Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 data-i18n="hero_title"><span class="text-primary">Fortalece</span><br>Tu Determinación</h1>
+            <p data-i18n="hero_p">Únete a la vibrante comunidad del AE Falcons de Sabadell. Disfruta de entrenamientos exclusivos, las mejores instalaciones y un ambiente inmejorable para alcanzar tu máximo nivel deportivo.</p>
+            <div class="hero-buttons">
+                <a href="info.html" class="btn btn-primary" data-i18n="hero_btn_join">Unirse / Probar</a>
+                <a href="activities.html" class="btn btn-outline" data-i18n="hero_btn_activities">Ver Actividades</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teams Overview -->
+    <section class="section" id="teams" style="background: #000; padding: 100px 5% 60px;">
+        <div class="container">
+            <h2 class="section-title" data-i18n="section_teams_title">Els Nostres <span class="text-primary">Equips</span> i Clasificacions</h2>
+            <p class="text-center text-gray" style="margin-top: -30px; margin-bottom: 50px;" data-i18n="section_teams_p">Segueix el rendiment de tots els nostres equips en les seves respectives categories.</p>
+            
+            <div class="teams-gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                <!-- National Teams -->
+                <div class="card team-category-card" style="padding:0; overflow:hidden; border-top: none; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 12px; background: #1a1a1a; cursor:pointer; height: 100%; display: flex; flex-direction: column;" onclick="location.href='teams.html?cat=primn'">
+                    <div style="height: 220px; overflow: hidden; position: relative;">
+                         <img src="images/Masia.jpg" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); transition: 0.5s;">
+                         <div style="position: absolute; bottom: 0; left: 0; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.95)); width: 100%;">
+                             <h3 style="margin: 0; color:var(--color-primary); font-size: 1.6rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); font-family: var(--font-heading);">EQUIPOS NACIONALES</h3>
+                         </div>
+                    </div>
+                    <div style="padding: 25px; text-align: left; flex-grow: 1; display: flex; flex-direction: column;">
+                         <ul style="list-style: none; flex-grow: 1;">
+                             <li style="margin-bottom: 10px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 10px;"><span style="color:var(--color-primary); font-size: 1.2rem;">•</span> Primera Nacional Masculina</li>
+                             <li style="margin-bottom: 10px; font-weight: 500; color: #aaa; display: flex; align-items: center; gap: 10px;"><span style="color:var(--color-primary);">•</span> Tercera Nacional Masculina</li>
+                             <li style="margin-bottom: 10px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 10px;"><span style="color:var(--color-primary); font-size: 1.2rem;">•</span> División de Honor Femenina</li>
+                             <li style="margin-bottom: 10px; font-weight: 500; color: #aaa; display: flex; align-items: center; gap: 10px;"><span style="color:var(--color-primary);">•</span> Primera Nacional Femenina</li>
+                         </ul>
+                         <button class="btn btn-primary" style="width: 100%; letter-spacing: 2px; font-size: 0.8rem; margin-top: 20px;">CLASSIFICACIONS</button>
+                    </div>
+                </div>
+
+                <!-- Provincial Teams -->
+                <div class="card team-category-card" style="padding:0; overflow:hidden; border-top: none; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 12px; background: #1a1a1a; cursor:pointer; height: 100%; display: flex; flex-direction: column;" onclick="location.href='teams.html?cat=pref'">
+                    <div style="height: 220px; overflow: hidden; position: relative;">
+                         <img src="images/Sala Can Balsach.jpg" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); transition: 0.5s;">
+                         <div style="position: absolute; bottom: 0; left: 0; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.95)); width: 100%;">
+                             <h3 style="margin: 0; color:var(--color-primary); font-size: 1.6rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); font-family: var(--font-heading);">CATEGORÍAS PROVINCIALES</h3>
+                         </div>
+                    </div>
+                    <div style="padding: 25px; text-align: left; flex-grow: 1; display: flex; flex-direction: column;">
+                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex-grow: 1;">
+                            <ul style="list-style: none;">
+                                <li style="margin-bottom: 8px; font-size: 0.85rem; font-weight: 500; color: #aaa;">• Preferente</li>
+                                <li style="margin-bottom: 8px; font-size: 0.85rem; font-weight: 500; color: #aaa;">• 2ª A "A"</li>
+                                <li style="margin-bottom: 8px; font-size: 0.85rem; font-weight: 500; color: #aaa;">• 2ª A "B"</li>
+                                <li style="margin-bottom: 8px; font-size: 0.85rem; font-weight: 500; color: #aaa;">• 2ª B</li>
+                            </ul>
+                            <ul style="list-style: none;">
+                                <li style="margin-bottom: 8px; font-size: 0.85rem; font-weight: 500; color: #aaa;">• 3ª A "A"</li>
+                                <li style="margin-bottom: 8px; font-size: 0.85rem; font-weight: 500; color: #aaa;">• 3ª A "B"</li>
+                                <li style="margin-bottom: 8px; font-size: 0.85rem; font-weight: 500; color: #aaa;">• Primera Comarcal</li>
+                                <li style="margin-bottom: 8px; font-size: 0.85rem; font-weight: 500; color: #aaa;">• Segunda Comarcal</li>
+                            </ul>
+                         </div>
+                         <button class="btn btn-primary" style="width: 100%; letter-spacing: 2px; font-size: 0.8rem; margin-top: 20px;">CLASSIFICACIONS</button>
+                    </div>
+                </div>
+
+                <!-- Veteran Teams -->
+                <div class="card team-category-card" style="padding:0; overflow:hidden; border-top: none; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 12px; background: #1a1a1a; cursor:pointer; height: 100%; display: flex; flex-direction: column;" onclick="location.href='teams.html?cat=vet3b'">
+                    <div style="height: 220px; overflow: hidden; position: relative;">
+                         <img src="images/Sala Can Balsach.jpg" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); transition: 0.5s;">
+                         <div style="position: absolute; bottom: 0; left: 0; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.95)); width: 100%;">
+                             <h3 style="margin: 0; color:var(--color-primary); font-size: 1.6rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); font-family: var(--font-heading);">EQUIPOS DE VETERANOS</h3>
+                         </div>
+                    </div>
+                    <div style="padding: 25px; text-align: left; flex-grow: 1; display: flex; flex-direction: column;">
+                         <ul style="list-style: none; flex-grow: 1;">
+                             <li style="margin-bottom: 12px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 10px;"><span style="color:var(--color-primary); font-size: 1.2rem;">•</span> 3ª B de Veteranos</li>
+                             <li style="margin-bottom: 12px; font-weight: 500; color: #aaa; display: flex; align-items: center; gap: 10px;"><span style="color:var(--color-primary);">•</span> 4ª C de Veteranos</li>
+                         </ul>
+                         <button class="btn btn-primary" style="width: 100%; letter-spacing: 2px; font-size: 0.8rem; margin-top: 20px;">CLASSIFICACIONS</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="section" id="news" style="background: #111;">
+        <div class="container">
+            <h2 class="section-title" data-i18n="news_section_title">Últimas <span class="text-primary">Noticias</span></h2>
+            <p class="text-center text-gray" style="margin-top: -30px; margin-bottom: 40px;" data-i18n="news_section_p">Infórmate de toda la actualidad del AE Falcons Sabadell.</p>
+            <div class="grid" id="news-container">
+                <!-- News content will be injected here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="values_title">Nuestros <span class="text-primary">Valores</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3 data-i18n="val_comp_h3">Compromiso</h3>
+                    <p data-i18n="val_comp_p">Nuestra dedicación al deporte y al club es total. Entrenamos duro para superar nuestros límites diarios y alcanzar los objetivos propuestos.</p>
+                </div>
+                <div class="card">
+                    <h3 data-i18n="val_resp_h3">Respeto</h3>
+                    <p data-i18n="val_resp_p">Fomentamos el compañerismo y el juego limpio dentro y fuera de las pistas. Somos una familia unida por la pasión deportiva.</p>
+                </div>
+                <div class="card">
+                    <h3 data-i18n="val_exc_h3">Excelencia</h3>
+                    <p data-i18n="val_exc_p">Buscamos la máxima calidad en nuestros métodos de formación, con entrenadores capacitados y una preparación muy competitiva.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3 class="font-heading" style="display:flex; align-items:center; justify-content:center;"><img src="images/Logo.jpg" alt="AE Falcons" style="height:120px; width:auto; mix-blend-mode: screen; filter: brightness(1.1);"></h3>
+        <p class="text-gray" style="margin-top: 10px;" data-i18n="footer_rights">© 2026 Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/public.js"></script>
+</body>
+</html>
+
+
+

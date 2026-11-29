@@ -1,0 +1,46 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Python (runner / desarrollo local)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Scripts temporales de mantenimiento en la raíz (se conserva .github/scripts/)
+/*.ps1
+/*.py
+/*.pl
+/clean_html.js
+
+# Archivos HTML de pruebas, volcados de scraping y copias de seguridad
+/copaf.html
+/dhf*.html
+/primf.html
+/quaa.html
+/rfetm.html
+/segb.html
+/table_*.html
+/teams_backup.html
+/teams_clean.html
+/teams_fixed2.html
+/tera.html
+/terb.html
+/termn.html
+/vet4b.html
+/next_test.html
+/firebase_*.html
+
+# Copias temporales de dashboard.js
+/js/dashboard_*.js
+
+# Documentos y paquetes temporales fuera de producción
+/tmp_docx/
+/classificaciones rtbtt/
+/peticion.zip
+/ranking_rtbtt.pdf

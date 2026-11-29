@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="info_title">Información del Club - AE Falcons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header { padding-top: 150px; padding-bottom: 50px; text-align: center; background: linear-gradient(to bottom, #111, var(--color-bg-dark)); }
+        .pricing-table { width: 100%; border-collapse: collapse; margin-top: 30px; background-color: var(--color-bg-card); border-radius: 8px; overflow: hidden; }
+        .pricing-table th, .pricing-table td { padding: 20px; text-align: left; border-bottom: 1px solid #333; }
+        .pricing-table th { background-color: rgba(211, 47, 47, 0.1); color: var(--color-primary); font-family: var(--font-heading); text-transform: uppercase; font-size: 1.1rem; }
+        .pricing-table tr:last-child td { border-bottom: none; }
+        
+        .form-container { background-color: var(--color-bg-card); padding: 40px; border-radius: 8px; border-top: 4px solid var(--color-primary); margin-top: 50px; }
+    </style>
+</head>
+<body>
+            <nav class="navbar">
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <a href="index.html" class="logo" style="display:flex; align-items:center;">
+            <img src="images/Logo.jpg" alt="AE Falcons">
+            <span style="color:white; margin-left:15px; font-weight:700; font-family:var(--font-heading); font-size:1.4rem;">AE Falcons Sabadell</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-i18n="nav_home">Inicio</a></li>
+            <li><a href="index.html#news" data-i18n="nav_news">Noticias</a></li>
+            <li><a href="activities.html" data-i18n="nav_activities">Actividades</a></li>
+            <li><a href="installations.html" data-i18n="nav_installations">Instalaciones</a></li>
+            <li><a href="info.html" data-i18n="nav_info">Información</a></li>
+            <li><a href="coaches.html" data-i18n="nav_coaches">Staff Técnico</a></li>
+            <li><a href="teams.html" data-i18n="nav_teams">Equipos</a></li>
+            <li><a href="next.html" data-i18n="nav_next">Próxima Jornada</a></li>
+            <li><a href="balance.html" data-i18n="nav_balance">Balance Jornada</a></li>
+            <li><a href="calendar.html" data-i18n="nav_fctt_calendar">Calendari FCTT</a></li>
+            <li><a href="ppxtt.html" data-i18n="nav_ppxtt">PPXTT</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="lang-switcher">
+                <a href="#" class="lang-icon" data-lang="ca" title="Català">
+                    <svg viewBox="0 0 1350 900" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="1350" height="900" fill="#f1bf00"/>
+                        <rect width="1350" height="100" y="100" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="300" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="500" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="700" fill="#d32f2f"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon active" data-lang="es" title="Español">
+                    <svg viewBox="0 0 750 500" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="750" height="500" fill="#c60b1e"/>
+                        <rect width="750" height="250" y="125" fill="#ffc400"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon" data-lang="en" title="English">
+                    <svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                    </svg>
+                </a>
+            </div>
+            <a href="login.html" class="btn btn-outline" data-i18n="nav_login">Login</a>
+        </div>
+    </nav>
+
+
+
+    <section class="section" style="padding-top: 120px;">
+        <div class="container">
+            
+            <div style="text-align: center; margin-bottom: 10px;">
+                <span style="display: inline-block; background: rgba(211,47,47,0.12); color: var(--color-primary); font-size: 0.8rem; font-weight: 600; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px;" data-i18n="level_prices">Temporada 2025/26</span>
+            </div>
+            <h2 class="section-title" style="margin-bottom: 8px; text-align: center;" data-i18n="prices_title">Opcions d'Entrenament • <span class="text-primary">Quotes</span></h2>
+            <p class="text-gray" style="text-align:center; margin-bottom: 6px; font-size: 0.9rem;" data-i18n="prices_enroll">
+                <strong style="color:#ccc;" data-i18n="prices_enroll_label">Matrícula:</strong> 35 € en efectiu / VISA (nous jugadors Federats o Escola TT)
+            </p>
+            <p class="text-gray" style="text-align:center; margin-bottom: 30px; font-size: 0.9rem;" data-i18n="prices_member">
+                <strong style="color:#ccc;" data-i18n="prices_member_label">Soci:</strong> Preus en función del grup (nen / jove / adult / jubilat / adaptat)
+            </p>
+
+            <div style="overflow-x: auto; border-radius: 10px; border: 1px solid #333;">
+                <table style="width:100%; border-collapse: collapse; font-size: 0.88rem; background: var(--color-bg-card);">
+                    <thead>
+                        <tr style="background: rgba(211,47,47,0.15);">
+                            <th style="padding: 12px 10px; text-align: center; color: var(--color-primary); font-family: var(--font-heading); text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--color-primary); width: 30px;">#</th>
+                            <th style="padding: 12px 14px; text-align: left; color: var(--color-primary); font-family: var(--font-heading); text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--color-primary);" data-i18n="col_quota">Tipus Quota</th>
+                            <th style="padding: 12px 14px; text-align: right; color: var(--color-primary); font-family: var(--font-heading); text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--color-primary);" data-i18n="col_annual">Anual</th>
+                            <th style="padding: 12px 14px; text-align: left; color: var(--color-primary); font-family: var(--font-heading); text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--color-primary);" data-i18n="col_payment">Pagament</th>
+                            <th style="padding: 12px 14px; text-align: right; color: var(--color-primary); font-family: var(--font-heading); text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--color-primary);" data-i18n="col_monthly">Cost mensual</th>
+                            <th style="padding: 12px 14px; text-align: left; color: var(--color-primary); font-family: var(--font-heading); text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--color-primary);" data-i18n="col_obs">Observacions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Fila 1 -->
+                        <tr style="border-bottom: 1px solid #2a2a2a;">
+                            <td style="padding: 13px 10px; text-align:center; color: var(--color-primary); font-weight:700;">1</td>
+                            <td style="padding: 13px 14px; font-weight:600; color: white;" data-i18n="type_federat">Federat</td>
+                            <td style="padding: 13px 14px; text-align:right; color: #ff9800; font-weight:700; white-space:nowrap;">512,00 €</td>
+                            <td style="padding: 13px 14px; color: #bbb; font-size:0.82rem;">185 € Set / 185 € Gen / 142 € Abr</td>
+                            <td style="padding: 13px 14px; text-align:right; color: #ccc; white-space:nowrap;">46,54 € al mes x 11 mesos</td>
+                            <td style="padding: 13px 14px; color: #999; font-size: 0.8rem;" data-i18n="obs_federat">1/2/3/4 dies setmana amb entrenador jugadors federats</td>
+                        </tr>
+                        <!-- Fila 2 -->
+                        <tr style="border-bottom: 1px solid #2a2a2a; background: rgba(255,255,255,0.02);">
+                            <td style="padding: 13px 10px; text-align:center; color: var(--color-primary); font-weight:700;">2</td>
+                            <td style="padding: 13px 14px; font-weight:600; color: white;" data-i18n="type_federat_fem">Federat Fem</td>
+                            <td style="padding: 13px 14px; text-align:right; color: #ff9800; font-weight:700; white-space:nowrap;">444,00 €</td>
+                            <td style="padding: 13px 14px; color: #bbb; font-size:0.82rem;">185 € Set / 175 € Gen / 84 € Abr</td>
+                            <td style="padding: 13px 14px; text-align:right; color: #ccc; white-space:nowrap;">40,36 € al mes x 11 mesos</td>
+                            <td style="padding: 13px 14px; color: #999; font-size: 0.8rem;" data-i18n="obs_federat">1/2/3/4 dies setmana amb entrenador jugadors federats</td>
+                        </tr>
+                        <!-- Fila 3 -->
+                        <tr style="border-bottom: 1px solid #2a2a2a;">
+                            <td style="padding: 13px 10px; text-align:center; color: var(--color-primary); font-weight:700;">3</td>
+                            <td style="padding: 13px 14px; font-weight:600; color: white;" data-i18n="type_extern">Extern</td>
+                            <td style="padding: 13px 14px; text-align:right; color: #ff9800; font-weight:700; white-space:nowrap;">176,00 €</td>
+                            <td style="padding: 13px 14px; color: #bbb; font-size:0.82rem;">90 € Octubre / 86 € Gener</td>
+                            <td style="padding: 13px 14px; text-align:right; color: #ccc; white-space:nowrap;">16 € al mes x 11 mesos</td>
+                            <td style="padding: 13px 14px; color: #999; font-size: 0.8rem;" data-i18n="obs_extern">Jugadors d'altres clubs que venen a entrenar</td>
+                        </tr>
+                        <!-- Fila 4 -->
+                        <tr style="border-bottom: 1px solid #2a2a2a; background: rgba(255,255,255,0.02);">
+                            <td style="padding: 13px 10px; text-align:center; color: var(--color-primary); font-weight:700;">4</td>
+                            <td style="padding: 13px 14px; font-weight:600; color: white;" data-i18n="type_escola">Escola TT</td>
+                            <td style="padding: 13px 14px; text-align:right; color: #ff9800; font-weight:700; white-space:nowrap;">478,00 €</td>
+                            <td style="padding: 13px 14px; color: #bbb; font-size:0.82rem;">185 € Oct / 185 € Gen / 108 € Abr</td>
+                            <td style="padding: 13px 14px; text-align:right; color: #ccc; white-space:nowrap;">43,45 € al mes x 11 mesos</td>
+                            <td style="padding: 13px 14px; color: #999; font-size: 0.8rem;" data-i18n="obs_escola">1/2/3/4 dies a la setmana amb entrenador sense federar</td>
+                        </tr>
+                        <!-- Fila 5 -->
+                        <tr>
+                            <td style="padding: 13px 10px; text-align:center; color: var(--color-primary); font-weight:700;">5</td>
+                            <td style="padding: 13px 14px; font-weight:600; color: white;" data-i18n="type_escola_fem">Escola TT Fem</td>
+                            <td style="padding: 13px 14px; text-align:right; color: #ff9800; font-weight:700; white-space:nowrap;">409,00 €</td>
+                            <td style="padding: 13px 14px; color: #bbb; font-size:0.82rem;">185 € Oct / 150 € Gen / 74 € Abr</td>
+                            <td style="padding: 13px 14px; text-align:right; color: #ccc; white-space:nowrap;">37,18 € al mes x 11 mesos</td>
+                            <td style="padding: 13px 14px; color: #999; font-size: 0.8rem;" data-i18n="obs_escola">1/2/3/4 dies a la setmana amb entrenador sense federar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Descomptes Familiars -->
+            <div style="margin-top: 24px; background: rgba(0,0,0,0.25); border-radius: 8px; padding: 20px 24px; border: 1px solid #2a2a2a;">
+                <h4 style="font-size: 0.9rem; color: var(--color-primary); font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;" data-i18n="discounts_title">Descomptes Familiars</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px;">
+                    <div style="display:flex; align-items:flex-start; gap:12px; background: rgba(255,255,255,0.03); padding: 12px 14px; border-radius: 6px; border: 1px solid #333;">
+                        <span style="background: rgba(211,47,47,0.2); color: var(--color-primary); font-weight:700; font-size:0.9rem; padding: 4px 10px; border-radius: 20px; white-space:nowrap;">10%</span>
+                        <div>
+                            <div style="color: #ccc; font-size:0.82rem; font-weight:600;" data-i18n="disc_10_cond">Mínim tres membres familiars "directes"</div>
+                            <div style="color: #777; font-size:0.78rem; margin-top:3px;" data-i18n="disc_10_desc">Apliquem un 10% a totes les quotes de la família</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:flex-start; gap:12px; background: rgba(255,255,255,0.03); padding: 12px 14px; border-radius: 6px; border: 1px solid #333;">
+                        <span style="background: rgba(211,47,47,0.25); color: var(--color-primary); font-weight:700; font-size:0.9rem; padding: 4px 10px; border-radius: 20px; white-space:nowrap;">15%</span>
+                        <div>
+                            <div style="color: #ccc; font-size:0.82rem; font-weight:600;" data-i18n="disc_15_cond">Mínim quatre membres familiars "directes"</div>
+                            <div style="color: #777; font-size:0.78rem; margin-top:3px;" data-i18n="disc_15_desc">Apliquem un 15% a totes les quotes de la família</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:flex-start; gap:12px; background: rgba(255,255,255,0.03); padding: 12px 14px; border-radius: 6px; border: 1px solid #333;">
+                        <span style="background: rgba(211,47,47,0.3); color: var(--color-primary); font-weight:700; font-size:0.9rem; padding: 4px 10px; border-radius: 20px; white-space:nowrap;">25%</span>
+                        <div>
+                            <div style="color: #ccc; font-size:0.82rem; font-weight:600;" data-i18n="disc_25_cond">Mínim cinc membres familiars "directes"</div>
+                            <div style="color: #777; font-size:0.78rem; margin-top:3px;" data-i18n="disc_25_desc">Apliquem un 25% a totes les quotes de la família</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid" style="margin-top: 60px;">
+                <div class="form-container">
+                    <h2 class="font-heading" data-i18n="trial_title">Solicitar Prueba Gratuita</h2>
+                    <p class="text-gray mb-4" data-i18n="trial_p">Ven a probar un entrenamiento sin compromiso y descubre el ambiente de nuestro club.</p>
+                    
+                    <form onsubmit="submitTrialRequest(event)">
+                        <div class="form-group">
+                            <label data-i18n="form_name">Nombre y Apellidos</label>
+                            <input type="text" id="trialName" class="form-control" required placeholder="Tu nombre completo">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="form_age">Edad</label>
+                            <input type="number" id="trialAge" class="form-control" required min="5" max="99" placeholder="Tu edad">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="form_email">Correo Electrónico</label>
+                            <input type="email" id="trialEmail" class="form-control" required placeholder="tu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="form_phone">Teléfono de Contacto</label>
+                            <input type="tel" id="trialPhone" class="form-control" required placeholder="Tu número">
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-4" style="width: 100%;" data-i18n="form_send">Enviar Solicitud</button>
+                    </form>
+
+    <!-- Firebase Scripts Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script src="js/public.js"></script>
+    <script>
+    async function submitTrialRequest(event) {
+        event.preventDefault();
+        const request = {
+            id: Date.now(),
+            name: document.getElementById('trialName').value,
+            age: document.getElementById('trialAge').value,
+            email: document.getElementById('trialEmail').value,
+            phone: document.getElementById('trialPhone').value,
+            date: new Date().toLocaleDateString('es-ES'),
+            status: 'pendiente'
+        };
+        
+        // Local save
+        const existing = JSON.parse(localStorage.getItem('trialRequests') || '[]');
+        existing.push(request);
+        localStorage.setItem('trialRequests', JSON.stringify(existing));
+        
+        // Firebase save
+        if (window.db) {
+            try {
+                await window.db.collection("trialRequests").add(request);
+                if (window.logActivity) window.logActivity('new_trial_request', { name: request.name });
+            } catch (e) {
+                console.error("Firebase error:", e);
+            }
+        }
+        
+        alert(translations[currentLang].trial_alert || '¡Solicitud enviada correctamente!');
+        event.target.reset();
+    }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

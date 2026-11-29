@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="nav_ppxtt">Torneos PPXTT - AE Falcons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header { padding-top: 150px; padding-bottom: 50px; text-align: center; background: linear-gradient(to bottom, #111, var(--color-bg-dark)); }
+        .tournament-card { border-left: 4px solid var(--color-primary); transition: transform 0.3s ease; }
+        .tournament-card:hover { transform: translateY(-5px); }
+        .tournament-date { font-family: 'Oswald', sans-serif; font-size: 1.5rem; color: var(--color-primary); margin-bottom: 10px; }
+        .tournament-info { display: flex; align-items: center; gap: 10px; color: #ccc; margin-top: 10px; font-size: 0.9rem; }
+        .badge { background: rgba(211, 47, 47, 0.2); color: var(--color-primary); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <a href="index.html" class="logo" style="display:flex; align-items:center;">
+            <img src="images/Logo.jpg" alt="AE Falcons">
+            <span style="color:white; margin-left:15px; font-weight:700; font-family:var(--font-heading); font-size:1.4rem;">AE Falcons Sabadell</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-i18n="nav_home">Inicio</a></li>
+            <li><a href="index.html#news" data-i18n="nav_news">Noticias</a></li>
+            <li><a href="activities.html" data-i18n="nav_activities">Actividades</a></li>
+            <li><a href="installations.html" data-i18n="nav_installations">Instalaciones</a></li>
+            <li><a href="info.html" data-i18n="nav_info">Información</a></li>
+            <li><a href="coaches.html" data-i18n="nav_coaches">Staff Técnico</a></li>
+            <li><a href="teams.html" data-i18n="nav_teams">Equipos</a></li>
+            <li><a href="next.html" data-i18n="nav_next">Próxima Jornada</a></li>
+            <li><a href="balance.html" data-i18n="nav_balance">Balance Jornada</a></li>
+            <li><a href="calendar.html" data-i18n="nav_fctt_calendar">Calendari FCTT</a></li>
+            <li><a href="ppxtt.html" data-i18n="nav_ppxtt">PPXTT</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="lang-switcher">
+                <a href="#" class="lang-icon" data-lang="ca" title="Català">
+                    <svg viewBox="0 0 1350 900" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="1350" height="900" fill="#f1bf00"/>
+                        <rect width="1350" height="100" y="100" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="300" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="500" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="700" fill="#d32f2f"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon active" data-lang="es" title="Español">
+                    <svg viewBox="0 0 750 500" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="750" height="500" fill="#c60b1e"/>
+                        <rect width="750" height="250" y="125" fill="#ffc400"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon" data-lang="en" title="English">
+                    <svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                    </svg>
+                </a>
+            </div>
+            <a href="login.html" class="btn btn-outline" data-i18n="nav_login">Login</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="section-title" data-i18n="ppxtt_title">Torneos <span class="text-primary">PPXTT</span> y Opens</h1>
+            <p class="text-gray" style="max-width: 600px; margin: -30px auto 10px;" data-i18n="ppxtt_p">Participa en los torneos populares y opens organizados por el AE Falcons Sabadell.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 20px;">
+        <div class="container">
+            <h2 style="margin-bottom: 30px; font-family: 'Oswald', sans-serif;" data-i18n="next_tournaments">Próximos <span class="text-primary">Torneos PPXTT</span></h2>
+            <div class="grid">
+                <div class="card tournament-card" data-date="2026-11-28">
+                    <div class="tournament-date">28 de Novembre, 2026</div>
+                    <span class="badge">9è OpenClub</span>
+                    <h3 style="margin-top: 15px;">OpenClub Club Falcons</h3>
+                    <p data-i18n="ppxtt_desc_1">Competición puntuable para el ranking PPXTT.</p>
+                    <div style="margin-top: 10px; font-size: 0.85rem; color: #aaa;">
+                        <div>📍 Club Falcons</div>
+                        <div>👥 <span data-i18n="all_categories">Todas las categorías</span></div>
+                        <div>🕐 Matí &nbsp;|&nbsp; 50 <span data-i18n="places">places</span></div>
+                    </div>
+                </div>
+                <div class="card tournament-card" data-date="2026-12-08">
+                    <div class="tournament-date">8 de Desembre, 2026</div>
+                    <span class="badge">10è OpenClub</span>
+                    <h3 style="margin-top: 15px;">OpenClub Club Falcons</h3>
+                    <p data-i18n="ppxtt_desc_2">Jornada festiva de tenis de mesa popular.</p>
+                    <div style="margin-top: 10px; font-size: 0.85rem; color: #aaa;">
+                        <div>📍 Club Falcons</div>
+                        <div>👥 <span data-i18n="all_categories">Todas las categorías</span></div>
+                        <div>🕐 Matí &nbsp;|&nbsp; 50 <span data-i18n="places">places</span></div>
+                    </div>
+                </div>
+                <div class="card tournament-card" data-date="2026-12-19">
+                    <div class="tournament-date">19 de Desembre, 2026</div>
+                    <span class="badge">11è OpenClub</span>
+                    <h3 style="margin-top: 15px;">OpenClub Club Falcons</h3>
+                    <p data-i18n="ppxtt_desc_3">Competición popular abierta a todos los niveles.</p>
+                    <div style="margin-top: 10px; font-size: 0.85rem; color: #aaa;">
+                        <div>📍 Club Falcons</div>
+                        <div>👥 <span data-i18n="all_categories">Todas las categorías</span></div>
+                        <div>🕐 Matí &nbsp;|&nbsp; 50 <span data-i18n="places">places</span></div>
+                    </div>
+                </div>
+                <div class="card tournament-card" data-date="2026-12-27">
+                    <div class="tournament-date">27 de Desembre, 2026</div>
+                    <span class="badge">12è OpenClub Solidari</span>
+                    <h3 style="margin-top: 15px;">OpenClub Club Falcons Solidari</h3>
+                    <p>Edició solidària puntuable per al rànquing PPXTT.</p>
+                    <div style="margin-top: 10px; font-size: 0.85rem; color: #aaa;">
+                        <div>📍 Club Falcons</div>
+                        <div>👥 <span data-i18n="all_categories">Todas las categorías</span></div>
+                        <div>🕐 Matí &nbsp;|&nbsp; 50 <span data-i18n="places">places</span></div>
+                    </div>
+                </div>
+                <div class="card tournament-card" data-date="2027-01-02">
+                    <div class="tournament-date">2 de Gener, 2027</div>
+                    <span class="badge">13è OpenClub</span>
+                    <h3 style="margin-top: 15px;">OpenClub Club Falcons</h3>
+                    <p data-i18n="ppxtt_desc_1">Competición puntuable para el ranking PPXTT.</p>
+                    <div style="margin-top: 10px; font-size: 0.85rem; color: #aaa;">
+                        <div>📍 Club Falcons</div>
+                        <div>👥 <span data-i18n="all_categories">Todas las categorías</span></div>
+                        <div>🕐 Matí &nbsp;|&nbsp; 50 <span data-i18n="places">places</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Season Table -->
+            <div style="margin-top: 60px;">
+                <h2 style="font-family: 'Oswald', sans-serif; margin-bottom: 20px;">Calendari <span class="text-primary">Temporada 2026-2027</span></h2>
+                <div style="overflow-x: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);">
+                    <table style="width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.03);">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--color-primary); background: rgba(211,47,47,0.08);">
+                                <th style="padding: 14px 20px; text-align: left; font-family: 'Oswald', sans-serif; font-size: 0.85rem; text-transform: uppercase; color: var(--color-primary); letter-spacing: 1px;">Edició</th>
+                                <th style="padding: 14px 20px; text-align: left; font-family: 'Oswald', sans-serif; font-size: 0.85rem; text-transform: uppercase; color: var(--color-primary); letter-spacing: 1px;">Data</th>
+                                <th style="padding: 14px 20px; text-align: left; font-family: 'Oswald', sans-serif; font-size: 0.85rem; text-transform: uppercase; color: var(--color-primary); letter-spacing: 1px;">Horari</th>
+                                <th style="padding: 14px 20px; text-align: left; font-family: 'Oswald', sans-serif; font-size: 0.85rem; text-transform: uppercase; color: var(--color-primary); letter-spacing: 1px;">Seu</th>
+                                <th style="padding: 14px 20px; text-align: left; font-family: 'Oswald', sans-serif; font-size: 0.85rem; text-transform: uppercase; color: var(--color-primary); letter-spacing: 1px;">Places</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tournamentTableBody">
+                            <tr class="table-row-tournament" data-date="2026-11-28" style="border-bottom: 1px solid rgba(255,255,255,0.06); transition: background 0.2s;">
+                                <td style="padding: 16px 20px; font-family: 'Oswald', sans-serif; font-size: 1.1rem; color: #fff; font-weight: 600;">9è</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Dissabte, 28 de nov.</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Matí</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Club Falcons</td>
+                                <td style="padding: 16px 20px;"><span style="background: rgba(211,47,47,0.15); color: var(--color-primary); padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">50</span></td>
+                            </tr>
+                            <tr class="table-row-tournament" data-date="2026-12-08" style="border-bottom: 1px solid rgba(255,255,255,0.06); transition: background 0.2s;">
+                                <td style="padding: 16px 20px; font-family: 'Oswald', sans-serif; font-size: 1.1rem; color: #fff; font-weight: 600;">10è</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Dimarts, 8 de des.</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Matí</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Club Falcons</td>
+                                <td style="padding: 16px 20px;"><span style="background: rgba(211,47,47,0.15); color: var(--color-primary); padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">50</span></td>
+                            </tr>
+                            <tr class="table-row-tournament" data-date="2026-12-19" style="border-bottom: 1px solid rgba(255,255,255,0.06); transition: background 0.2s;">
+                                <td style="padding: 16px 20px; font-family: 'Oswald', sans-serif; font-size: 1.1rem; color: #fff; font-weight: 600;">11è</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Dissabte, 19 de des.</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Matí</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Club Falcons</td>
+                                <td style="padding: 16px 20px;"><span style="background: rgba(211,47,47,0.15); color: var(--color-primary); padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">50</span></td>
+                            </tr>
+                            <tr class="table-row-tournament" data-date="2026-12-27" style="border-bottom: 1px solid rgba(255,255,255,0.06); transition: background 0.2s;">
+                                <td style="padding: 16px 20px; font-family: 'Oswald', sans-serif; font-size: 1.1rem; color: #fff; font-weight: 600;">12è Solidari</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Diumenge, 27 de des.</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Matí</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Club Falcons</td>
+                                <td style="padding: 16px 20px;"><span style="background: rgba(211,47,47,0.15); color: var(--color-primary); padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">50</span></td>
+                            </tr>
+                            <tr class="table-row-tournament" data-date="2027-01-02" style="border-bottom: 1px solid rgba(255,255,255,0.06); transition: background 0.2s;">
+                                <td style="padding: 16px 20px; font-family: 'Oswald', sans-serif; font-size: 1.1rem; color: #fff; font-weight: 600;">13è</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Dissabte, 2 de gen.</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Matí</td>
+                                <td style="padding: 16px 20px; color: #ccc;">Club Falcons</td>
+                                <td style="padding: 16px 20px;"><span style="background: rgba(211,47,47,0.15); color: var(--color-primary); padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">50</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px; background: rgba(255,255,255,0.05); padding: 40px; border-radius: 12px; text-align: center;">
+                <h3 class="font-heading" data-i18n="want_join">¿Quieres participar?</h3>
+                <p class="text-gray" style="margin-bottom: 25px;" data-i18n="join_desc">Les inscripcions es realitzen directament a la nostra sala o contactant amb el club.</p>
+                <a href="https://ppxtt.cat/cat/competicio-2/openclub/openclub-falcons/" target="_blank" class="btn btn-primary" data-i18n="ppxtt_official_link">Inscripcions i Resultats (Web Oficial)</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3 class="font-heading" style="display:flex; align-items:center; justify-content:center;"><img src="images/Logo.jpg" alt="AE Falcons" style="height:120px; width:auto; mix-blend-mode: screen; filter: brightness(1.1);"></h3>
+        <p class="text-gray" style="margin-top: 10px;" data-i18n="footer_rights">© 2026 Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/public.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            today.setHours(0,0,0,0);
+
+            // Hide past tournament cards
+            document.querySelectorAll('.tournament-card').forEach(card => {
+                const dateStr = card.getAttribute('data-date');
+                if (dateStr) {
+                    const eventDate = new Date(dateStr);
+                    if (eventDate < today) card.style.display = 'none';
+                }
+            });
+
+            // Check if all cards are hidden
+            const grid = document.querySelector('.grid');
+            if (grid) {
+                const visibleCards = Array.from(grid.querySelectorAll('.tournament-card')).filter(c => c.style.display !== 'none');
+                if (visibleCards.length === 0) {
+                    grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; padding: 40px; color: #888;">No hi ha tornejos pròxims programats.</p>';
+                }
+            }
+
+            // Highlight next upcoming row in table, hide fully-past rows
+            document.querySelectorAll('.table-row-tournament').forEach(row => {
+                const dateStr = row.getAttribute('data-date');
+                if (dateStr) {
+                    const eventDate = new Date(dateStr);
+                    if (eventDate < today) {
+                        row.style.opacity = '0.35';
+                        row.querySelector('td:first-child').style.textDecoration = 'line-through';
+                    }
+                }
+                // Hover effect
+                row.addEventListener('mouseenter', () => row.style.background = 'rgba(211,47,47,0.06)');
+                row.addEventListener('mouseleave', () => row.style.background = '');
+            });
+        });
+    </script>
+</body>
+</html>
