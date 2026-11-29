@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendario FCTT - AE Falcons</title>
+    <title data-i18n="calendar_page_title">Calendario FCTT - AE Falcons</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,30 +192,30 @@
     <header class="page-header">
         <div class="container">
             <h1 class="section-title" data-i18n="nav_fctt_calendar">Calendario Competiciones</h1>
-            <p class="text-gray" style="max-width: 660px; margin: -30px auto 0;">Calendario oficial de competiciones y ligas por jornadas — Temporada 2026/2027 (FCTT · RTB · RFETM).</p>
+            <p class="text-gray" style="max-width: 660px; margin: -30px auto 0;" data-i18n="calendar_header_p">Calendario oficial de competiciones y ligas por jornadas — Temporada 2026/2027 (FCTT · RTB · RFETM).</p>
         </div>
     </header>
 
     <section class="calendar-section">
         <div class="container">
             <div class="fctt-link-box">
-                <p class="fctt-info">Temporada 2026/2027 — Competiciones oficiales FCTT, RTB Barcelona y RFETM / WTT.</p>
-                <a href="https://fctt.cat/calendari-competicions/" target="_blank" class="text-primary" style="font-weight:bold; text-decoration:none;">Ver Fuente Oficial FCTT ↗</a>
+                <p class="fctt-info" data-i18n="calendar_box_info">Temporada 2026/2027 — Competiciones oficiales FCTT, RTB Barcelona y RFETM / WTT.</p>
+                <a href="https://fctt.cat/calendari-competicions/" target="_blank" class="text-primary" style="font-weight:bold; text-decoration:none;" data-i18n="calendar_official_link">Ver Fuente Oficial FCTT ↗</a>
             </div>
 
             <div class="calendar-controls">
                 <div class="filter-pills" id="calendar-filters">
-                    <button type="button" class="filter-pill active" data-category="all">Todos</button>
-                    <button type="button" class="filter-pill" data-category="lliga-senior">Lliga Sènior</button>
-                    <button type="button" class="filter-pill" data-category="lliga-veterans">Lliga Veterans</button>
-                    <button type="button" class="filter-pill" data-category="open-bcn">Open BCN (RTB)</button>
-                    <button type="button" class="filter-pill" data-category="promeses-fem">Promeses / Copa Fem.</button>
-                    <button type="button" class="filter-pill" data-category="fctt">FCTT / Catalunya</button>
-                    <button type="button" class="filter-pill" data-category="rfetm">RFETM / Estatal</button>
+                    <button type="button" class="filter-pill active" data-category="all" data-i18n="cal_filter_all">Todos</button>
+                    <button type="button" class="filter-pill" data-category="lliga-senior" data-i18n="cal_filter_senior">Lliga Sènior</button>
+                    <button type="button" class="filter-pill" data-category="lliga-veterans" data-i18n="cal_filter_vet">Lliga Veterans</button>
+                    <button type="button" class="filter-pill" data-category="open-bcn" data-i18n="cal_filter_open">Open BCN (RTB)</button>
+                    <button type="button" class="filter-pill" data-category="promeses-fem" data-i18n="cal_filter_promeses">Promeses / Copa Fem.</button>
+                    <button type="button" class="filter-pill" data-category="fctt" data-i18n="cal_filter_fctt">FCTT / Catalunya</button>
+                    <button type="button" class="filter-pill" data-category="rfetm" data-i18n="cal_filter_rfetm">RFETM / Estatal</button>
                 </div>
                 <label class="past-toggle">
                     <input type="checkbox" id="toggle-past" checked>
-                    <span>Mostrar fechas pasadas</span>
+                    <span data-i18n="cal_show_past">Mostrar fechas pasadas</span>
                 </label>
             </div>
 
@@ -224,7 +224,7 @@
                     <thead>
                         <tr>
                             <th data-i18n="date_label">Fecha</th>
-                            <th>Ámbito / Categoría</th>
+                            <th data-i18n="cal_col_scope">Ámbito / Categoría</th>
                             <th data-i18n="event_label">Competición / Evento</th>
                         </tr>
                     </thead>
@@ -253,7 +253,19 @@
             const today = new Date();
             today.setHours(0, 0, 0, 0);
 
-            const months = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'];
+            const monthsByLang = {
+                ca: ['gen.', 'febr.', 'març', 'abr.', 'maig', 'juny', 'jul.', 'ag.', 'set.', 'oct.', 'nov.', 'des.'],
+                es: ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'],
+                en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+            };
+            const scopeKeyByCategory = {
+                'lliga-senior': 'cal_filter_senior',
+                'lliga-veterans': 'cal_filter_vet',
+                'open-bcn': 'cal_filter_open',
+                'promeses-fem': 'cal_filter_promeses',
+                'fctt': 'cal_filter_fctt',
+                'rfetm': 'cal_filter_rfetm'
+            };
 
             function parseISODate(iso) {
                 const p = iso.split('-');
@@ -261,6 +273,8 @@
             }
 
             function formatDateRange(item) {
+                const lang = typeof getCurrentLang === 'function' ? getCurrentLang() : 'es';
+                const months = monthsByLang[lang] || monthsByLang.es;
                 if (item.dateLabel) return item.dateLabel;
                 const s = parseISODate(item.start);
                 const e = parseISODate(item.end || item.start);
@@ -292,20 +306,25 @@
                 });
 
                 if (filtered.length === 0) {
-                    tableBody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:40px; color:#888;">No hay eventos programados para este filtro.</td></tr>`;
+                    const emptyMsg = typeof t === 'function' ? t('cal_empty') : 'No hay eventos programados para este filtro.';
+                    tableBody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:40px; color:#888;">${emptyMsg}</td></tr>`;
                     return;
                 }
+
+                const pastLabel = typeof t === 'function' ? t('cal_past_tag') : 'Finalizado';
 
                 tableBody.innerHTML = filtered.map(item => {
                     const endD = parseISODate(item.end || item.start);
                     const isPast = endD < today;
                     const pastClass = isPast ? ' class="is-past"' : '';
-                    const pastTag = isPast ? '<span class="past-tag">Finalizado</span>' : '';
+                    const pastTag = isPast ? `<span class="past-tag">${pastLabel}</span>` : '';
                     const badgeClass = `cat-badge cat-${item.category || 'fctt'}`;
+                    const scopeKey = scopeKeyByCategory[item.category];
+                    const scopeLabel = (scopeKey && typeof t === 'function') ? t(scopeKey) : (item.categoryLabel || 'FCTT');
                     return `
                         <tr${pastClass} data-date="${item.start}" data-category="${item.category || ''}">
                             <td class="date-cell">${formatDateRange(item)}</td>
-                            <td><span class="${badgeClass}">${item.categoryLabel || 'FCTT'}</span></td>
+                            <td><span class="${badgeClass}">${scopeLabel}</span></td>
                             <td class="event-cell">${item.event_name}${pastTag}</td>
                         </tr>
                     `;
@@ -323,6 +342,9 @@
 
             togglePast.addEventListener('change', renderTable);
             renderTable();
+            if (typeof window.registerLangListener === 'function') {
+                window.registerLangListener(renderTable);
+            }
         });
     </script>
 </body>

@@ -155,33 +155,33 @@
         <div class="container">
             <div class="league-selector-wrapper"
                 style="max-width: 500px; margin: 0 auto 40px; text-align: center; background: rgba(255,255,255,0.03); padding: 30px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-                <label for="team-select"
+                <label for="team-select" data-i18n="select_team_label"
                     style="display: block; margin-bottom: 15px; color: var(--color-primary); font-family: var(--font-heading); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px;">Selecciona
                     un Equipo / Categoría</label>
                 <div style="position: relative;">
                     <select id="team-select" onchange="showLeagueFromSelect(this.value)"
                         style="width: 100%; padding: 15px 20px; background: #1a1a1a; color: white; border: 2px solid #444; border-radius: 10px; font-size: 1.1rem; cursor: pointer; appearance: none; transition: all 0.3s; font-family: var(--font-heading);">
-                        <optgroup label="EQUIPOS NACIONALES · MASCULINOS">
-                            <option value="primn">Primera Nacional Masculina</option>
-                            <option value="termn">Tercera Nacional Masculina</option>
+                        <optgroup label="EQUIPOS NACIONALES · MASCULINOS" data-i18n-label="optgroup_nat_m">
+                            <option value="primn" data-i18n="Primera Nacional Masculina">Primera Nacional Masculina</option>
+                            <option value="termn" data-i18n="Tercera Nacional Masculina">Tercera Nacional Masculina</option>
                         </optgroup>
-                        <optgroup label="EQUIPOS NACIONALES · FEMENINOS">
-                            <option value="dhf">División de Honor Femenina</option>
-                            <option value="primf">Primera Nacional Femenina</option>
+                        <optgroup label="EQUIPOS NACIONALES · FEMENINOS" data-i18n-label="optgroup_nat_f">
+                            <option value="dhf" data-i18n="División de Honor Femenina">División de Honor Femenina</option>
+                            <option value="primf" data-i18n="Primera Nacional Femenina">Primera Nacional Femenina</option>
                         </optgroup>
-                        <optgroup label="CATEGORÍAS PROVINCIALES">
-                            <option value="pref">Preferente</option>
-                            <option value="segaa">2ª A &quot;A&quot;</option>
-                            <option value="segab">2ª A &quot;B&quot;</option>
-                            <option value="segb">2ª B</option>
-                            <option value="teraa">3ª A &quot;A&quot;</option>
-                            <option value="terab">3ª A &quot;B&quot;</option>
-                            <option value="primc">Primera Comarcal</option>
-                            <option value="segc">Segunda Comarcal</option>
+                        <optgroup label="CATEGORÍAS PROVINCIALES" data-i18n-label="optgroup_prov">
+                            <option value="pref" data-i18n="Preferente">Preferente</option>
+                            <option value="segaa" data-i18n='2ª A "A"'>2ª A &quot;A&quot;</option>
+                            <option value="segab" data-i18n='2ª A "B"'>2ª A &quot;B&quot;</option>
+                            <option value="segb" data-i18n="2ª B">2ª B</option>
+                            <option value="teraa" data-i18n='3ª A "A"'>3ª A &quot;A&quot;</option>
+                            <option value="terab" data-i18n='3ª A "B"'>3ª A &quot;B&quot;</option>
+                            <option value="primc" data-i18n="Primera Comarcal">Primera Comarcal</option>
+                            <option value="segc" data-i18n="Segunda Comarcal">Segunda Comarcal</option>
                         </optgroup>
-                        <optgroup label="EQUIPOS DE VETERANOS">
-                            <option value="vet3b">3ª B de Veteranos</option>
-                            <option value="vet4c">4ª C de Veteranos</option>
+                        <optgroup label="EQUIPOS DE VETERANOS" data-i18n-label="optgroup_vet">
+                            <option value="vet3b" data-i18n="3ª B de Veteranos">3ª B de Veteranos</option>
+                            <option value="vet4c" data-i18n="4ª C de Veteranos">4ª C de Veteranos</option>
                         </optgroup>
                     </select>
                     <div

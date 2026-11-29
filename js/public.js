@@ -125,7 +125,7 @@ const translations = {
         'nav_login': 'Accés',
         'nav_logout': 'Tancar Sessió',
         'hero_title': '<span class="text-primary">Enforteix</span><br>La Teva Determinació',
-        'hero_p': "Uneix-te a la vibrant comunitat de l'AE Falcons de Sabadell. Gaudeix d'entrenamientos exclusius, les millors instal·lacions i un ambient immillorable per assolir el teu màxim nivell esportiu.",
+        'hero_p': "Uneix-te a la vibrant comunitat de l'AE Falcons de Sabadell. Gaudeix d'entrenaments exclusius, les millors instal·lacions i un ambient immillorable per assolir el teu màxim nivell esportiu.",
         'hero_btn_join': 'Unir-se / Provar',
         'hero_btn_activities': 'Veure Activitats',
         'values_title': 'Els Nostres <span class="text-primary">Valors</span>',
@@ -134,9 +134,9 @@ const translations = {
         'val_resp_h3': 'Respecte',
         'val_resp_p': "Fomentem la companyonia i el joc net dins i fora de les pistes. Som una família unida per la passió esportiva.",
         'val_exc_h3': 'Excel·lència',
-        'val_exc_p': "Busquem la màxima qualitat en els nostres mètodes de formació, con entrenadors capacitats i una preparació molt competitiva.",
+        'val_exc_p': "Busquem la màxima qualitat en els nostres mètodes de formació, amb entrenadors capacitats i una preparació molt competitiva.",
         'news_section_title': 'Últimes <span class="text-primary">Notícies</span>',
-        'news_section_p': 'Informa’t de tutta l’actualitat de l’AE Falcons Sabadell.',
+        'news_section_p': 'Informa’t de tota l’actualitat de l’AE Falcons Sabadell.',
         'read_more': 'Llegir més',
         'footer_rights': '© 2026 Tots els drets reservats.',
         'next_jornada_title': 'Pròxima <span class="text-primary">Jornada</span>',
@@ -216,7 +216,7 @@ const translations = {
         'trial_title': 'Sol·licitar Prova Gratuïta',
         'trial_p': 'Vine a provar un entrenament sense compromís i descobreix l’ambient del nostre club.',
         'trial_alert': '¡Sol·licitud enviada correctament!',
-        'section_teams_title': 'Els Nostres <span class="text-primary">Equips</span> i Clasificacions',
+        'section_teams_title': 'Els Nostres <span class="text-primary">Equips</span> i Classificacions',
         'section_teams_p': 'Segueix el rendiment de tots els nostres equips en les seves respectives categories.',
         'pos_header': 'Pos',
         'team_header': 'Equip',
@@ -244,7 +244,7 @@ const translations = {
         'ppxtt_desc_1': 'Competició popular oberta a tots els nivells.',
         'ppxtt_desc_2': 'Jornada festiva de tennis de mesa popular.',
         'ppxtt_desc_3': 'Competició puntuable per al rànquing PPXTT.',
-        'all_categories': '👥 Totes les categories',
+        'all_categories': 'Totes les categories',
         'limit': 'Límit',
         'places': 'places',
         'want_join': 'Vols participar?',
@@ -478,7 +478,172 @@ const translations = {
         'export_callups': 'Exportar Convocatòries PDF',
         'nav_stats': 'Estadístiques',
         'team_results_title': 'Classificacions i Resultats',
-        'search_placeholder': 'Cercar jugador...'
+        'search_placeholder': 'Cercar jugador...',
+        'cat_national': 'EQUIPS NACIONALS',
+        'cat_provincial': 'CATEGORIES PROVINCIALS',
+        'cat_veterans': 'EQUIPS DE VETERANS',
+        'btn_standings': 'CLASSIFICACIONS',
+        'footer_slogan': 'Formant campions des de la base fins a l’elit.',
+        'no_news_available': 'No hi ha notícies disponibles.',
+        'select_team_label': 'Selecciona un Equip / Categoria',
+        'optgroup_nat_m': 'EQUIPS NACIONALS · MASCULINS',
+        'optgroup_nat_f': 'EQUIPS NACIONALS · FEMENINS',
+        'optgroup_prov': 'CATEGORIES PROVINCIALS',
+        'optgroup_vet': 'EQUIPS DE VETERANS',
+        'group_word': 'Grup',
+        'matches_word': 'Partits',
+        'jornada_word': 'Jornada',
+        'status_finished': 'Finalitzat',
+        'status_pending': 'Pendent de jugar',
+        'status_rest': 'Descansa',
+        'rest_round_msg': 'Jornada de descans',
+        'to_confirm': 'Per confirmar',
+        'btn_view_acta': '📋 Veure Acta Oficial',
+        'subtab_overview': '📊 Classificació i Jornades',
+        'subtab_stats': '🏓 Estadístiques de Jugadors',
+        'no_recent_data': 'Sense dades recents',
+        'acta_modal_default_title': 'Acta Oficial del Partit',
+        'acta_title_prefix': 'Acta Oficial — Jornada',
+        'acta_season': 'Temporada',
+        'acta_referee': 'Àrbitre',
+        'acta_lineup_falcons': 'Alineació Falcons',
+        'acta_lineup_rival': 'Alineació Rival',
+        'acta_col_type': 'Tipus',
+        'acta_col_falcons_player': 'Jugador Falcons',
+        'acta_col_sets_detail': 'Parcials',
+        'acta_col_sets': 'Sets',
+        'acta_col_rival_player': 'Jugador Rival',
+        'acta_col_global': 'Global',
+        'acta_type_single': 'Individual',
+        'acta_type_doubles': 'Dobles',
+        'acta_total_games': 'Jocs totals',
+        'acta_total_points': 'Punts totals',
+        'acta_close': 'Tancar',
+        'stats_heading': 'Estadístiques de Jugadors',
+        'stats_auto_note_1': 'Calculat automàticament des de',
+        'stats_auto_note_2': 'actes oficials · Prem un jugador per veure el seu historial',
+        'stats_col_player': 'Jugador',
+        'stats_col_pj': 'PJ',
+        'stats_col_pg': 'PG',
+        'stats_col_pp': 'PP',
+        'stats_col_pct': '% Victòries',
+        'stats_col_games': 'Jocs (Sets)',
+        'stats_col_points': 'Punts',
+        'stats_col_detail': 'Detall',
+        'stats_btn_history': 'Veure historial',
+        'stats_card_subtitle': 'Fitxa Individual · Estadístiques Oficials',
+        'stats_card_singles': 'Partits Individuals',
+        'stats_card_games': 'Jocs (Sets) Disputats',
+        'stats_card_points': 'Punts Disputats',
+        'stats_played': 'Jugats',
+        'stats_won': 'Guanyats',
+        'stats_lost': 'Perduts',
+        'stats_diff': 'Diferència',
+        'stats_for': 'A favor',
+        'stats_against': 'En contra',
+        'stats_history_heading': 'Historial de Partits Individuals',
+        'stats_hist_round_date': 'Jornada / Data',
+        'stats_hist_rival_club': 'Club Rival',
+        'stats_hist_sets': 'Sets',
+        'balance_select_round': 'Seleccionar Jornada',
+        'balance_weekend_label': 'Cap de setmana:',
+        'balance_includes_vet': '(inclou Veterans de la setmana)',
+        'balance_season_label': 'Temporada 2026-2027',
+        'balance_kicker_summary': 'Marcador Global del Club · Setmana de Referència',
+        'balance_summary_heading': 'Resum de la Jornada',
+        'balance_eff_suffix': '% Efectivitat',
+        'balance_kpi_played': 'Partits Jugats',
+        'balance_kpi_wins': 'Victòries',
+        'balance_kpi_losses': 'Derrotes',
+        'balance_kpi_draws': 'Empats',
+        'balance_kpi_eff': 'Efectivitat Global',
+        'balance_no_conc': 'Sense concentració aquest cap de setmana',
+        'balance_no_conc_pill': 'Sense concentració',
+        'balance_no_vet': 'Sense partit de Veterans aquesta setmana',
+        'balance_no_match': 'Sense partit a la Jornada',
+        'balance_rest_pill': 'Descansa',
+        'balance_pending_pill': 'Pendent',
+        'balance_acta_short': 'Acta',
+        'balance_conc_tag': 'Concentració',
+        'balance_vet_tag': 'Vet',
+        'balance_rival_tbd': 'Rival per confirmar',
+        'balance_kicker_pleno': 'Rendiment Individual · Actes Oficials',
+        'balance_pleno_heading': 'Jugadors Destacats · Ple de 2 Punts',
+        'balance_player_sing': 'jugador',
+        'balance_player_plur': 'jugadors',
+        'balance_pleno_badge': 'Ple',
+        'balance_pts_short': 'pts',
+        'balance_sets_label': 'Sets:',
+        'balance_and_word': 'i',
+        'balance_pleno_empty': 'Cap jugador va registrar 2 o més victòries individuals a les actes disponibles de la Jornada',
+        'balance_kicker_streaks': 'Dinàmica Positiva',
+        'balance_streaks_heading': 'Equips en Ratxa',
+        'balance_streak_prefix': '🔥 Ratxa de',
+        'balance_streak_suffix': 'victòries seguides',
+        'balance_last_match': 'Últim:',
+        'balance_streaks_empty': 'No hi ha equips amb 2 o més victòries consecutives fins a la Jornada',
+        'balance_kicker_promo': 'Classificació Actual · Top 3',
+        'balance_promo_heading': 'Posició d’Ascens / Play-Off',
+        'balance_promo_leader': '🏆 Líder · Ascens',
+        'balance_promo_up': '⬆️ Posició d’Ascens',
+        'balance_promo_playoff': '🎯 Zona Play-Off',
+        'balance_view_table': 'Veure taula →',
+        'balance_promo_empty': 'Actualment no hi ha equips classificats als 3 primers llocs.',
+        'balance_no_rounds': 'No hi ha jornades disponibles per mostrar.',
+        'balance_form_w': 'V',
+        'balance_form_l': 'D',
+        'balance_form_d': 'E',
+        'balance_title_win': 'Victòria',
+        'balance_title_loss': 'Derrota',
+        'balance_title_draw': 'Empat',
+        'balance_until_j': 'Fins a J',
+        'level_prices': 'Temporada 2025/26',
+        'prices_title': 'Opcions d\'Entrenament • <span class="text-primary">Quotes</span>',
+        'prices_enroll': '<strong style="color:#ccc;">Matrícula:</strong> 35 € en efectiu / VISA (nous jugadors Federats o Escola TT)',
+        'prices_member': '<strong style="color:#ccc;">Soci:</strong> Preus en funció del grup (nen / jove / adult / jubilat / adaptat)',
+        'disc_25_cond': 'Mínim cinc membres familiars "directes"',
+        'disc_25_desc': 'Apliquem un 25% a totes les quotes de la família',
+        'pay_fed': '185 € Set / 185 € Gen / 142 € Abr',
+        'pay_fed_fem': '185 € Set / 175 € Gen / 84 € Abr',
+        'pay_ext': '90 € Octubre / 86 € Gener',
+        'pay_esc': '185 € Oct / 185 € Gen / 108 € Abr',
+        'pay_esc_fem': '185 € Oct / 150 € Gen / 74 € Abr',
+        'monthly_fed': '46,54 € al mes x 11 mesos',
+        'monthly_fed_fem': '40,36 € al mes x 11 mesos',
+        'monthly_ext': '16 € al mes x 11 mesos',
+        'monthly_esc': '43,45 € al mes x 11 mesos',
+        'monthly_esc_fem': '37,18 € al mes x 11 mesos',
+        'ph_name': 'El teu nom complet',
+        'ph_age': 'La teva edat',
+        'ph_email': 'el-teu@email.com',
+        'ph_phone': 'El teu telèfon',
+        'view_google_maps': 'Veure a Google Maps',
+        'calendar_page_title': 'Calendari FCTT - AE Falcons',
+        'calendar_header_p': 'Calendari oficial de competicions i lligues per jornades — Temporada 2026/2027 (FCTT · RTB · RFETM).',
+        'calendar_box_info': 'Temporada 2026/2027 — Competicions oficials FCTT, RTB Barcelona i RFETM / WTT.',
+        'calendar_official_link': 'Veure Font Oficial FCTT ↗',
+        'cal_filter_all': 'Tots',
+        'cal_filter_senior': 'Lliga Sènior',
+        'cal_filter_vet': 'Lliga Veterans',
+        'cal_filter_open': 'Open BCN (RTB)',
+        'cal_filter_promeses': 'Promeses / Copa Fem.',
+        'cal_filter_fctt': 'FCTT / Catalunya',
+        'cal_filter_rfetm': 'RFETM / Estatal',
+        'cal_show_past': 'Mostrar dates passades',
+        'cal_col_scope': 'Àmbit / Categoria',
+        'event_label': 'Competició / Esdeveniment',
+        'cal_empty': 'No hi ha esdeveniments programats per a aquest filtre.',
+        'cal_past_tag': 'Finalitzat',
+        'ppxtt_desc_solidari': 'Edició solidària puntuable per al rànquing PPXTT.',
+        'ppxtt_morning': 'Matí',
+        'ppxtt_table_title': 'Calendari <span class="text-primary">Temporada 2026-2027</span>',
+        'ppxtt_col_edition': 'Edició',
+        'ppxtt_col_date': 'Data',
+        'ppxtt_col_schedule': 'Horari',
+        'ppxtt_col_venue': 'Seu',
+        'ppxtt_col_places': 'Places',
+        'ppxtt_no_upcoming': 'No hi ha tornejos pròxims programats.',
+        'ppxtt_solidari_tag': 'Solidari'
     },
     'es': {
         'nav_home': 'Inicio',
@@ -538,7 +703,7 @@ const translations = {
         'act_tec_h3': 'Tecnificación',
         'act_tec_p': 'Perfeccionamiento técnico y táctico de alta intensidad para jugadores de competición.',
         'act_adult_h3': 'Grupo Adultos',
-        'act_adult_p': 'Entrenamiento adaptado para jugadores adultos. Perfecto para mantenerse en forma y disfrutar del deporte tras la jornada laborar.',
+        'act_adult_p': 'Entrenamiento adaptado para jugadores adultos. Perfecto para mantenerse en forma y disfrutar del deporte tras la jornada laboral.',
         'act_free_h3': 'Uso Libre de Sala',
         'act_free_p': 'Disfruta de nuestras instalaciones libremente para practicar saques, jugar partidos amistosos con compañeros o simplemente divertirte.',
         'level_init': 'Nivel Iniciación',
@@ -554,7 +719,7 @@ const translations = {
         'section_info_p': 'Detalles sobre el club, cuotas de entrenamiento y contacto.',
         'rates_title': "Opciones de Entrenamiento – <span class='text-primary'>Cuotas</span>",
         'rates_p': 'Estas son las cuotas para la temporada 2025-2026.',
-        'col_quota': 'Tipo Quota',
+        'col_quota': 'Tipo Cuota',
         'col_annual': 'Anualidad',
         'col_payment': 'Fraccionamiento Pago',
         'col_monthly': 'Cuota Mensual',
@@ -568,7 +733,7 @@ const translations = {
         'obs_extern': 'Jugadores de otros clubes que vienen a entrenar',
         'obs_escola': '1/2/3/4 días a la semana con entrenador sin federar',
         'discounts_title': 'Descuentos Familiares',
-        'disc_10_cond': 'Mínim tres miembros familiares "directos"',
+        'disc_10_cond': 'Mínimo tres miembros familiares "directos"',
         'disc_10_desc': 'Aplicamos un 10% a todas las cuotas de la familia',
         'disc_15_cond': 'Mínimo cuatro miembros familiares "directos"',
         'disc_15_desc': 'Aplicamos un 15% a todas las cuotas de la familia',
@@ -584,7 +749,7 @@ const translations = {
         'form_name': 'Nombre y Apellidos',
         'form_age': 'Edad',
         'form_email': 'Correo Electrónico',
-        'form_phone': 'Teléfono de Contacte',
+        'form_phone': 'Teléfono de Contacto',
         'trial_title': 'Solicitar Prueba Gratuita',
         'trial_p': 'Ven a probar un entrenamiento sin compromiso y descubre el ambiente de nuestro club.',
         'trial_alert': '¡Solicitud enviada correctamente!',
@@ -616,7 +781,7 @@ const translations = {
         'ppxtt_desc_1': 'Competición popular abierta a todos los niveles.',
         'ppxtt_desc_2': 'Jornada festiva de tenis de mesa popular.',
         'ppxtt_desc_3': 'Competición puntuable para el ranking PPXTT.',
-        'all_categories': '👥 Todas las categorías',
+        'all_categories': 'Todas las categorías',
         'limit': 'Límite',
         'places': 'plazas',
         'want_join': '¿Quieres participar?',
@@ -850,7 +1015,172 @@ const translations = {
         'export_callups': 'Exportar Convocatorias PDF',
         'nav_stats': 'Estadísticas',
         'team_results_title': 'Clasificaciones y Resultados',
-        'search_placeholder': 'Buscar jugador...'
+        'search_placeholder': 'Buscar jugador...',
+        'cat_national': 'EQUIPOS NACIONALES',
+        'cat_provincial': 'CATEGORÍAS PROVINCIALES',
+        'cat_veterans': 'EQUIPOS DE VETERANOS',
+        'btn_standings': 'CLASIFICACIONES',
+        'footer_slogan': 'Formando campeones desde la base hasta la élite.',
+        'no_news_available': 'No hay noticias disponibles.',
+        'select_team_label': 'Selecciona un Equipo / Categoría',
+        'optgroup_nat_m': 'EQUIPOS NACIONALES · MASCULINOS',
+        'optgroup_nat_f': 'EQUIPOS NACIONALES · FEMENINOS',
+        'optgroup_prov': 'CATEGORÍAS PROVINCIALES',
+        'optgroup_vet': 'EQUIPOS DE VETERANOS',
+        'group_word': 'Grupo',
+        'matches_word': 'Partidos',
+        'jornada_word': 'Jornada',
+        'status_finished': 'Finalizado',
+        'status_pending': 'Pendiente por jugar',
+        'status_rest': 'Descansa',
+        'rest_round_msg': 'Jornada de descanso',
+        'to_confirm': 'Por confirmar',
+        'btn_view_acta': '📋 Ver Acta Oficial',
+        'subtab_overview': '📊 Clasificación y Jornadas',
+        'subtab_stats': '🏓 Estadísticas de Jugadores',
+        'no_recent_data': 'Sin datos recientes',
+        'acta_modal_default_title': 'Acta Oficial del Partido',
+        'acta_title_prefix': 'Acta Oficial — Jornada',
+        'acta_season': 'Temporada',
+        'acta_referee': 'Árbitro',
+        'acta_lineup_falcons': 'Alineación Falcons',
+        'acta_lineup_rival': 'Alineación Rival',
+        'acta_col_type': 'Tipo',
+        'acta_col_falcons_player': 'Jugador Falcons',
+        'acta_col_sets_detail': 'Parciales',
+        'acta_col_sets': 'Sets',
+        'acta_col_rival_player': 'Jugador Rival',
+        'acta_col_global': 'Global',
+        'acta_type_single': 'Individual',
+        'acta_type_doubles': 'Dobles',
+        'acta_total_games': 'Juegos totales',
+        'acta_total_points': 'Puntos totales',
+        'acta_close': 'Cerrar',
+        'stats_heading': 'Estadísticas de Jugadores',
+        'stats_auto_note_1': 'Calculado automáticamente desde',
+        'stats_auto_note_2': 'actas oficiales · Pulsa un jugador para ver su historial',
+        'stats_col_player': 'Jugador',
+        'stats_col_pj': 'PJ',
+        'stats_col_pg': 'PG',
+        'stats_col_pp': 'PP',
+        'stats_col_pct': '% Victorias',
+        'stats_col_games': 'Juegos (Sets)',
+        'stats_col_points': 'Puntos',
+        'stats_col_detail': 'Detalle',
+        'stats_btn_history': 'Ver historial',
+        'stats_card_subtitle': 'Ficha Individual · Estadísticas Oficiales',
+        'stats_card_singles': 'Partidos Individuales',
+        'stats_card_games': 'Juegos (Sets) Disputados',
+        'stats_card_points': 'Puntos Disputados',
+        'stats_played': 'Jugados',
+        'stats_won': 'Ganados',
+        'stats_lost': 'Perdidos',
+        'stats_diff': 'Diferencia',
+        'stats_for': 'A favor',
+        'stats_against': 'En contra',
+        'stats_history_heading': 'Historial de Partidos Individuales',
+        'stats_hist_round_date': 'Jornada / Fecha',
+        'stats_hist_rival_club': 'Club Rival',
+        'stats_hist_sets': 'Sets',
+        'balance_select_round': 'Seleccionar Jornada',
+        'balance_weekend_label': 'Fin de semana:',
+        'balance_includes_vet': '(incluye Veteranos de la semana)',
+        'balance_season_label': 'Temporada 2026-2027',
+        'balance_kicker_summary': 'Marcador Global del Club · Semana de Referencia',
+        'balance_summary_heading': 'Resumen de la Jornada',
+        'balance_eff_suffix': '% Efectividad',
+        'balance_kpi_played': 'Partidos Jugados',
+        'balance_kpi_wins': 'Victorias',
+        'balance_kpi_losses': 'Derrotas',
+        'balance_kpi_draws': 'Empates',
+        'balance_kpi_eff': 'Efectividad Global',
+        'balance_no_conc': 'Sin concentración este fin de semana',
+        'balance_no_conc_pill': 'Sin concentración',
+        'balance_no_vet': 'Sin partido de Veteranos esta semana',
+        'balance_no_match': 'Sin partido en Jornada',
+        'balance_rest_pill': 'Descansa',
+        'balance_pending_pill': 'Pendiente',
+        'balance_acta_short': 'Acta',
+        'balance_conc_tag': 'Concentración',
+        'balance_vet_tag': 'Vet',
+        'balance_rival_tbd': 'Rival por confirmar',
+        'balance_kicker_pleno': 'Rendimiento Individual · Actas Oficiales',
+        'balance_pleno_heading': 'Jugadores Destacados · Pleno de 2 Puntos',
+        'balance_player_sing': 'jugador',
+        'balance_player_plur': 'jugadores',
+        'balance_pleno_badge': 'Pleno',
+        'balance_pts_short': 'pts',
+        'balance_sets_label': 'Sets:',
+        'balance_and_word': 'y',
+        'balance_pleno_empty': 'Ningún jugador registró 2 o más victorias individuales en las actas disponibles de la Jornada',
+        'balance_kicker_streaks': 'Dinámica Positiva',
+        'balance_streaks_heading': 'Equipos en Racha',
+        'balance_streak_prefix': '🔥 Racha de',
+        'balance_streak_suffix': 'victorias seguidas',
+        'balance_last_match': 'Último:',
+        'balance_streaks_empty': 'No hay equipos con 2 o más victorias consecutivas hasta la Jornada',
+        'balance_kicker_promo': 'Clasificación Actual · Top 3',
+        'balance_promo_heading': 'Posición de Ascenso / Play-Off',
+        'balance_promo_leader': '🏆 Líder · Ascenso',
+        'balance_promo_up': '⬆️ Posición de Ascenso',
+        'balance_promo_playoff': '🎯 Zona Play-Off',
+        'balance_view_table': 'Ver tabla →',
+        'balance_promo_empty': 'Actualmente no hay equipos clasificados en los 3 primeros puestos.',
+        'balance_no_rounds': 'No hay jornadas disponibles para mostrar.',
+        'balance_form_w': 'V',
+        'balance_form_l': 'D',
+        'balance_form_d': 'E',
+        'balance_title_win': 'Victoria',
+        'balance_title_loss': 'Derrota',
+        'balance_title_draw': 'Empate',
+        'balance_until_j': 'Hasta J',
+        'level_prices': 'Temporada 2025/26',
+        'prices_title': 'Opciones de Entrenamiento • <span class="text-primary">Cuotas</span>',
+        'prices_enroll': '<strong style="color:#ccc;">Matrícula:</strong> 35 € en efectivo / VISA (nuevos jugadores Federados o Escuela TT)',
+        'prices_member': '<strong style="color:#ccc;">Socio:</strong> Precios según grupo (niño / joven / adulto / jubilado / adaptado)',
+        'disc_25_cond': 'Mínimo cinco miembros familiares "directos"',
+        'disc_25_desc': 'Aplicamos un 25% a todas las cuotas de la familia',
+        'pay_fed': '185 € Sep / 185 € Ene / 142 € Abr',
+        'pay_fed_fem': '185 € Sep / 175 € Ene / 84 € Abr',
+        'pay_ext': '90 € Octubre / 86 € Enero',
+        'pay_esc': '185 € Oct / 185 € Ene / 108 € Abr',
+        'pay_esc_fem': '185 € Oct / 150 € Ene / 74 € Abr',
+        'monthly_fed': '46,54 € al mes x 11 meses',
+        'monthly_fed_fem': '40,36 € al mes x 11 meses',
+        'monthly_ext': '16 € al mes x 11 meses',
+        'monthly_esc': '43,45 € al mes x 11 meses',
+        'monthly_esc_fem': '37,18 € al mes x 11 meses',
+        'ph_name': 'Tu nombre completo',
+        'ph_age': 'Tu edad',
+        'ph_email': 'tu@email.com',
+        'ph_phone': 'Tu número',
+        'view_google_maps': 'Ver en Google Maps',
+        'calendar_page_title': 'Calendario FCTT - AE Falcons',
+        'calendar_header_p': 'Calendario oficial de competiciones y ligas por jornadas — Temporada 2026/2027 (FCTT · RTB · RFETM).',
+        'calendar_box_info': 'Temporada 2026/2027 — Competiciones oficiales FCTT, RTB Barcelona y RFETM / WTT.',
+        'calendar_official_link': 'Ver Fuente Oficial FCTT ↗',
+        'cal_filter_all': 'Todos',
+        'cal_filter_senior': 'Liga Sénior',
+        'cal_filter_vet': 'Liga Veteranos',
+        'cal_filter_open': 'Open BCN (RTB)',
+        'cal_filter_promeses': 'Promesas / Copa Fem.',
+        'cal_filter_fctt': 'FCTT / Cataluña',
+        'cal_filter_rfetm': 'RFETM / Estatal',
+        'cal_show_past': 'Mostrar fechas pasadas',
+        'cal_col_scope': 'Ámbito / Categoría',
+        'event_label': 'Competición / Evento',
+        'cal_empty': 'No hay eventos programados para este filtro.',
+        'cal_past_tag': 'Finalizado',
+        'ppxtt_desc_solidari': 'Edición solidaria puntuable para el ranking PPXTT.',
+        'ppxtt_morning': 'Mañana',
+        'ppxtt_table_title': 'Calendario <span class="text-primary">Temporada 2026-2027</span>',
+        'ppxtt_col_edition': 'Edición',
+        'ppxtt_col_date': 'Fecha',
+        'ppxtt_col_schedule': 'Horario',
+        'ppxtt_col_venue': 'Sede',
+        'ppxtt_col_places': 'Plazas',
+        'ppxtt_no_upcoming': 'No hay torneos próximos programados.',
+        'ppxtt_solidari_tag': 'Solidario'
     },
     'en': {
         'nav_home': 'Home',
@@ -883,7 +1213,7 @@ const translations = {
         'news_section_p': 'Keep up to date with all the latest news from AE Falcons Sabadell.',
         'read_more': 'Read more',
         'footer_rights': '© 2026 All rights reserved.',
-        'next_jornada_title': 'Next <span class="text-primary">Jornada</span>',
+        'next_jornada_title': 'Next <span class="text-primary">Matchday</span>',
         'next_jornada_p': 'Check the details of the next match of all our teams.',
         'next_match_status': 'Next Match / Status',
         'no_scheduled': 'No pending matches scheduled.',
@@ -981,14 +1311,14 @@ const translations = {
         'inst_f2': 'Non-slip sports rubber floor',
         'inst_f3': 'Locker rooms and rest area',
         'inst_f4': 'High resolution LED lighting system',
-        'ppxtt_title': 'Torneos <span class="text-primary">PPXTT</span> and Opens',
+        'ppxtt_title': '<span class="text-primary">PPXTT</span> Tournaments &amp; Opens',
         'ppxtt_p': 'Participate in the popular tournaments and opens organized by AE Falcons Sabadell.',
         'next_tournaments': 'Upcoming <span class="text-primary">PPXTT Tournaments</span>',
         'april': 'of April',
         'ppxtt_desc_1': 'Popular competition open to all levels.',
         'ppxtt_desc_2': 'Festive day of popular table tennis.',
         'ppxtt_desc_3': 'Ranking competition for PPXTT.',
-        'all_categories': '👥 All categories',
+        'all_categories': 'All categories',
         'limit': 'Limit',
         'places': 'places',
         'want_join': 'Want to participate?',
@@ -1222,44 +1552,322 @@ const translations = {
         'export_callups': 'Export Callups PDF',
         'nav_stats': 'Statistics',
         'team_results_title': 'Standings and Results',
-        'search_placeholder': 'Search player...'
+        'search_placeholder': 'Search player...',
+        'cat_national': 'NATIONAL TEAMS',
+        'cat_provincial': 'PROVINCIAL CATEGORIES',
+        'cat_veterans': 'VETERANS TEAMS',
+        'btn_standings': 'STANDINGS',
+        'footer_slogan': 'Developing champions from grassroots to elite.',
+        'no_news_available': 'No news available.',
+        'select_team_label': 'Select a Team / Category',
+        'optgroup_nat_m': 'NATIONAL TEAMS · MEN',
+        'optgroup_nat_f': 'NATIONAL TEAMS · WOMEN',
+        'optgroup_prov': 'PROVINCIAL CATEGORIES',
+        'optgroup_vet': 'VETERANS TEAMS',
+        'group_word': 'Group',
+        'matches_word': 'Matches',
+        'jornada_word': 'Matchday',
+        'status_finished': 'Finished',
+        'status_pending': 'Pending',
+        'status_rest': 'Rest',
+        'rest_round_msg': 'Rest round',
+        'to_confirm': 'To be confirmed',
+        'btn_view_acta': '📋 View Official Match Sheet',
+        'subtab_overview': '📊 Standings & Matchdays',
+        'subtab_stats': '🏓 Player Statistics',
+        'no_recent_data': 'No recent data',
+        'acta_modal_default_title': 'Official Match Sheet',
+        'acta_title_prefix': 'Official Match Sheet — Matchday',
+        'acta_season': 'Season',
+        'acta_referee': 'Referee',
+        'acta_lineup_falcons': 'Falcons Lineup',
+        'acta_lineup_rival': 'Opponent Lineup',
+        'acta_col_type': 'Type',
+        'acta_col_falcons_player': 'Falcons Player',
+        'acta_col_sets_detail': 'Game Scores',
+        'acta_col_sets': 'Sets',
+        'acta_col_rival_player': 'Opponent Player',
+        'acta_col_global': 'Score',
+        'acta_type_single': 'Singles',
+        'acta_type_doubles': 'Doubles',
+        'acta_total_games': 'Total games',
+        'acta_total_points': 'Total points',
+        'acta_close': 'Close',
+        'stats_heading': 'Player Statistics',
+        'stats_auto_note_1': 'Automatically calculated from',
+        'stats_auto_note_2': 'official match sheets · Click a player to view history',
+        'stats_col_player': 'Player',
+        'stats_col_pj': 'MP',
+        'stats_col_pg': 'W',
+        'stats_col_pp': 'L',
+        'stats_col_pct': 'Win %',
+        'stats_col_games': 'Games (Sets)',
+        'stats_col_points': 'Points',
+        'stats_col_detail': 'Detail',
+        'stats_btn_history': 'View history',
+        'stats_card_subtitle': 'Player Profile · Official Stats',
+        'stats_card_singles': 'Singles Matches',
+        'stats_card_games': 'Games (Sets) Played',
+        'stats_card_points': 'Points Played',
+        'stats_played': 'Played',
+        'stats_won': 'Won',
+        'stats_lost': 'Lost',
+        'stats_diff': 'Diff',
+        'stats_for': 'For',
+        'stats_against': 'Against',
+        'stats_history_heading': 'Singles Match History',
+        'stats_hist_round_date': 'Matchday / Date',
+        'stats_hist_rival_club': 'Opponent Club',
+        'stats_hist_sets': 'Sets',
+        'balance_select_round': 'Select Matchday',
+        'balance_weekend_label': 'Weekend:',
+        'balance_includes_vet': '(includes mid-week Veterans)',
+        'balance_season_label': '2026-2027 Season',
+        'balance_kicker_summary': 'Club Global Scoreboard · Reference Week',
+        'balance_summary_heading': 'Matchday Summary',
+        'balance_eff_suffix': '% Win Rate',
+        'balance_kpi_played': 'Matches Played',
+        'balance_kpi_wins': 'Wins',
+        'balance_kpi_losses': 'Losses',
+        'balance_kpi_draws': 'Draws',
+        'balance_kpi_eff': 'Overall Win Rate',
+        'balance_no_conc': 'No concentration tournament this weekend',
+        'balance_no_conc_pill': 'No event',
+        'balance_no_vet': 'No Veterans match this week',
+        'balance_no_match': 'No match in Matchday',
+        'balance_rest_pill': 'Rest',
+        'balance_pending_pill': 'Pending',
+        'balance_acta_short': 'Sheet',
+        'balance_conc_tag': 'Concentration',
+        'balance_vet_tag': 'Vet',
+        'balance_rival_tbd': 'Opponent TBD',
+        'balance_kicker_pleno': 'Individual Performance · Official Match Sheets',
+        'balance_pleno_heading': 'Top Performers · 2-Point Sweep',
+        'balance_player_sing': 'player',
+        'balance_player_plur': 'players',
+        'balance_pleno_badge': 'Sweep',
+        'balance_pts_short': 'pts',
+        'balance_sets_label': 'Sets:',
+        'balance_and_word': 'and',
+        'balance_pleno_empty': 'No player recorded 2 or more singles wins in available sheets for Matchday',
+        'balance_kicker_streaks': 'Positive Momentum',
+        'balance_streaks_heading': 'Teams on a Streak',
+        'balance_streak_prefix': '🔥 Streak of',
+        'balance_streak_suffix': 'consecutive wins',
+        'balance_last_match': 'Last:',
+        'balance_streaks_empty': 'No teams with 2 or more consecutive wins through Matchday',
+        'balance_kicker_promo': 'Current Standings · Top 3',
+        'balance_promo_heading': 'Promotion / Play-Off Zone',
+        'balance_promo_leader': '🏆 Leader · Promotion',
+        'balance_promo_up': '⬆️ Promotion Spot',
+        'balance_promo_playoff': '🎯 Play-Off Zone',
+        'balance_view_table': 'View table →',
+        'balance_promo_empty': 'Currently no teams are in the top 3 positions.',
+        'balance_no_rounds': 'No matchdays available to display.',
+        'balance_form_w': 'W',
+        'balance_form_l': 'L',
+        'balance_form_d': 'D',
+        'balance_title_win': 'Win',
+        'balance_title_loss': 'Loss',
+        'balance_title_draw': 'Draw',
+        'balance_until_j': 'Through MD',
+        'level_prices': '2025/26 Season',
+        'prices_title': 'Training Options • <span class="text-primary">Fees</span>',
+        'prices_enroll': '<strong style="color:#ccc;">Registration:</strong> €35 cash / VISA (new Federated or Table Tennis School players)',
+        'prices_member': '<strong style="color:#ccc;">Membership:</strong> Prices based on category (child / youth / adult / senior / adapted)',
+        'disc_25_cond': 'At least five "direct" family members',
+        'disc_25_desc': '25% discount applied to all family fees',
+        'pay_fed': '€185 Sep / €185 Jan / €142 Apr',
+        'pay_fed_fem': '€185 Sep / €175 Jan / €84 Apr',
+        'pay_ext': '€90 October / €86 January',
+        'pay_esc': '€185 Oct / €185 Jan / €108 Apr',
+        'pay_esc_fem': '€185 Oct / €150 Jan / €74 Apr',
+        'monthly_fed': '€46.54 / month x 11 months',
+        'monthly_fed_fem': '€40.36 / month x 11 months',
+        'monthly_ext': '€16 / month x 11 months',
+        'monthly_esc': '€43.45 / month x 11 months',
+        'monthly_esc_fem': '€37.18 / month x 11 months',
+        'ph_name': 'Your full name',
+        'ph_age': 'Your age',
+        'ph_email': 'your@email.com',
+        'ph_phone': 'Your phone number',
+        'view_google_maps': 'View on Google Maps',
+        'calendar_page_title': 'FCTT Calendar - AE Falcons',
+        'calendar_header_p': 'Official competition and league schedule by matchday — 2026/2027 Season (FCTT · RTB · RFETM).',
+        'calendar_box_info': '2026/2027 Season — Official FCTT, RTB Barcelona & RFETM / WTT competitions.',
+        'calendar_official_link': 'View Official FCTT Source ↗',
+        'cal_filter_all': 'All',
+        'cal_filter_senior': 'Senior League',
+        'cal_filter_vet': 'Veterans League',
+        'cal_filter_open': 'Open BCN (RTB)',
+        'cal_filter_promeses': 'Promeses / Women Cup',
+        'cal_filter_fctt': 'FCTT / Catalonia',
+        'cal_filter_rfetm': 'RFETM / National',
+        'cal_show_past': 'Show past dates',
+        'cal_col_scope': 'Scope / Category',
+        'event_label': 'Competition / Event',
+        'cal_empty': 'No events scheduled for this filter.',
+        'cal_past_tag': 'Finished',
+        'ppxtt_desc_solidari': 'Charity edition counting towards the PPXTT ranking.',
+        'ppxtt_morning': 'Morning',
+        'ppxtt_table_title': 'Schedule <span class="text-primary">2026-2027 Season</span>',
+        'ppxtt_col_edition': 'Edition',
+        'ppxtt_col_date': 'Date',
+        'ppxtt_col_schedule': 'Schedule',
+        'ppxtt_col_venue': 'Venue',
+        'ppxtt_col_places': 'Spots',
+        'ppxtt_no_upcoming': 'No upcoming tournaments scheduled.',
+        'ppxtt_solidari_tag': 'Charity'
     }
 };
 
-function initI18n() {
-    const langIcons = document.querySelectorAll('.lang-icon');
-    let currentLang = localStorage.getItem('selectedLang') || 'es';
+const __langListeners = [];
 
-    applyLanguage(currentLang);
+function getCurrentLang() {
+    const saved = localStorage.getItem('selectedLang') || localStorage.getItem('lang') || 'es';
+    return translations[saved] ? saved : 'es';
+}
 
-    langIcons.forEach(icon => {
-        icon.addEventListener('click', (e) => {
-            e.preventDefault();
-            const lang = icon.getAttribute('data-lang') || (icon.title.includes('Catal') ? 'ca' : icon.title.includes('English') ? 'en' : 'es');
-            if (lang) {
-                localStorage.setItem('selectedLang', lang);
-                applyLanguage(lang);
+function registerLangListener(fn) {
+    if (typeof fn === 'function' && !__langListeners.includes(fn)) {
+        __langListeners.push(fn);
+    }
+}
+
+function translateTeamName(name, lang) {
+    if (!name) return '';
+    return t(name, lang);
+}
+
+function translateLocation(loc, lang) {
+    const l = lang || getCurrentLang();
+    const s = String(loc || '').trim();
+    const lower = s.toLowerCase();
+    if (lower.includes('local') || lower === 'home' || lower.includes('🏠')) return `🏠 ${t('local', l)}`;
+    if (lower.includes('visit') || lower === 'away' || lower.includes('✈')) return `✈️ ${t('visitante', l)}`;
+    if (lower.includes('descans') || lower === 'rest' || lower.includes('💤')) return `💤 ${t('status_rest', l)}`;
+    return s;
+}
+
+function translateTeamsPage(lang) {
+    const l = lang || getCurrentLang();
+    const teamSelect = document.getElementById('team-select');
+    if (!teamSelect) return;
+
+    document.querySelectorAll('#team-select optgroup').forEach(og => {
+        const key = og.getAttribute('data-i18n-label');
+        if (key) og.label = t(key, l);
+    });
+
+    document.querySelectorAll('.league-content').forEach(leagueEl => {
+        // 1. Subtítulo de categoría "(Nombre Equipo - Grupo X)" en h2
+        const h2Span = leagueEl.querySelector('h2 span.text-primary');
+        if (h2Span) {
+            if (!h2Span.dataset.origText) h2Span.dataset.origText = h2Span.textContent.trim();
+            const m = h2Span.dataset.origText.match(/^\((.+?)\s*-\s*(?:Grupo|Grup|Group)\s+([^)]+)\)$/i);
+            if (m) {
+                h2Span.textContent = `(${translateTeamName(m[1].trim(), l)} - ${t('group_word', l)} ${m[2].trim()})`;
             }
+        }
+
+        // 2. Cabeceras de la tabla de clasificación
+        const ths = leagueEl.querySelectorAll('.standings-table thead th');
+        const colKeys = ['pos_header', 'team_header', 'ej_header', 'eg_header', 'ep_header', 'pf_header', 'pc_header', 'pts_header'];
+        if (ths.length === colKeys.length) {
+            ths.forEach((th, idx) => { th.textContent = t(colKeys[idx], l); });
+        }
+
+        // 3. Subtítulo "Partidos Nombre Equipo (Grupo X)"
+        const matchesSub = leagueEl.querySelector('.matches-section > div span.text-gray');
+        if (matchesSub) {
+            if (!matchesSub.dataset.origText) matchesSub.dataset.origText = matchesSub.textContent.trim();
+            const m = matchesSub.dataset.origText.match(/^(?:Partidos|Partits|Matches)\s+(.+?)\s*\((?:Grupo|Grup|Group)\s+([^)]+)\)$/i);
+            if (m) {
+                matchesSub.textContent = `${t('matches_word', l)} ${translateTeamName(m[1].trim(), l)} (${t('group_word', l)} ${m[2].trim()})`;
+            }
+        }
+
+        // 4. Tarjetas de jornadas
+        leagueEl.querySelectorAll('.matches-section .card').forEach(card => {
+            const topRow = card.firstElementChild;
+            if (topRow && topRow.children.length >= 2) {
+                const jSpan = topRow.children[0];
+                if (!jSpan.dataset.origText) jSpan.dataset.origText = jSpan.textContent.trim();
+                jSpan.textContent = jSpan.dataset.origText.replace(/^(?:Jornada|Matchday)\b/i, t('jornada_word', l));
+
+                const locSpan = topRow.children[1];
+                if (!locSpan.dataset.origText) locSpan.dataset.origText = locSpan.textContent.trim();
+                locSpan.textContent = translateLocation(locSpan.dataset.origText, l);
+            }
+
+            const bottomRow = card.children[2];
+            if (bottomRow && bottomRow.children.length >= 2) {
+                const statusSpan = bottomRow.children[1];
+                if (!statusSpan.dataset.origText) statusSpan.dataset.origText = statusSpan.textContent.trim();
+                const origLower = statusSpan.dataset.origText.toLowerCase();
+                if (origLower.includes('finaliz') || origLower === 'finished') statusSpan.textContent = t('status_finished', l);
+                else if (origLower.includes('pendent') || origLower.includes('pendient') || origLower === 'pending') statusSpan.textContent = t('status_pending', l);
+                else if (origLower.includes('descans') || origLower === 'rest') statusSpan.textContent = t('status_rest', l);
+            }
+
+            const actaBtn = card.querySelector('.acta-btn');
+            if (actaBtn) actaBtn.innerHTML = t('btn_view_acta', l);
         });
     });
 }
 
-function applyLanguage(lang) {
-    const elements = document.querySelectorAll('[data-i18n]');
-    const dict = translations[lang];
+function initI18n() {
+    const langIcons = document.querySelectorAll('.lang-icon');
+    const currentLang = getCurrentLang();
 
+    applyLanguage(currentLang, false);
+
+    if (!window.__i18nBound) {
+        window.__i18nBound = true;
+        langIcons.forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.preventDefault();
+                const lang = icon.getAttribute('data-lang') || (icon.title.includes('Catal') ? 'ca' : icon.title.includes('English') ? 'en' : 'es');
+                if (lang && translations[lang]) {
+                    localStorage.setItem('selectedLang', lang);
+                    localStorage.setItem('lang', lang);
+                    applyLanguage(lang, true);
+                }
+            });
+        });
+    }
+}
+
+function applyLanguage(lang, refreshDynamic = true) {
+    const dict = translations[lang];
     if (!dict) return;
 
-    elements.forEach(el => {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-            if (el.tagName === 'INPUT' && el.getAttribute('placeholder')) {
-                el.placeholder = dict[key];
-            } else {
-                // Preserving HTML if key contains tags
-                el.innerHTML = dict[key];
-            }
+        const val = dict[key];
+        if (val === undefined) return;
+        if ((el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.hasAttribute('placeholder')) {
+            el.placeholder = val;
+        } else if (el.tagName === 'TITLE' || el.tagName === 'OPTION') {
+            el.textContent = String(val).replace(/<[^>]*>/g, '');
+        } else {
+            el.innerHTML = val;
         }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) el.placeholder = dict[key];
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (dict[key] !== undefined) el.title = dict[key];
+    });
+
+    document.querySelectorAll('[data-i18n-label]').forEach(el => {
+        const key = el.getAttribute('data-i18n-label');
+        if (dict[key] !== undefined) el.label = dict[key];
     });
 
     // Update active flag state
@@ -1271,13 +1879,34 @@ function applyLanguage(lang) {
             icon.classList.remove('active');
         }
     });
-    
+
     document.documentElement.lang = lang;
+
+    if (refreshDynamic) {
+        if (document.getElementById('news-container')) renderNewsSection();
+        if (document.querySelector('.squad-container')) renderSquads();
+        if (document.getElementById('next-jornada-container')) renderNextJornadaPublic();
+        if (document.getElementById('team-select')) translateTeamsPage(lang);
+        if (typeof window.__refreshPlayerStats === 'function') window.__refreshPlayerStats(lang);
+        if (typeof window.__refreshBalancePage === 'function') window.__refreshBalancePage(lang);
+        const actaOverlay = document.getElementById('acta-modal-overlay');
+        if (actaOverlay && actaOverlay.classList.contains('open') && window.__lastOpenActaMatch) {
+            openActaModal(window.__lastOpenActaMatch);
+        }
+        __langListeners.forEach(fn => {
+            try { fn(lang); } catch (e) { console.error(e); }
+        });
+    }
 
     if (typeof window.onLangChange === 'function') {
         window.onLangChange(lang);
     }
 }
+
+window.getCurrentLang = getCurrentLang;
+window.registerLangListener = registerLangListener;
+window.translateTeamName = translateTeamName;
+window.translateLocation = translateLocation;
 
 async function loadFirebaseScripts() {
     if (window.firebase && window.db) return true;
@@ -1312,7 +1941,7 @@ async function renderNewsSection() {
     const container = document.getElementById('news-container');
     if (!container) return;
 
-    const lang = localStorage.getItem('selectedLang') || 'es';
+    const lang = getCurrentLang();
     let news = [];
 
     try {
@@ -1329,7 +1958,7 @@ async function renderNewsSection() {
     }
     
     if (news.length === 0) {
-        container.innerHTML = '<p class="text-gray" style="text-align:center;">No hay noticias disponibles.</p>';
+        container.innerHTML = `<p class="text-gray" style="text-align:center;">${t('no_news_available')}</p>`;
         return;
     }
 
@@ -1338,12 +1967,12 @@ async function renderNewsSection() {
     container.innerHTML = latestNews.map(n => `
         <div class="card news-card">
             <div style="height:200px; overflow:hidden;">
-                <img src="${n.image}" alt="${n.title[lang]}" style="width:100%; height:100%; object-fit:cover;">
+                <img src="${n.image}" alt="${(n.title && (n.title[lang] || n.title.es)) || ''}" style="width:100%; height:100%; object-fit:cover;">
             </div>
             <div style="padding:20px; flex-grow:1; display:flex; flex-direction:column;">
                 <div style="font-size:0.75rem; color:var(--color-primary); font-weight:bold; margin-bottom:10px; text-transform:uppercase;">${n.date}</div>
-                <h3 style="margin-bottom:10px; font-size:1.2rem; color:white;">${n.title[lang]}</h3>
-                <p style="font-size:0.9rem; color:var(--color-text-gray); line-height:1.6; margin-bottom:20px;">${n.content[lang].slice(0, 100)}${n.content[lang].length > 100 ? '...' : ''}</p>
+                <h3 style="margin-bottom:10px; font-size:1.2rem; color:white;">${(n.title && (n.title[lang] || n.title.es)) || ''}</h3>
+                <p style="font-size:0.9rem; color:var(--color-text-gray); line-height:1.6; margin-bottom:20px;">${((n.content && (n.content[lang] || n.content.es)) || '').slice(0, 100)}${((n.content && (n.content[lang] || n.content.es)) || '').length > 100 ? '...' : ''}</p>
                 <a href="#" class="btn btn-outline" style="margin-top:auto; width:fit-content; border-color:var(--color-primary); font-size:0.8rem;">${t('read_more')}</a>
             </div>
         </div>
@@ -1416,7 +2045,7 @@ async function renderSquads() {
     const containers = document.querySelectorAll('.squad-container');
     if (containers.length === 0) return;
 
-    const lang = localStorage.getItem('selectedLang') || 'es';
+    const lang = getCurrentLang();
     let users = [];
     let rankingsData = null;
 
@@ -1471,7 +2100,7 @@ async function renderSquads() {
                             </div>
                         </div>
                     ` : `
-                        <div style="font-size: 0.7rem; color: #555; margin-top: 8px;">Sin datos recientes</div>
+                        <div style="font-size: 0.7rem; color: #555; margin-top: 8px;">${t('no_recent_data')}</div>
                     `}
                 </div>
             `;
@@ -1502,13 +2131,6 @@ async function renderNextJornadaPublic() {
     ];
     
     let html = '';
-    
-    const getLocationBadge = (loc) => {
-        if (loc === 'Local') return '🏠 Local';
-        if (loc === 'Visitante') return '✈️ Visitante';
-        if (loc === 'Descansa') return '💤 Descansa';
-        return loc || '';
-    };
 
     // Sort teams to ensure consistency
     summaryTeams.forEach(tn => {
@@ -1516,9 +2138,12 @@ async function renderNextJornadaPublic() {
                           .sort((a,b) => new Date(a.date) - new Date(b.date))
                           .find(m => new Date(m.date) >= new Date().setHours(0,0,0,0));
         
-        const displayTeamName = t(tn);
+        const displayTeamName = translateTeamName(tn);
 
         if (!nextMatch || nextMatch.location === 'Descansa') {
+            const jBadge = nextMatch && nextMatch.jornada
+                ? String(nextMatch.jornada).replace(/^(?:Jornada|Matchday)\b/i, t('jornada_word'))
+                : '';
             html += `
                 <div class="team-block">
                     <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 15px;">
@@ -1529,11 +2154,11 @@ async function renderNextJornadaPublic() {
                     <div class="match-info" style="padding: 0 10px;">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div>
-                                ${nextMatch && nextMatch.jornada ? `<span class="badge badge-jornada" style="margin-right: 10px;">${nextMatch.jornada}</span>` : ''}
-                                <span style="color: #aaa; font-size: 1rem;">Jornada de descanso</span>
+                                ${jBadge ? `<span class="badge badge-jornada" style="margin-right: 10px;">${jBadge}</span>` : ''}
+                                <span style="color: #aaa; font-size: 1rem;">${t('rest_round_msg')}</span>
                             </div>
                             <span style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; color: #90caf9; font-weight: 700;">
-                                💤 Descansa
+                                ${translateLocation('Descansa')}
                             </span>
                         </div>
                     </div>
@@ -1541,6 +2166,8 @@ async function renderNextJornadaPublic() {
             `;
             return;
         }
+
+        const jText = nextMatch.jornada ? String(nextMatch.jornada).replace(/^(?:Jornada|Matchday)\b/i, t('jornada_word')) : '---';
 
         html += `
             <div class="team-block">
@@ -1554,7 +2181,7 @@ async function renderNextJornadaPublic() {
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                         <div>
                             <span class="badge badge-jornada" style="margin-right: 10px;">
-                                ${nextMatch.jornada || '---'}
+                                ${jText}
                             </span>
                             <span style="color: #888; font-size: 0.9rem; font-weight: 500;">
                                 <i class="far fa-calendar-alt" style="margin-right: 5px;"></i> ${nextMatch.date} 
@@ -1562,7 +2189,7 @@ async function renderNextJornadaPublic() {
                             </span>
                         </div>
                         <span style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; color: ${nextMatch.location === 'Local' ? 'var(--color-primary)' : '#888'}; font-weight: 700;">
-                            ${getLocationBadge(nextMatch.location)}
+                            ${translateLocation(nextMatch.location)}
                         </span>
                     </div>
                     
@@ -1571,7 +2198,7 @@ async function renderNextJornadaPublic() {
                     </div>
                     <div style="color: #666; font-size: 0.85rem; display: flex; align-items: center; gap: 8px;">
                         <i class="fas fa-map-marker-alt" style="color: #444;"></i> 
-                        <span>${nextMatch.venue || (nextMatch.location === 'Local' ? 'Sabadell (Can Balsach)' : 'Per confirmar')}</span>
+                        <span>${nextMatch.venue || (nextMatch.location === 'Local' ? 'Sabadell (Can Balsach)' : t('to_confirm'))}</span>
                     </div>
                 </div>
             </div>
@@ -1584,9 +2211,11 @@ async function renderNextJornadaPublic() {
     </div>`;
 }
 
-function t(key) {
-    const lang = localStorage.getItem('lang') || 'es';
-    return (translations[lang] && translations[lang][key]) ? translations[lang][key] : key;
+function t(key, lang) {
+    const l = lang || getCurrentLang();
+    if (translations[l] && translations[l][key] !== undefined) return translations[l][key];
+    if (translations.es && translations.es[key] !== undefined) return translations.es[key];
+    return key;
 }
 
 // Global scope for dashboard
@@ -1632,9 +2261,9 @@ function ensureActaModal() {
             <div class="acta-modal-header">
                 <div>
                     <div id="acta-modal-subtitle" style="font-size:0.78rem; text-transform:uppercase; letter-spacing:1px; color:var(--color-primary); font-weight:600;"></div>
-                    <h3 id="acta-modal-title" class="font-heading" style="margin:4px 0 0; font-size:1.35rem; color:#fff;">Acta Oficial del Partido</h3>
+                    <h3 id="acta-modal-title" class="font-heading" style="margin:4px 0 0; font-size:1.35rem; color:#fff;">${t('acta_modal_default_title')}</h3>
                 </div>
-                <button type="button" class="acta-modal-close" aria-label="Cerrar">&times;</button>
+                <button type="button" class="acta-modal-close" aria-label="${t('acta_close')}">&times;</button>
             </div>
             <div class="acta-modal-body" id="acta-modal-body"></div>
         </div>
@@ -1658,23 +2287,33 @@ function ensureActaModal() {
 
 function openActaModal(match) {
     if (!match || !match.acta) return;
+    window.__lastOpenActaMatch = match;
     const acta = match.acta;
     const overlay = ensureActaModal();
     const subtitleEl = document.getElementById('acta-modal-subtitle');
     const titleEl = document.getElementById('acta-modal-title');
     const bodyEl = document.getElementById('acta-modal-body');
 
+    const closeBtnEl = overlay.querySelector('.acta-modal-close');
+    if (closeBtnEl) closeBtnEl.setAttribute('aria-label', t('acta_close'));
+
     const isWin = (() => {
         const res = String(match.result || '').split('-').map(Number);
         return res.length === 2 && res[0] > res[1];
     })();
     const scoreColor = isWin ? '#4CAF50' : '#f44336';
-    const condIcon = acta.condicion === 'Local' ? '🏠 Local' : '✈️ Visitante';
+    const condIcon = translateLocation(acta.condicion);
     const dateParts = String(acta.fecha || '').split('-');
     const dateLabel = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : (acta.fecha || '');
 
-    subtitleEl.textContent = `${acta.categoria || match.team} · Temporada ${acta.temporada || '2026-2027'}`;
-    titleEl.textContent = `Acta Oficial — Jornada ${acta.jornada}`;
+    let displayCat = acta.categoria || translateTeamName(match.team);
+    const catMatch = String(displayCat || '').match(/^(.+?)\s*-\s*(?:Grupo|Grup|Group)\s+(.+)$/i);
+    if (catMatch) {
+        displayCat = `${translateTeamName(catMatch[1].trim())} - ${t('group_word')} ${catMatch[2].trim()}`;
+    }
+
+    subtitleEl.textContent = `${displayCat} · ${t('acta_season')} ${acta.temporada || '2026-2027'}`;
+    titleEl.textContent = `${t('acta_title_prefix')} ${acta.jornada}`;
 
     const falconsIsLocal = acta.condicion === 'Local';
     const renderLineup = (players) => (players || []).map(p => `
@@ -1691,11 +2330,12 @@ function openActaModal(match) {
         const wonEnc = Number(enc.sets_falcons) > Number(enc.sets_rival);
         const setColor = wonEnc ? '#4CAF50' : '#f44336';
         const isDoubles = String(enc.tipo || '').toLowerCase().includes('dobl');
+        const typeLabel = isDoubles ? t('acta_type_doubles') : t('acta_type_single');
         const chips = (enc.parciales || []).map(par => `<span class="acta-set-chip">${escapeActaHtml(par)}</span>`).join('');
         return `
             <tr>
                 <td style="text-align:center; color:#888; font-weight:600;">${escapeActaHtml(enc.orden)}</td>
-                <td><span class="acta-type-badge${isDoubles ? ' is-doubles' : ''}">${escapeActaHtml(enc.tipo)}</span></td>
+                <td><span class="acta-type-badge${isDoubles ? ' is-doubles' : ''}">${escapeActaHtml(typeLabel)}</span></td>
                 <td style="color:#fff; font-weight:500;">${escapeActaHtml(enc.jugador_falcons)}</td>
                 <td><div class="acta-sets-wrap">${chips}</div></td>
                 <td style="text-align:center; font-weight:700; font-size:0.95rem; color:${setColor}; white-space:nowrap;">${escapeActaHtml(enc.sets_falcons)} - ${escapeActaHtml(enc.sets_rival)}</td>
@@ -1716,16 +2356,16 @@ function openActaModal(match) {
             <span>📅 <strong>${escapeActaHtml(dateLabel)}</strong> · ${escapeActaHtml(acta.hora || '')}</span>
             <span>${condIcon}</span>
             <span>📍 ${escapeActaHtml(acta.pabellon || match.venue || '')}</span>
-            <span>⚖️ Árbitro: <strong>${escapeActaHtml(acta.arbitro || '-')}</strong></span>
+            <span>⚖️ ${t('acta_referee')}: <strong>${escapeActaHtml(acta.arbitro || '-')}</strong></span>
         </div>
 
         <div class="acta-lineups">
             <div class="acta-lineup-card">
-                <h4>Alineación Falcons</h4>
+                <h4>${t('acta_lineup_falcons')}</h4>
                 ${renderLineup(acta.alineacion_falcons)}
             </div>
             <div class="acta-lineup-card">
-                <h4>Alineación Rival</h4>
+                <h4>${t('acta_lineup_rival')}</h4>
                 ${renderLineup(acta.alineacion_rival)}
             </div>
         </div>
@@ -1735,12 +2375,12 @@ function openActaModal(match) {
                 <thead>
                     <tr>
                         <th style="text-align:center;">#</th>
-                        <th>Tipo</th>
-                        <th>Jugador Falcons</th>
-                        <th>Parciales</th>
-                        <th style="text-align:center;">Sets</th>
-                        <th>Jugador Rival</th>
-                        <th style="text-align:center;">Global</th>
+                        <th>${t('acta_col_type')}</th>
+                        <th>${t('acta_col_falcons_player')}</th>
+                        <th>${t('acta_col_sets_detail')}</th>
+                        <th style="text-align:center;">${t('acta_col_sets')}</th>
+                        <th>${t('acta_col_rival_player')}</th>
+                        <th style="text-align:center;">${t('acta_col_global')}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1751,8 +2391,8 @@ function openActaModal(match) {
 
         ${acta.totales ? `
         <div class="acta-totals">
-            <span>🏓 Juegos totales: <strong style="color:#fff;">${escapeActaHtml(acta.totales.juegos)}</strong></span>
-            <span>🎯 Puntos totales: <strong style="color:#fff;">${escapeActaHtml(acta.totales.puntos)}</strong></span>
+            <span>🏓 ${t('acta_total_games')}: <strong style="color:#fff;">${escapeActaHtml(acta.totales.juegos)}</strong></span>
+            <span>🎯 ${t('acta_total_points')}: <strong style="color:#fff;">${escapeActaHtml(acta.totales.puntos)}</strong></span>
         </div>` : ''}
     `;
 
@@ -1802,7 +2442,7 @@ function initMatchActas() {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'acta-btn';
-            btn.innerHTML = '📋 Ver Acta Oficial';
+            btn.innerHTML = t('btn_view_acta');
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 openActaModal(match);
@@ -1932,8 +2572,10 @@ function formatIsoShortDate(iso) {
 }
 
 function renderPlayerDetailPanel(container, player) {
+    container._activePlayer = player;
     const totalJuegos = player.juegosFavor + player.juegosContra;
     const totalPuntos = player.puntosFavor + player.puntosContra;
+    const jPrefix = t('jornada_word').charAt(0).toUpperCase();
 
     const historyRows = player.history.map(h => {
         const setsCols = [0, 1, 2, 3, 4].map(idx => {
@@ -1944,7 +2586,7 @@ function renderPlayerDetailPanel(container, player) {
         return `
             <tr>
                 <td style="white-space:nowrap;">
-                    <strong style="color:#fff;">J${escapeActaHtml(h.jornada)}</strong>
+                    <strong style="color:#fff;">${jPrefix}${escapeActaHtml(h.jornada)}</strong>
                     <div style="font-size:0.72rem; color:#888;">${escapeActaHtml(formatIsoShortDate(h.fecha))}</div>
                 </td>
                 <td style="color:#ccc;">${escapeActaHtml(h.clubRival)}</td>
@@ -1960,60 +2602,60 @@ function renderPlayerDetailPanel(container, player) {
     container.innerHTML = `
         <div class="player-detail-header">
             <div>
-                <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--color-primary); font-weight:600;">Ficha Individual · Estadísticas RFETM</div>
+                <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--color-primary); font-weight:600;">${t('stats_card_subtitle')}</div>
                 <h3 class="font-heading" style="margin:4px 0 0; font-size:1.3rem; color:#fff;">
                     ${escapeActaHtml(player.name)}
                     <span class="stats-lic">Lic. ${escapeActaHtml(player.license)}</span>
                 </h3>
             </div>
-            <button type="button" class="acta-modal-close" id="close-player-detail" aria-label="Cerrar ficha">&times;</button>
+            <button type="button" class="acta-modal-close" id="close-player-detail" aria-label="${t('acta_close')}">&times;</button>
         </div>
 
         <div class="player-summary-grid">
             <div class="player-summary-card">
-                <h4>Partidos Individuales</h4>
+                <h4>${t('stats_card_singles')}</h4>
                 <div class="player-kpi-grid">
-                    <div class="player-kpi-item"><span class="player-kpi-label">Jugados</span><span class="player-kpi-val">${player.pj}</span></div>
-                    <div class="player-kpi-item"><span class="player-kpi-label">% Victorias</span><span class="player-kpi-val" style="color:${player.pct >= 50 ? '#4CAF50' : '#ff8a80'};">${player.pct}%</span></div>
-                    <div class="player-kpi-item"><span class="player-kpi-label">Ganados</span><span class="player-kpi-val" style="color:#4CAF50;">${player.pg}</span></div>
-                    <div class="player-kpi-item"><span class="player-kpi-label">Perdidos</span><span class="player-kpi-val" style="color:#f44336;">${player.pp}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('stats_played')}</span><span class="player-kpi-val">${player.pj}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('stats_col_pct')}</span><span class="player-kpi-val" style="color:${player.pct >= 50 ? '#4CAF50' : '#ff8a80'};">${player.pct}%</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('stats_won')}</span><span class="player-kpi-val" style="color:#4CAF50;">${player.pg}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('stats_lost')}</span><span class="player-kpi-val" style="color:#f44336;">${player.pp}</span></div>
                 </div>
             </div>
             <div class="player-summary-card">
-                <h4>Juegos (Sets) Disputados</h4>
+                <h4>${t('stats_card_games')}</h4>
                 <div class="player-kpi-grid">
-                    <div class="player-kpi-item"><span class="player-kpi-label">Total</span><span class="player-kpi-val">${totalJuegos}</span></div>
-                    <div class="player-kpi-item"><span class="player-kpi-label">Diferencia</span><span class="player-kpi-val">${formatDiffHtml(player.juegosDif)}</span></div>
-                    <div class="player-kpi-item"><span class="player-kpi-label">A favor</span><span class="player-kpi-val">${player.juegosFavor}</span></div>
-                    <div class="player-kpi-item"><span class="player-kpi-label">En contra</span><span class="player-kpi-val">${player.juegosContra}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('total')}</span><span class="player-kpi-val">${totalJuegos}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('stats_diff')}</span><span class="player-kpi-val">${formatDiffHtml(player.juegosDif)}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('stats_for')}</span><span class="player-kpi-val">${player.juegosFavor}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('stats_against')}</span><span class="player-kpi-val">${player.juegosContra}</span></div>
                 </div>
             </div>
             <div class="player-summary-card">
-                <h4>Puntos Disputados</h4>
+                <h4>${t('stats_card_points')}</h4>
                 <div class="player-kpi-grid">
-                    <div class="player-kpi-item"><span class="player-kpi-label">Total</span><span class="player-kpi-val">${totalPuntos}</span></div>
-                    <div class="player-kpi-item"><span class="player-kpi-label">Diferencia</span><span class="player-kpi-val">${formatDiffHtml(player.puntosDif)}</span></div>
-                    <div class="player-kpi-item"><span class="player-kpi-label">A favor</span><span class="player-kpi-val">${player.puntosFavor}</span></div>
-                    <div class="player-kpi-item"><span class="player-kpi-label">En contra</span><span class="player-kpi-val">${player.puntosContra}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('total')}</span><span class="player-kpi-val">${totalPuntos}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('stats_diff')}</span><span class="player-kpi-val">${formatDiffHtml(player.puntosDif)}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('stats_for')}</span><span class="player-kpi-val">${player.puntosFavor}</span></div>
+                    <div class="player-kpi-item"><span class="player-kpi-label">${t('stats_against')}</span><span class="player-kpi-val">${player.puntosContra}</span></div>
                 </div>
             </div>
         </div>
 
-        <h4 class="font-heading" style="margin:0 0 12px; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.8px; color:#ccc;">Historial de Partidos Individuales</h4>
+        <h4 class="font-heading" style="margin:0 0 12px; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.8px; color:#ccc;">${t('stats_history_heading')}</h4>
         <div class="stats-table-wrap">
             <table class="history-table">
                 <thead>
                     <tr>
-                        <th>Jornada / Fecha</th>
-                        <th>Club Rival</th>
-                        <th>Jugador Falcons</th>
-                        <th>Jugador Rival</th>
+                        <th>${t('stats_hist_round_date')}</th>
+                        <th>${t('stats_hist_rival_club')}</th>
+                        <th>${t('acta_col_falcons_player')}</th>
+                        <th>${t('acta_col_rival_player')}</th>
                         <th style="text-align:center;">J1</th>
                         <th style="text-align:center;">J2</th>
                         <th style="text-align:center;">J3</th>
                         <th style="text-align:center;">J4</th>
                         <th style="text-align:center;">J5</th>
-                        <th style="text-align:center;">Sets</th>
+                        <th style="text-align:center;">${t('stats_hist_sets')}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -2026,6 +2668,7 @@ function renderPlayerDetailPanel(container, player) {
     const closeBtn = container.querySelector('#close-player-detail');
     if (closeBtn) {
         closeBtn.addEventListener('click', () => {
+            container._activePlayer = null;
             container.style.display = 'none';
             const parentSection = container.closest('.player-stats-section');
             if (parentSection) {
@@ -2033,8 +2676,95 @@ function renderPlayerDetailPanel(container, player) {
             }
         });
     }
-    container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
+
+const __playerStatsInstances = [];
+
+function renderStatsSectionHtml(statsSection, teamName, players, actaCount) {
+    const rowsHtml = players.map((p, idx) => {
+        const barColor = p.pct >= 60 ? '#4CAF50' : (p.pct >= 40 ? '#ff9800' : '#f44336');
+        return `
+            <tr class="player-stat-row" data-player-idx="${idx}">
+                <td>
+                    <strong style="color:#fff;">${escapeActaHtml(p.name)}</strong>
+                    <span class="stats-lic">Lic. ${escapeActaHtml(p.license)}</span>
+                </td>
+                <td style="text-align:center; font-weight:600;">${p.pj}</td>
+                <td style="text-align:center; color:#4CAF50; font-weight:700;">${p.pg}</td>
+                <td style="text-align:center; color:#f44336; font-weight:700;">${p.pp}</td>
+                <td>
+                    <div class="stats-pct-wrap">
+                        <span style="font-weight:700; color:#fff; min-width:38px;">${p.pct} %</span>
+                        <div class="stats-pct-bar"><div class="stats-pct-fill" style="width:${p.pct}%; background:${barColor};"></div></div>
+                    </div>
+                </td>
+                <td style="white-space:nowrap;">${p.juegosFavor} / ${p.juegosContra} (${formatDiffHtml(p.juegosDif)})</td>
+                <td style="white-space:nowrap;">${p.puntosFavor} / ${p.puntosContra} (${formatDiffHtml(p.puntosDif)})</td>
+                <td style="text-align:right;"><button type="button" class="stats-history-btn">${t('stats_btn_history')}</button></td>
+            </tr>
+        `;
+    }).join('');
+
+    const prevDetailPanel = statsSection.querySelector('.player-detail-panel');
+    const prevActivePlayer = prevDetailPanel && prevDetailPanel.style.display !== 'none' ? prevDetailPanel._activePlayer : null;
+
+    statsSection.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <h3 class="font-heading" style="margin:0; color:#fff;">${t('stats_heading')} — ${escapeActaHtml(translateTeamName(teamName))}</h3>
+            <span class="text-gray" style="font-size:0.82rem;">${t('stats_auto_note_1')} ${actaCount} ${t('stats_auto_note_2')}</span>
+        </div>
+        <div class="stats-table-wrap">
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>${t('stats_col_player')}</th>
+                        <th style="text-align:center;">${t('stats_col_pj')}</th>
+                        <th style="text-align:center;">${t('stats_col_pg')}</th>
+                        <th style="text-align:center;">${t('stats_col_pp')}</th>
+                        <th>${t('stats_col_pct')}</th>
+                        <th>${t('stats_col_games')}</th>
+                        <th>${t('stats_col_points')}</th>
+                        <th style="text-align:right;">${t('stats_col_detail')}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rowsHtml}
+                </tbody>
+            </table>
+        </div>
+        <div class="player-detail-panel" style="display:none;"></div>
+    `;
+
+    const detailPanel = statsSection.querySelector('.player-detail-panel');
+    const statRows = statsSection.querySelectorAll('.player-stat-row');
+    statRows.forEach(row => {
+        row.addEventListener('click', () => {
+            const idx = Number(row.getAttribute('data-player-idx'));
+            const player = players[idx];
+            if (!player) return;
+            statRows.forEach(r => r.classList.remove('active-player'));
+            row.classList.add('active-player');
+            renderPlayerDetailPanel(detailPanel, player);
+            detailPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    });
+
+    if (prevActivePlayer) {
+        const matchIdx = players.findIndex(p => p.name === prevActivePlayer.name);
+        if (matchIdx >= 0) {
+            if (statRows[matchIdx]) statRows[matchIdx].classList.add('active-player');
+            renderPlayerDetailPanel(detailPanel, players[matchIdx]);
+        }
+    }
+}
+
+window.__refreshPlayerStats = function () {
+    __playerStatsInstances.forEach(inst => {
+        inst.btnOverview.textContent = t('subtab_overview');
+        inst.btnStats.textContent = `${t('subtab_stats')} (${inst.players.length})`;
+        renderStatsSectionHtml(inst.statsSection, inst.teamName, inst.players, inst.actaCount);
+    });
+};
 
 function initPlayerStats() {
     const calendar = (typeof mockData !== 'undefined' && Array.isArray(mockData.calendar))
@@ -2075,8 +2805,8 @@ function initPlayerStats() {
         const subtabs = document.createElement('div');
         subtabs.className = 'league-subtabs';
         subtabs.innerHTML = `
-            <button type="button" class="league-subtab-btn active" data-subtab="overview">📊 Clasificación y Jornadas</button>
-            <button type="button" class="league-subtab-btn" data-subtab="stats">🏓 Estadísticas de Jugadores (${players.length})</button>
+            <button type="button" class="league-subtab-btn active" data-subtab="overview">${t('subtab_overview')}</button>
+            <button type="button" class="league-subtab-btn" data-subtab="stats">${t('subtab_stats')} (${players.length})</button>
         `;
 
         // Crear panel de Estadísticas de Jugadores
@@ -2084,56 +2814,7 @@ function initPlayerStats() {
         statsSection.className = 'player-stats-section';
         statsSection.style.display = 'none';
 
-        const rowsHtml = players.map((p, idx) => {
-            const barColor = p.pct >= 60 ? '#4CAF50' : (p.pct >= 40 ? '#ff9800' : '#f44336');
-            return `
-                <tr class="player-stat-row" data-player-idx="${idx}">
-                    <td>
-                        <strong style="color:#fff;">${escapeActaHtml(p.name)}</strong>
-                        <span class="stats-lic">Lic. ${escapeActaHtml(p.license)}</span>
-                    </td>
-                    <td style="text-align:center; font-weight:600;">${p.pj}</td>
-                    <td style="text-align:center; color:#4CAF50; font-weight:700;">${p.pg}</td>
-                    <td style="text-align:center; color:#f44336; font-weight:700;">${p.pp}</td>
-                    <td>
-                        <div class="stats-pct-wrap">
-                            <span style="font-weight:700; color:#fff; min-width:38px;">${p.pct} %</span>
-                            <div class="stats-pct-bar"><div class="stats-pct-fill" style="width:${p.pct}%; background:${barColor};"></div></div>
-                        </div>
-                    </td>
-                    <td style="white-space:nowrap;">${p.juegosFavor} / ${p.juegosContra} (${formatDiffHtml(p.juegosDif)})</td>
-                    <td style="white-space:nowrap;">${p.puntosFavor} / ${p.puntosContra} (${formatDiffHtml(p.puntosDif)})</td>
-                    <td style="text-align:right;"><button type="button" class="stats-history-btn">Ver historial</button></td>
-                </tr>
-            `;
-        }).join('');
-
-        statsSection.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                <h3 class="font-heading" style="margin:0; color:#fff;">Estadísticas de Jugadores — ${escapeActaHtml(teamName)}</h3>
-                <span class="text-gray" style="font-size:0.82rem;">Calculado automáticamente desde ${byTeam[teamName].length} actas oficiales · Pulsa un jugador para ver su historial</span>
-            </div>
-            <div class="stats-table-wrap">
-                <table class="stats-table">
-                    <thead>
-                        <tr>
-                            <th>Jugador</th>
-                            <th style="text-align:center;">PJ</th>
-                            <th style="text-align:center;">PG</th>
-                            <th style="text-align:center;">PP</th>
-                            <th>% Victorias</th>
-                            <th>Juegos (Sets)</th>
-                            <th>Puntos</th>
-                            <th style="text-align:right;">Detalle</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${rowsHtml}
-                    </tbody>
-                </table>
-            </div>
-            <div class="player-detail-panel" style="display:none;"></div>
-        `;
+        renderStatsSectionHtml(statsSection, teamName, players, byTeam[teamName].length);
 
         // Insertar en el DOM después de la cabecera del equipo
         headerDiv.insertAdjacentElement('afterend', subtabs);
@@ -2156,18 +2837,13 @@ function initPlayerStats() {
             statsSection.style.display = 'block';
         });
 
-        // Lógica de clic en jugador para desplegar ficha RFETM
-        const detailPanel = statsSection.querySelector('.player-detail-panel');
-        const statRows = statsSection.querySelectorAll('.player-stat-row');
-        statRows.forEach(row => {
-            row.addEventListener('click', () => {
-                const idx = Number(row.getAttribute('data-player-idx'));
-                const player = players[idx];
-                if (!player) return;
-                statRows.forEach(r => r.classList.remove('active-player'));
-                row.classList.add('active-player');
-                renderPlayerDetailPanel(detailPanel, player);
-            });
+        __playerStatsInstances.push({
+            teamName,
+            players,
+            actaCount: byTeam[teamName].length,
+            btnOverview,
+            btnStats,
+            statsSection
         });
     });
 }
@@ -2360,7 +3036,7 @@ function initBalancePage() {
         : Array.from(allRefJornadasSet).sort((a, b) => a - b);
 
     if (availableJornadas.length === 0) {
-        summaryEl.innerHTML = '<p class="text-gray">No hay jornadas disponibles para mostrar.</p>';
+        summaryEl.innerHTML = `<p class="text-gray">${t('balance_no_rounds')}</p>`;
         return;
     }
 
@@ -2368,11 +3044,14 @@ function initBalancePage() {
         ? playedJornadas[playedJornadas.length - 1]
         : availableJornadas[0];
 
-    selectEl.innerHTML = availableJornadas.map(j => {
-        const ref = refWeekends.get(j);
-        const dateHint = ref ? ` (${formatUtcMsShort(ref.satMs)} - ${formatUtcMsShort(ref.sunMs)})` : '';
-        return `<option value="${j}" ${j === latestPlayed ? 'selected' : ''}>Jornada ${j}${dateHint}</option>`;
-    }).join('');
+    function populateSelectOptions(selectedVal) {
+        selectEl.innerHTML = availableJornadas.map(j => {
+            const ref = refWeekends.get(j);
+            const dateHint = ref ? ` (${formatUtcMsShort(ref.satMs)} - ${formatUtcMsShort(ref.sunMs)})` : '';
+            return `<option value="${j}" ${j === selectedVal ? 'selected' : ''}>${t('jornada_word')} ${j}${dateHint}</option>`;
+        }).join('');
+    }
+    populateSelectOptions(latestPlayed);
 
     let currentActaMatches = [];
 
@@ -2386,9 +3065,9 @@ function initBalancePage() {
 
         const ref = refWeekends.get(jNum) || null;
         if (ref) {
-            metaEl.innerHTML = `<i class="far fa-calendar-alt text-primary"></i> Fin de semana: <strong>${formatUtcMsShort(ref.satMs)} — ${formatUtcMsShort(ref.sunMs)}</strong> <span style="color:#888;">(incluye Veteranos de la semana)</span>`;
+            metaEl.innerHTML = `<i class="far fa-calendar-alt text-primary"></i> ${t('balance_weekend_label')} <strong>${formatUtcMsShort(ref.satMs)} — ${formatUtcMsShort(ref.sunMs)}</strong> <span style="color:#888;">${t('balance_includes_vet')}</span>`;
         } else {
-            metaEl.innerHTML = `<i class="far fa-calendar-alt text-primary"></i> Temporada 2026-2027`;
+            metaEl.innerHTML = `<i class="far fa-calendar-alt text-primary"></i> ${t('balance_season_label')}`;
         }
 
         const jornadaMatchesAll = getMatchesForRound(jNum);
@@ -2405,16 +3084,17 @@ function initBalancePage() {
             const teamAnchor = leagueId ? `teams.html#${leagueId.replace(/^league-/, '')}` : 'teams.html';
             const isConcentration = BALANCE_CONCENTRATION_TEAMS.has(teamName);
             const isVeteran = BALANCE_VETERAN_TEAMS.has(teamName);
+            const displayTeam = translateTeamName(teamName);
 
             if (matches.length === 0) {
                 const emptySubtitle = isConcentration
-                    ? 'Sin concentración este fin de semana'
-                    : (isVeteran ? 'Sin partido de Veteranos esta semana' : `Sin partido en Jornada ${jNum}`);
-                const emptyPill = isConcentration ? 'Sin concentración' : 'Descansa';
+                    ? t('balance_no_conc')
+                    : (isVeteran ? t('balance_no_vet') : `${t('balance_no_match')} ${jNum}`);
+                const emptyPill = isConcentration ? t('balance_no_conc_pill') : t('balance_rest_pill');
                 teamCardsHtml.push(`
                     <div class="balance-team-row status-rest">
                         <div class="balance-team-info">
-                            <a href="${teamAnchor}" class="balance-team-name">${escapeActaHtml(teamName)}</a>
+                            <a href="${teamAnchor}" class="balance-team-name">${escapeActaHtml(displayTeam)}</a>
                             <span class="balance-team-rival">${emptySubtitle}</span>
                         </div>
                         <div class="balance-team-right">
@@ -2428,7 +3108,7 @@ function initBalancePage() {
             matches.forEach(m => {
                 const parsed = parseBalanceResult(m.result);
                 let rowClass = 'status-pending';
-                let pillHtml = '<span class="balance-pill pill-pending">Pendiente</span>';
+                let pillHtml = `<span class="balance-pill pill-pending">${t('balance_pending_pill')}</span>`;
 
                 if (parsed.played) {
                     played++;
@@ -2451,26 +3131,26 @@ function initBalancePage() {
                 if (m.acta) {
                     const actaIdx = currentActaMatches.length;
                     currentActaMatches.push(m);
-                    actaBtnHtml = `<button type="button" class="balance-acta-btn" data-acta-idx="${actaIdx}" title="Ver Acta Oficial"><i class="fas fa-clipboard-list"></i> Acta</button>`;
+                    actaBtnHtml = `<button type="button" class="balance-acta-btn" data-acta-idx="${actaIdx}" title="${escapeActaHtml(t('btn_view_acta'))}"><i class="fas fa-clipboard-list"></i> ${t('balance_acta_short')}</button>`;
                 }
 
                 const locIcon = String(m.location || '').toLowerCase() === 'local' ? '🏠' : '✈️';
                 const mJNum = parseBalanceJornadaNum(m.jornada);
                 let prefixTag = '';
                 if (isConcentration) {
-                    prefixTag = `<span style="color:#ff8a80; font-weight:600;">[Concentración J${mJNum}]</span> `;
+                    prefixTag = `<span style="color:#ff8a80; font-weight:600;">[${t('balance_conc_tag')} J${mJNum}]</span> `;
                 } else if (isVeteran) {
                     const shortD = m.date ? formatIsoShortDate(m.date) : '';
-                    prefixTag = `<span style="color:#ffb74d; font-weight:600;">[J${mJNum} Vet${shortD ? ' · ' + shortD : ''}]</span> `;
+                    prefixTag = `<span style="color:#ffb74d; font-weight:600;">[J${mJNum} ${t('balance_vet_tag')}${shortD ? ' · ' + shortD : ''}]</span> `;
                 }
                 const rivalText = m.opponent
                     ? `${prefixTag}${locIcon} vs ${escapeActaHtml(m.opponent)}`
-                    : `${prefixTag}Rival por confirmar`;
+                    : `${prefixTag}${t('balance_rival_tbd')}`;
 
                 teamCardsHtml.push(`
                     <div class="balance-team-row ${rowClass}">
                         <div class="balance-team-info">
-                            <a href="${teamAnchor}" class="balance-team-name">${escapeActaHtml(teamName)}</a>
+                            <a href="${teamAnchor}" class="balance-team-name">${escapeActaHtml(displayTeam)}</a>
                             <span class="balance-team-rival">${rivalText}</span>
                         </div>
                         <div class="balance-team-right">
@@ -2484,38 +3164,38 @@ function initBalancePage() {
 
         const winPct = played > 0 ? Math.round((wins / played) * 100) : 0;
         const lossPct = played > 0 ? Math.round((losses / played) * 100) : 0;
-        const drawChip = draws > 0 ? `<div class="balance-kpi-card kpi-draw"><span class="balance-kpi-val">${draws}</span><span class="balance-kpi-label">Empates</span></div>` : '';
+        const drawChip = draws > 0 ? `<div class="balance-kpi-card kpi-draw"><span class="balance-kpi-val">${draws}</span><span class="balance-kpi-label">${t('balance_kpi_draws')}</span></div>` : '';
 
         summaryEl.innerHTML = `
             <div class="balance-block-header">
                 <div>
-                    <span class="balance-kicker">Marcador Global del Club · Semana de Referencia</span>
-                    <h2 class="font-heading balance-block-title">Resumen de la Jornada ${jNum}</h2>
+                    <span class="balance-kicker">${t('balance_kicker_summary')}</span>
+                    <h2 class="font-heading balance-block-title">${t('balance_summary_heading')} ${jNum}</h2>
                 </div>
-                <span class="balance-eff-badge ${winPct >= 50 ? 'eff-good' : 'eff-low'}">${winPct}% Efectividad</span>
+                <span class="balance-eff-badge ${winPct >= 50 ? 'eff-good' : 'eff-low'}">${winPct}${t('balance_eff_suffix')}</span>
             </div>
 
             <div class="balance-kpi-grid ${draws > 0 ? 'has-draws' : ''}">
                 <div class="balance-kpi-card">
                     <span class="balance-kpi-val">${played}</span>
-                    <span class="balance-kpi-label">Partidos Jugados</span>
+                    <span class="balance-kpi-label">${t('balance_kpi_played')}</span>
                 </div>
                 <div class="balance-kpi-card kpi-win">
                     <span class="balance-kpi-val">${wins}</span>
-                    <span class="balance-kpi-label">Victorias</span>
+                    <span class="balance-kpi-label">${t('balance_kpi_wins')}</span>
                 </div>
                 <div class="balance-kpi-card kpi-loss">
                     <span class="balance-kpi-val">${losses}</span>
-                    <span class="balance-kpi-label">Derrotas</span>
+                    <span class="balance-kpi-label">${t('balance_kpi_losses')}</span>
                 </div>
                 ${drawChip}
                 <div class="balance-kpi-card kpi-pct">
                     <span class="balance-kpi-val">${winPct}%</span>
-                    <span class="balance-kpi-label">Efectividad Global</span>
+                    <span class="balance-kpi-label">${t('balance_kpi_eff')}</span>
                 </div>
             </div>
 
-            <div class="balance-progress-wrap" aria-label="Proporción de victorias y derrotas">
+            <div class="balance-progress-wrap">
                 <div class="balance-progress-win" style="width:${winPct}%;"></div>
                 <div class="balance-progress-loss" style="width:${lossPct}%;"></div>
             </div>
@@ -2587,31 +3267,31 @@ function initBalancePage() {
         const plenoCardsHtml = plenos.length > 0
             ? plenos.map(p => {
                 const isPerfect = p.pg === p.pj;
-                const badgeText = isPerfect ? `⭐ Pleno ${p.pg}/${p.pj}` : `⭐ ${p.pg}/${p.pj} pts`;
-                const scoresJoined = p.winScores.map(w => `<strong>${escapeActaHtml(w.score)}</strong>`).join(' y ');
+                const badgeText = isPerfect ? `⭐ ${t('balance_pleno_badge')} ${p.pg}/${p.pj}` : `⭐ ${p.pg}/${p.pj} ${t('balance_pts_short')}`;
+                const scoresJoined = p.winScores.map(w => `<strong>${escapeActaHtml(w.score)}</strong>`).join(` ${t('balance_and_word')} `);
                 return `
                     <div class="pleno-card">
                         <div class="pleno-card-top">
                             <span class="pleno-badge">${badgeText}</span>
-                            <span class="pleno-team">${escapeActaHtml(p.team)}</span>
+                            <span class="pleno-team">${escapeActaHtml(translateTeamName(p.team))}</span>
                         </div>
                         <div class="pleno-player-name">${escapeActaHtml(p.name)}</div>
                         <div class="pleno-detail">
                             <span>vs ${escapeActaHtml(p.rivalClub)}</span>
-                            <span class="pleno-scores">Sets: ${scoresJoined}</span>
+                            <span class="pleno-scores">${t('balance_sets_label')} ${scoresJoined}</span>
                         </div>
                     </div>
                 `;
             }).join('')
-            : `<div class="balance-empty-state">Ningún jugador registró 2 o más victorias individuales en las actas disponibles de la Jornada ${jNum}.</div>`;
+            : `<div class="balance-empty-state">${t('balance_pleno_empty')} ${jNum}.</div>`;
 
         plenoEl.innerHTML = `
             <div class="balance-block-header">
                 <div>
-                    <span class="balance-kicker">Rendimiento Individual · Actas Oficiales</span>
-                    <h2 class="font-heading balance-block-title">Jugadores Destacados · Pleno de 2 Puntos</h2>
+                    <span class="balance-kicker">${t('balance_kicker_pleno')}</span>
+                    <h2 class="font-heading balance-block-title">${t('balance_pleno_heading')}</h2>
                 </div>
-                <span class="balance-count-badge">${plenos.length} ${plenos.length === 1 ? 'jugador' : 'jugadores'}</span>
+                <span class="balance-count-badge">${plenos.length} ${plenos.length === 1 ? t('balance_player_sing') : t('balance_player_plur')}</span>
             </div>
             <div class="pleno-grid">
                 ${plenoCardsHtml}
@@ -2665,29 +3345,31 @@ function initBalancePage() {
             ? streaks.map(s => {
                 const leagueId = TEAM_LEAGUE_ID_MAP[s.team] || '';
                 const teamAnchor = leagueId ? `teams.html#${leagueId.replace(/^league-/, '')}` : 'teams.html';
-                const dotsHtml = s.lastFive.map(o =>
-                    `<span class="form-dot form-${o}" title="${o === 'win' ? 'Victoria' : (o === 'loss' ? 'Derrota' : 'Empate')}">${o === 'win' ? 'V' : (o === 'loss' ? 'D' : 'E')}</span>`
-                ).join('');
+                const dotsHtml = s.lastFive.map(o => {
+                    const dotTitle = o === 'win' ? t('balance_title_win') : (o === 'loss' ? t('balance_title_loss') : t('balance_title_draw'));
+                    const dotChar = o === 'win' ? t('balance_form_w') : (o === 'loss' ? t('balance_form_l') : t('balance_form_d'));
+                    return `<span class="form-dot form-${o}" title="${dotTitle}">${dotChar}</span>`;
+                }).join('');
                 return `
                     <div class="streak-card">
                         <div class="streak-card-main">
-                            <a href="${teamAnchor}" class="streak-team-name">${escapeActaHtml(s.team)}</a>
-                            <span class="streak-badge">🔥 Racha de ${s.streak} victorias seguidas</span>
+                            <a href="${teamAnchor}" class="streak-team-name">${escapeActaHtml(translateTeamName(s.team))}</a>
+                            <span class="streak-badge">${t('balance_streak_prefix')} ${s.streak} ${t('balance_streak_suffix')}</span>
                         </div>
                         <div class="streak-card-sub">
-                            <span>Último: ${escapeActaHtml(s.lastMatch.result)} vs ${escapeActaHtml(s.lastMatch.opponent || '')}</span>
+                            <span>${t('balance_last_match')} ${escapeActaHtml(s.lastMatch.result)} vs ${escapeActaHtml(s.lastMatch.opponent || '')}</span>
                             <div class="form-dots">${dotsHtml}</div>
                         </div>
                     </div>
                 `;
             }).join('')
-            : `<div class="balance-empty-state">No hay equipos con 2 o más victorias consecutivas hasta la Jornada ${jNum}.</div>`;
+            : `<div class="balance-empty-state">${t('balance_streaks_empty')} ${jNum}.</div>`;
 
         streaksEl.innerHTML = `
             <div class="balance-block-header">
                 <div>
-                    <span class="balance-kicker">Dinámica Positiva · Hasta J${jNum}</span>
-                    <h2 class="font-heading balance-block-title">Equipos en Racha</h2>
+                    <span class="balance-kicker">${t('balance_kicker_streaks')} · ${t('balance_until_j')}${jNum}</span>
+                    <h2 class="font-heading balance-block-title">${t('balance_streaks_heading')}</h2>
                 </div>
                 <span class="balance-count-badge">${streaks.length}</span>
             </div>
@@ -2713,39 +3395,39 @@ function initBalancePage() {
         promoTeams.sort((a, b) => a.pos - b.pos || (b.pts || 0) - (a.pts || 0) || allTeams.indexOf(a.team) - allTeams.indexOf(b.team));
 
         const promoCardsHtml = promoTeams.length > 0
-            ? promoTeams.map(t => {
-                const leagueId = TEAM_LEAGUE_ID_MAP[t.team] || '';
+            ? promoTeams.map(tInfo => {
+                const leagueId = TEAM_LEAGUE_ID_MAP[tInfo.team] || '';
                 const teamAnchor = leagueId ? `teams.html#${leagueId.replace(/^league-/, '')}` : 'teams.html';
-                const posClass = t.pos === 1 ? 'pos-gold' : (t.pos === 2 ? 'pos-promo' : 'pos-playoff');
-                const statusLabel = t.pos === 1
-                    ? '🏆 Líder · Ascenso'
-                    : (t.pos === 2 ? '⬆️ Posición de Ascenso' : '🎯 Zona Play-Off');
+                const posClass = tInfo.pos === 1 ? 'pos-gold' : (tInfo.pos === 2 ? 'pos-promo' : 'pos-playoff');
+                const statusLabel = tInfo.pos === 1
+                    ? t('balance_promo_leader')
+                    : (tInfo.pos === 2 ? t('balance_promo_up') : t('balance_promo_playoff'));
                 return `
                     <div class="promo-card ${posClass}">
-                        <div class="promo-pos-circle">${t.pos}º</div>
+                        <div class="promo-pos-circle">${tInfo.pos}º</div>
                         <div class="promo-info">
                             <div class="promo-top-row">
-                                <a href="${teamAnchor}" class="promo-team-name">${escapeActaHtml(t.team)}</a>
+                                <a href="${teamAnchor}" class="promo-team-name">${escapeActaHtml(translateTeamName(tInfo.team))}</a>
                                 <span class="promo-status-badge">${statusLabel}</span>
                             </div>
                             <div class="promo-meta-row">
-                                <span><strong>${t.pts}</strong> pts</span>
+                                <span><strong>${tInfo.pts}</strong> ${t('balance_pts_short')}</span>
                                 <span>·</span>
-                                <span>${t.ej} PJ (${t.eg} PG / ${t.ep} PP)</span>
+                                <span>${tInfo.ej} ${t('stats_col_pj')} (${tInfo.eg} ${t('stats_col_pg')} / ${tInfo.ep} ${t('stats_col_pp')})</span>
                                 <span>·</span>
-                                <a href="${teamAnchor}" class="promo-link">Ver tabla →</a>
+                                <a href="${teamAnchor}" class="promo-link">${t('balance_view_table')}</a>
                             </div>
                         </div>
                     </div>
                 `;
             }).join('')
-            : `<div class="balance-empty-state">Actualmente no hay equipos clasificados en los 3 primeros puestos.</div>`;
+            : `<div class="balance-empty-state">${t('balance_promo_empty')}</div>`;
 
         promoEl.innerHTML = `
             <div class="balance-block-header">
                 <div>
-                    <span class="balance-kicker">Clasificación Actual · Top 3</span>
-                    <h2 class="font-heading balance-block-title">Posición de Ascenso / Play-Off</h2>
+                    <span class="balance-kicker">${t('balance_kicker_promo')}</span>
+                    <h2 class="font-heading balance-block-title">${t('balance_promo_heading')}</h2>
                 </div>
                 <span class="balance-count-badge">${promoTeams.length}</span>
             </div>
@@ -2775,6 +3457,12 @@ function initBalancePage() {
         }
     });
 
+    window.__refreshBalancePage = function () {
+        const curVal = parseInt(selectEl.value, 10) || latestPlayed;
+        populateSelectOptions(curVal);
+        renderJornada(curVal);
+    };
+
     renderJornada(latestPlayed);
 }
 
@@ -2786,6 +3474,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderNextJornadaPublic();
     initMatchActas();
     initPlayerStats();
+    translateTeamsPage(getCurrentLang());
     initBalancePage();
 });
 
