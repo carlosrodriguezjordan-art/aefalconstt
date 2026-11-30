@@ -2030,7 +2030,7 @@ const mockData = {
             'Preferente': { team_fullname: 'FALCONS DE SABADELL', category: 'Preferente - Grupo 3', season: '2026-2027', lastJornada: 8, pos: 8, ej: 8, eg: 2, ep: 6, pf: 21, pc: 29, pts: 4 },
             '2ª A "A"': { team_fullname: 'FALCONS DE SABADELL', category: '2ª A "A" - Grupo 2', season: '2026-2027', lastJornada: 9, pos: 3, ej: 9, eg: 7, ep: 2, pf: 34, pc: 21, pts: 14 },
             '2ª A "B"': { team_fullname: 'FALCONS DE SABADELL', category: '2ª A "B" - Grupo 3', season: '2026-2027', lastJornada: 9, pos: 3, ej: 9, eg: 6, ep: 3, pf: 36, pc: 19, pts: 12 },
-            '2ª B': { team_fullname: 'FALCONS DE SABADELL', category: '2ª B - Grupo 1', season: '2026-2027', lastJornada: 9, pos: 5, ej: 9, eg: 4, ep: 5, pf: 26, pc: 30, pts: 8 },
+            '2ª B': { team_fullname: 'FALCONS DE SABADELL', category: '2ª B - Grupo 1', season: '2026-2027', lastJornada: 9, pos: 6, ej: 9, eg: 4, ep: 5, pf: 26, pc: 30, pts: 8 },
             '3ª A "A"': { team_fullname: 'FALCONS DE SABADELL', category: '3ª A "A" - Grupo 3', season: '2026-2027', lastJornada: 9, pos: 8, ej: 9, eg: 3, ep: 6, pf: 25, pc: 31, pts: 6 },
             '3ª A "B"': { team_fullname: 'FALCONS DE SABADELL', category: '3ª A "B" - Grupo 1', season: '2026-2027', lastJornada: 9, pos: 7, ej: 9, eg: 3, ep: 6, pf: 21, pc: 33, pts: 6 },
             'Primera Comarcal': { team_fullname: 'FALCONS DE SABADELL', category: 'Primera Comarcal - Grupo 2', season: '2026-2027', lastJornada: 9, pos: 5, ej: 8, eg: 3, ep: 5, pf: 25, pc: 24, pts: 6 },
