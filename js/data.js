@@ -1,7 +1,7 @@
 // js/data.js
 // Reinicio de datos cacheados al cambiar de temporada
 const CURRENT_SEASON = '2026-2027';
-const CALENDAR_VERSION = '2026-2027-auto-20261129';
+const CALENDAR_VERSION = '2026-2027-all14-20261130';
 if (localStorage.getItem('season') !== CURRENT_SEASON) {
     localStorage.removeItem('mockCalendar');
     try {
@@ -83,9 +83,12 @@ const defaultMessages = [
 ];
 
 const defaultCalendar = [
-    // Temporada 2026-2027 — Actualizado automáticamente vía GitHub Actions
+    // Temporada 2026-2027: calendario pendiente. Formato de cada partido:
+    // { id: 1, jornada: 'Jornada 1', date: 'AAAA-MM-DD', time: 'HH:MM', opponent: 'RIVAL', team: '<nombre exacto del equipo>', location: 'Local' | 'Visitante', venue: 'Sabadell', played: false },
     // ── Primera Nacional Masculina (Grupo 4) ──
-    { id: 101, jornada: 'Jornada 1', date: '2026-09-26', time: '00:00', opponent: 'LES BORGES GENERAL D\'OLIS', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '3-4', acta: {
+    {
+        id: 101, jornada: 'Jornada 1', date: '2026-09-26', time: '16:00', opponent: "LES BORGES GENERAL D'OLIS", team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '3-4',
+        acta: {
             categoria: 'Primera Nacional Masculina - Grupo 4',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -118,8 +121,11 @@ const defaultCalendar = [
                 { orden: 7, tipo: 'Dobles', jugador_falcons: 'BALOGUN / RODRIGUEZ JORDAN (D)', jugador_rival: 'SERRET PERELLO / JIMÉNEZ BENÍTEZ (D)', parciales: ['10-12', '8-11', '10-12'], sets_falcons: 0, sets_rival: 3, marcador_acumulado: '3 - 4' }
             ],
             totales: { juegos: '10 / 14', puntos: '215 / 222' }
-        } },
-    { id: 102, jornada: 'Jornada 2', date: '2026-10-03', time: '00:00', opponent: 'CLUB NATACIÓ SABADELL', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '2-4', acta: {
+        }
+    },
+    {
+        id: 102, jornada: 'Jornada 2', date: '2026-10-03', time: '16:00', opponent: 'CLUB NATACIÓ SABADELL', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '2-4',
+        acta: {
             categoria: 'Primera Nacional Masculina - Grupo 4',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -151,8 +157,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'PRIETO CAMPDEPADROS, ARNAU (Z)', jugador_rival: 'FONT MONTLLO, ANIOL (B)', parciales: ['12-10', '8-11', '7-11', '9-11'], sets_falcons: 1, sets_rival: 3, marcador_acumulado: '2 - 4' }
             ],
             totales: { juegos: '9 / 13', puntos: '190 / 207' }
-        } },
-    { id: 103, jornada: 'Jornada 3', date: '2026-10-17', time: '00:00', opponent: 'CTT TONA PADRÓS CHEESE', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'INSTITUT DE TONA - C/TORRES I BAGES,32, 08551 Tona (Barcelona)', played: true, status: 'Finalizado', result: '2-4', acta: {
+        }
+    },
+    {
+        id: 103, jornada: 'Jornada 3', date: '2026-10-17', time: '16:30', opponent: 'CTT TONA PADRÓS CHEESE', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'INSTITUT DE TONA - C/TORRES I BAGES,32, 08551 Tona (Barcelona)', played: true, status: 'Finalizado', result: '2-4',
+        acta: {
             categoria: 'Primera Nacional Masculina - Grupo 4',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -184,8 +193,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'RODRIGUEZ JORDAN, CARLOS (Z)', jugador_rival: 'CARCELLER VALLS, JORDI (B)', parciales: ['7-11', '14-12', '5-11', '8-11'], sets_falcons: 1, sets_rival: 3, marcador_acumulado: '4 - 2' }
             ],
             totales: { juegos: '9 / 14', puntos: '200 / 227' }
-        } },
-    { id: 104, jornada: 'Jornada 4', date: '2026-10-24', time: '00:00', opponent: 'UNIÓ ESPORTIVA SANT CUGAT', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '4-2', acta: {
+        }
+    },
+    {
+        id: 104, jornada: 'Jornada 4', date: '2026-10-24', time: '16:00', opponent: 'UNIÓ ESPORTIVA SANT CUGAT', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '4-2',
+        acta: {
             categoria: 'Primera Nacional Masculina - Grupo 4',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -217,8 +229,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'SANCHEZ SANCHEZ, CARLOS (Z)', jugador_rival: 'MARTÍNEZ FIGUERAS, ROGER (B)', parciales: ['11-13', '7-11', '11-5', '11-9', '9-11'], sets_falcons: 2, sets_rival: 3, marcador_acumulado: '4 - 2' }
             ],
             totales: { juegos: '16 / 9', puntos: '238 / 215' }
-        } },
-    { id: 105, jornada: 'Jornada 5', date: '2026-11-01', time: '00:00', opponent: 'CTT ATENEU 1882', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'GIMNASIO DEL COLEGIO ATENEU INSTRUCTIU (FRENTE AL CAMPO DE FUTBOL) - C/ FRANCESC MACIA, 57, 08970 Sant Joan Despí (Barcelona)', played: true, status: 'Finalizado', result: '4-2', acta: {
+        }
+    },
+    {
+        id: 105, jornada: 'Jornada 5', date: '2026-11-01', time: '11:30', opponent: 'CTT ATENEU 1882', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'GIMNASIO DEL COLEGIO ATENEU INSTRUCTIU (FRENTE AL CAMPO DE FUTBOL) - C/ FRANCESC MACIA, 57, 08970 Sant Joan Despí (Barcelona)', played: true, status: 'Finalizado', result: '4-2',
+        acta: {
             categoria: 'Primera Nacional Masculina - Grupo 4',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -250,8 +265,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'BALOGUN, RASHEED OLAMILEKAN (Z)', jugador_rival: 'ESCOBAR FERNANDEZ, DAVID (B)', parciales: ['11-4', '11-8', '11-8'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '2 - 4' }
             ],
             totales: { juegos: '14 / 8', puntos: '214 / 194' }
-        } },
-    { id: 106, jornada: 'Jornada 6', date: '2026-11-07', time: '00:00', opponent: 'IMPACT STORE CALELLA', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '4-2', acta: {
+        }
+    },
+    {
+        id: 106, jornada: 'Jornada 6', date: '2026-11-07', time: '16:00', opponent: 'IMPACT STORE CALELLA', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '4-2',
+        acta: {
             categoria: 'Primera Nacional Masculina - Grupo 4',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -283,8 +301,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'BALOGUN, RASHEED OLAMILEKAN (Z)', jugador_rival: 'RUSCALLEDA MA, ANTONI (B)', parciales: ['11-7', '11-7', '11-5'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '4 - 2' }
             ],
             totales: { juegos: '12 / 8', puntos: '189 / 173' }
-        } },
-    { id: 107, jornada: 'Jornada 7', date: '2026-11-14', time: '00:00', opponent: 'MAUSA TT CASSÀ', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'Pavelló del Foment - C. Piscina, 6, 17244 Cassà de la Selva (Girona)', played: true, status: 'Finalizado', result: '4-2', acta: {
+        }
+    },
+    {
+        id: 107, jornada: 'Jornada 7', date: '2026-11-14', time: '17:00', opponent: 'MAUSA TT CASSÀ', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'Pavelló del Foment - C. Piscina, 6, 17244 Cassà de la Selva (Girona)', played: true, status: 'Finalizado', result: '4-2',
+        acta: {
             categoria: 'Primera Nacional Masculina - Grupo 4',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -316,8 +337,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'BALOGUN, RASHEED OLAMILEKAN (B)', jugador_rival: 'PUIGMOLE JIMENEZ, ANDREU (Z)', parciales: ['11-3', '11-9', '11-6'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '4 - 2' }
             ],
             totales: { juegos: '12 / 8', puntos: '182 / 185' }
-        } },
-    { id: 108, jornada: 'Jornada 8', date: '2026-11-21', time: '00:00', opponent: 'CLUB TENNIS TAULA TRAMUNTANA FIGUERES', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '4-2', acta: {
+        }
+    },
+    {
+        id: 108, jornada: 'Jornada 8', date: '2026-11-21', time: '16:00', opponent: 'CLUB TENNIS TAULA TRAMUNTANA FIGUERES', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '4-2',
+        acta: {
             categoria: 'Primera Nacional Masculina - Grupo 4',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -349,8 +373,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'PRIETO CAMPDEPADROS, ARNAU (Z)', jugador_rival: 'MUNTADA MASO, BERNAT (B)', parciales: ['7-11', '11-7', '4-11', '11-6', '11-8'], sets_falcons: 3, sets_rival: 2, marcador_acumulado: '4 - 2' }
             ],
             totales: { juegos: '12 / 8', puntos: '176 / 179' }
-        } },
-    { id: 109, jornada: 'Jornada 9', date: '2026-11-29', time: '00:00', opponent: 'CLUB TENNIS TAULA LA BISBAL', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'PABELLÓN MUNICIPAL DE DEPORTES - AVENIDA MAS CLARA S/N, 17100 Bisbal d\'Empordà (La) (Girona)', played: true, status: 'Finalizado', result: '2-4', acta: {
+        }
+    },
+    {
+        id: 109, jornada: 'Jornada 9', date: '2026-11-29', time: '11:00', opponent: 'CLUB TENNIS TAULA LA BISBAL', team: 'Primera Nacional Masculina', location: 'Visitante', venue: "PABELLÓN MUNICIPAL DE DEPORTES - AVENIDA MAS CLARA S/N, 17100 Bisbal d'Empordà (La) (Girona)", played: true, status: 'Finalizado', result: '2-4',
+        acta: {
             categoria: 'Primera Nacional Masculina - Grupo 4',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -382,20 +409,21 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'SANCHEZ SANCHEZ, CARLOS (Z)', jugador_rival: 'ARTACHO FONTANET, SERGI (B)', parciales: ['3-11', '9-11', '10-12'], sets_falcons: 0, sets_rival: 3, marcador_acumulado: '4 - 2' }
             ],
             totales: { juegos: '7 / 12', puntos: '167 / 189' }
-        } },
-    { id: 110, jornada: 'Jornada 10', date: '2026-12-12', time: '16:00', opponent: 'C.T.T. OLOT - EIO', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 111, jornada: 'Jornada 11', date: '2027-01-09', time: '16:30', opponent: 'CTT MOLLERUSSA PREFABRICATS PUJOL', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'GIMNÀS DE L\'ESCOLA POMPEU FABRA - ENTRADA PER C/ DR. JOSEP LLUCH, 25230 Mollerussa (Lleida)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 112, jornada: 'Jornada 12', date: '2027-01-16', time: '16:00', opponent: 'LES BORGES GENERAL D\'OLIS', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'CENTRE DE TECNIFICACIÓ ENRIC VALL - C/ MESTRA MARIA CODINA, 1, 25400 Borges Blanques (Les) (Lleida)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 113, jornada: 'Jornada 13', date: '2027-01-23', time: '16:30', opponent: 'CLUB NATACIÓ SABADELL', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'CN SABADELL (CENTRE DE CAN LLONG) - CALLE BUDAPEST, 1, 08206 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 114, jornada: 'Jornada 14', date: '2027-01-30', time: '16:00', opponent: 'CTT TONA PADRÓS CHEESE', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 115, jornada: 'Jornada 15', date: '2027-02-21', time: '11:00', opponent: 'UNIÓ ESPORTIVA SANT CUGAT', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'PAVELLÓ MUNICIPAL NÚMERO 1 - RAMBLA DEL CELLER - RAMBLA JAUME SABAT S/N, 08172 Sant Cugat del Vallès (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 116, jornada: 'Jornada 16', date: '2027-03-06', time: '16:00', opponent: 'CTT ATENEU 1882', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 117, jornada: 'Jornada 17', date: '2027-03-14', time: '11:00', opponent: 'IMPACT STORE CALELLA', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'FABRICA LLOBET - C/ SANT JAUME Nº 321, PRIMER PISO DE CALELLA (N-II), 08370 Calella (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 118, jornada: 'Jornada 18', date: '2027-04-03', time: '16:00', opponent: 'MAUSA TT CASSÀ', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 119, jornada: 'Jornada 19', date: '2027-04-10', time: '16:00', opponent: 'CLUB TENNIS TAULA TRAMUNTANA FIGUERES', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'GIMNASIO INSTITUTO OLIVAR GRAN - AVENIDA MARIA ANGELS ANGLADA, 11, 17600 Figueres (Girona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 120, jornada: 'Jornada 20', date: '2027-04-24', time: '16:00', opponent: 'CLUB TENNIS TAULA LA BISBAL', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 121, jornada: 'Jornada 21', date: '2027-05-01', time: '16:30', opponent: 'C.T.T. OLOT - EIO', team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'PABELLON MUNICIPAL DE DEPORTES. PABELLON PLA DE LLACS - AVDA. REPUBLICA ARGENTINA, NUM 7, 17800 Olot (Girona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 122, jornada: 'Jornada 22', date: '2027-05-08', time: '16:00', opponent: 'CTT MOLLERUSSA PREFABRICATS PUJOL', team: 'Primera Nacional Masculina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+        }
+    },
+    { id: 110, jornada: 'Jornada 10', date: '2026-12-12', time: '16:00', opponent: 'C.T.T. OLOT - EIO',                      team: 'Primera Nacional Masculina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 111, jornada: 'Jornada 11', date: '2027-01-09', time: '16:30', opponent: 'CTT MOLLERUSSA PREFABRICATS PUJOL',      team: 'Primera Nacional Masculina', location: 'Visitante', venue: "GIMNÀS DE L'ESCOLA POMPEU FABRA - ENTRADA PER C/ DR. JOSEP LLUCH, 25230 Mollerussa (Lleida)", played: false, status: 'Pendiente por jugar', result: null },
+    { id: 112, jornada: 'Jornada 12', date: '2027-01-16', time: '16:00', opponent: "LES BORGES GENERAL D'OLIS",              team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'CENTRE DE TECNIFICACIÓ ENRIC VALL - C/ MESTRA MARIA CODINA, 1, 25400 Borges Blanques (Les) (Lleida)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 113, jornada: 'Jornada 13', date: '2027-01-23', time: '16:30', opponent: 'CLUB NATACIÓ SABADELL',                  team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'CN SABADELL (CENTRE DE CAN LLONG) - CALLE BUDAPEST, 1, 08206 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 114, jornada: 'Jornada 14', date: '2027-01-30', time: '16:00', opponent: 'CTT TONA PADRÓS CHEESE',                 team: 'Primera Nacional Masculina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 115, jornada: 'Jornada 15', date: '2027-02-21', time: '11:00', opponent: 'UNIÓ ESPORTIVA SANT CUGAT',              team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'PAVELLÓ MUNICIPAL NÚMERO 1 - RAMBLA DEL CELLER - RAMBLA JAUME SABAT S/N, 08172 Sant Cugat del Vallès (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 116, jornada: 'Jornada 16', date: '2027-03-06', time: '16:00', opponent: 'CTT ATENEU 1882',                        team: 'Primera Nacional Masculina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 117, jornada: 'Jornada 17', date: '2027-03-14', time: '11:00', opponent: 'IMPACT STORE CALELLA',                   team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'FABRICA LLOBET - C/ SANT JAUME Nº 321, PRIMER PISO DE CALELLA (N-II), 08370 Calella (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 118, jornada: 'Jornada 18', date: '2027-04-03', time: '16:00', opponent: 'MAUSA TT CASSÀ',                         team: 'Primera Nacional Masculina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 119, jornada: 'Jornada 19', date: '2027-04-10', time: '16:00', opponent: 'CLUB TENNIS TAULA TRAMUNTANA FIGUERES',  team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'GIMNASIO INSTITUTO OLIVAR GRAN - AVENIDA MARIA ANGELS ANGLADA, 11, 17600 Figueres (Girona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 120, jornada: 'Jornada 20', date: '2027-04-24', time: '16:00', opponent: 'CLUB TENNIS TAULA LA BISBAL',            team: 'Primera Nacional Masculina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 121, jornada: 'Jornada 21', date: '2027-05-01', time: '16:30', opponent: 'C.T.T. OLOT - EIO',                      team: 'Primera Nacional Masculina', location: 'Visitante', venue: 'PABELLON MUNICIPAL DE DEPORTES. PABELLON PLA DE LLACS - AVDA. REPUBLICA ARGENTINA, NUM 7, 17800 Olot (Girona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 122, jornada: 'Jornada 22', date: '2027-05-08', time: '16:00', opponent: 'CTT MOLLERUSSA PREFABRICATS PUJOL',      team: 'Primera Nacional Masculina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
     // ── Tercera Nacional Masculina (Grupo 1) ──
     {
         id: 151, jornada: 'Jornada 1', date: '2026-09-26', time: '17:00', opponent: 'CTT ELS AMICS TERRASSA', team: 'Tercera Nacional Masculina', location: 'Visitante', venue: 'CTT ELS AMICS TERRASSA. CTRA. MATADEPERA, 323, 08225 TERRASSA', played: true, status: 'Finalizado', result: '4-2',
@@ -736,7 +764,9 @@ const defaultCalendar = [
     { id: 171, jornada: 'Jornada 21', date: '2027-05-02', time: '10:30', opponent: 'CTT ATL. MOLINS DE REI',              team: 'Tercera Nacional Masculina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH. C/MARIA DE BELL-LLOC Nº35, 08208 SABADELL', played: false, status: 'Pendiente por jugar', result: null },
     { id: 172, jornada: 'Jornada 22', date: '2027-05-08', time: '16:00', opponent: 'CLINICA DENTAL VG. PILAR RIPOLLET',   team: 'Tercera Nacional Masculina', location: 'Visitante', venue: 'POLISPORTIU MUNICIPAL RIPOLLET. C/ MAGALLANES, 22-24, 08291 RIPOLLET', played: false, status: 'Pendiente por jugar', result: null },
     // ── División de Honor Femenina (Grupo 2) ──
-    { id: 201, jornada: 'Jornada 1', date: '2026-09-26', time: '00:00', opponent: 'CLUB TENNIS TAULA TRAMUNTANA FIGUERES', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '1-5', acta: {
+    {
+        id: 201, jornada: 'Jornada 1', date: '2026-09-26', time: '16:00', opponent: 'CLUB TENNIS TAULA TRAMUNTANA FIGUERES', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/MARIA DE BELL-LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '1-5',
+        acta: {
             categoria: 'División de Honor Femenina - Grupo 2',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -768,8 +798,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'CASANOVAS ORIOL, AINA (Z)', jugador_rival: 'BALANZO JUANDO, MARIA (B)', parciales: ['11-6', '6-11', '11-7', '11-8'], sets_falcons: 3, sets_rival: 1, marcador_acumulado: '1 - 5' }
             ],
             totales: { juegos: '5 / 16', puntos: '161 / 213' }
-        } },
-    { id: 202, jornada: 'Jornada 3', date: '2026-10-17', time: '00:00', opponent: 'CTT ELS AMICS TERRASSA', team: 'División de Honor Femenina', location: 'Visitante', venue: 'LOCAL CTT ELS AMICS TERRASSA - CTRA. MATADEPERA, 323, 08225 Terrassa (Barcelona)', played: true, status: 'Finalizado', result: '4-2', acta: {
+        }
+    },
+    {
+        id: 202, jornada: 'Jornada 3', date: '2026-10-17', time: '17:00', opponent: 'CTT ELS AMICS TERRASSA', team: 'División de Honor Femenina', location: 'Visitante', venue: 'LOCAL CTT ELS AMICS TERRASSA - CTRA. MATADEPERA, 323, 08225 Terrassa (Barcelona)', played: true, status: 'Finalizado', result: '4-2',
+        acta: {
             categoria: 'División de Honor Femenina - Grupo 2',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -801,8 +834,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'CASANOVAS ORIOL, AINA (Z)', jugador_rival: 'PAGÈS MARIN, ANNA (B)', parciales: ['7-11', '11-8', '9-11', '10-12'], sets_falcons: 1, sets_rival: 3, marcador_acumulado: '2 - 4' }
             ],
             totales: { juegos: '13 / 6', puntos: '192 / 145' }
-        } },
-    { id: 203, jornada: 'Jornada 4', date: '2026-11-22', time: '00:00', opponent: 'CTT JL PASCUAL XABIA', team: 'División de Honor Femenina', location: 'Visitante', venue: 'PABELLÓN MIGUEL BUIGUES ANDRÉS - AVDA. FURS, 14, 03730 Jávea/Xàbia (Alicante)', played: true, status: 'Finalizado', result: '5-1', acta: {
+        }
+    },
+    {
+        id: 203, jornada: 'Jornada 4', date: '2026-11-22', time: '11:30', opponent: 'CTT JL PASCUAL XABIA', team: 'División de Honor Femenina', location: 'Visitante', venue: 'PABELLÓN MIGUEL BUIGUES ANDRÉS - AVDA. FURS, 14, 03730 Jávea/Xàbia (Alicante)', played: true, status: 'Finalizado', result: '5-1',
+        acta: {
             categoria: 'División de Honor Femenina - Grupo 2',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -834,8 +870,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'SÁNCHEZ ALBA, YANIRA (Z)', jugador_rival: 'NAVARRO ESPADA, IRENE (B)', parciales: ['11-7', '11-3', '11-6'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '1 - 5' }
             ],
             totales: { juegos: '16 / 4', puntos: '197 / 137' }
-        } },
-    { id: 204, jornada: 'Jornada 5', date: '2026-10-31', time: '00:00', opponent: 'SOSMATIC BADALONA', team: 'División de Honor Femenina', location: 'Visitante', venue: 'LA BADALONENSE - C. SANT ANASTASI, 14, 08911 Badalona (Barcelona)', played: true, status: 'Finalizado', result: '4-2', acta: {
+        }
+    },
+    {
+        id: 204, jornada: 'Jornada 5', date: '2026-10-31', time: '17:30', opponent: 'SOSMATIC BADALONA', team: 'División de Honor Femenina', location: 'Visitante', venue: 'LA BADALONENSE - C. SANT ANASTASI, 14, 08911 Badalona (Barcelona)', played: true, status: 'Finalizado', result: '4-2',
+        acta: {
             categoria: 'División de Honor Femenina - Grupo 2',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -867,8 +906,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'SÁNCHEZ ALBA, YANIRA (B)', jugador_rival: 'PLENIDINA, EVGENIIA (Z)', parciales: ['8-11', '11-4', '11-5', '11-3'], sets_falcons: 3, sets_rival: 1, marcador_acumulado: '2 - 4' }
             ],
             totales: { juegos: '12 / 8', puntos: '184 / 162' }
-        } },
-    { id: 205, jornada: 'Jornada 6', date: '2026-11-07', time: '00:00', opponent: 'CTT L\'HOSPITALET', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '2-4', acta: {
+        }
+    },
+    {
+        id: 205, jornada: 'Jornada 6', date: '2026-11-07', time: '16:00', opponent: "CTT L'HOSPITALET", team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/MARIA DE BELL-LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '2-4',
+        acta: {
             categoria: 'División de Honor Femenina - Grupo 2',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -900,8 +942,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'HERNAN GONZALEZ DE LENA, ZOE (Z)', jugador_rival: 'MASDEU MIR, ABRIL (B)', parciales: ['5-11', '5-11', '7-11'], sets_falcons: 0, sets_rival: 3, marcador_acumulado: '2 - 4' }
             ],
             totales: { juegos: '8 / 14', puntos: '186 / 226' }
-        } },
-    { id: 206, jornada: 'Jornada 7', date: '2026-11-15', time: '00:00', opponent: 'COVICSA-CTT SANTA EULARIA', team: 'División de Honor Femenina', location: 'Visitante', venue: 'POLIESPORTIU MUNICIPAL SANTA EULARIA (SALA ANEXA TENNIS TAULA) - C/ RAFAEL SAINZ DE LA CUESTA S/N, 07840 Santa Eulalia del Río (Illes Balears)', played: true, status: 'Finalizado', result: '2-4', acta: {
+        }
+    },
+    {
+        id: 206, jornada: 'Jornada 7', date: '2026-11-15', time: '10:00', opponent: 'COVICSA-CTT SANTA EULARIA', team: 'División de Honor Femenina', location: 'Visitante', venue: 'POLIESPORTIU MUNICIPAL SANTA EULARIA (SALA ANEXA TENNIS TAULA) - C/ RAFAEL SAINZ DE LA CUESTA S/N, 07840 Santa Eulalia del Río (Illes Balears)', played: true, status: 'Finalizado', result: '2-4',
+        acta: {
             categoria: 'División de Honor Femenina - Grupo 2',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -933,8 +978,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'CASANOVAS ORIOL, AINA (Z)', jugador_rival: 'FERNANDEZ MARTINEZ, ALBA (B)', parciales: ['5-11', '10-12', '6-11'], sets_falcons: 0, sets_rival: 3, marcador_acumulado: '4 - 2' }
             ],
             totales: { juegos: '6 / 16', puntos: '167 / 227' }
-        } },
-    { id: 207, jornada: 'Jornada 8', date: '2026-11-21', time: '00:00', opponent: 'MIRÓ GANXETS', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '5-1', acta: {
+        }
+    },
+    {
+        id: 207, jornada: 'Jornada 8', date: '2026-11-21', time: '16:00', opponent: 'MIRÓ GANXETS', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/MARIA DE BELL-LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '5-1',
+        acta: {
             categoria: 'División de Honor Femenina - Grupo 2',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -966,8 +1014,11 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'SÁNCHEZ ALBA, YANIRA (Z)', jugador_rival: 'SKOBKINA SKOBKINA, SVETLANA (B)', parciales: ['11-7', '11-1', '11-6'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '5 - 1' }
             ],
             totales: { juegos: '16 / 7', puntos: '220 / 164' }
-        } },
-    { id: 208, jornada: 'Jornada 9', date: '2026-11-28', time: '00:00', opponent: 'UNIÓ ESPORTIVA SANT CUGAT', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '4-3', acta: {
+        }
+    },
+    {
+        id: 208, jornada: 'Jornada 9', date: '2026-11-28', time: '16:00', opponent: 'UNIÓ ESPORTIVA SANT CUGAT', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/MARIA DE BELL-LLOC Nº35, 08208 Sabadell (Barcelona)', played: true, status: 'Finalizado', result: '4-3',
+        acta: {
             categoria: 'División de Honor Femenina - Grupo 2',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -1000,19 +1051,22 @@ const defaultCalendar = [
                 { orden: 7, tipo: 'Dobles', jugador_falcons: 'RÍOS SALAZAR, VALENTINA ALEJANDRA / SÁNCHEZ ALBA, YANIRA (D)', jugador_rival: 'ESTIVILL FACI, CRISTINA / PROSVIRNINA PROSVIRNINA, NATALYA (D)', parciales: ['11-5', '16-14', '11-6'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '4 - 3' }
             ],
             totales: { juegos: '13 / 9', puntos: '197 / 192' }
-        } },
-    { id: 209, jornada: 'Jornada 10', date: '2026-12-12', time: '16:00', opponent: 'AUTOESCOLA TATCHEPOL RIPOLLET', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 210, jornada: 'Jornada 12', date: '2027-01-16', time: '10:30', opponent: 'CTT JL PASCUAL XABIA', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 211, jornada: 'Jornada 14', date: '2027-01-30', time: '16:00', opponent: 'CTT ELS AMICS TERRASSA', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 212, jornada: 'Jornada 15', date: '2027-02-20', time: '17:00', opponent: 'UNIÓ ESPORTIVA SANT CUGAT', team: 'División de Honor Femenina', location: 'Visitante', venue: 'PAVELLÓ MUNICIPAL NÚMERO 1 - RAMBLA DEL CELLER - RAMBLA JAUME SABAT S/N, 08173 Sant Cugat del Vallès (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 213, jornada: 'Jornada 16', date: '2027-03-06', time: '16:00', opponent: 'COVICSA-CTT SANTA EULARIA', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+        }
+    },
+    { id: 209, jornada: 'Jornada 10', date: '2026-12-12', time: '16:00', opponent: 'AUTOESCOLA TATCHEPOL RIPOLLET',         team: 'División de Honor Femenina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH - C/MARIA DE BELL-LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 210, jornada: 'Jornada 12', date: '2027-01-16', time: '10:30', opponent: 'CTT JL PASCUAL XABIA',                  team: 'División de Honor Femenina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH - C/MARIA DE BELL-LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 211, jornada: 'Jornada 14', date: '2027-01-30', time: '16:00', opponent: 'CTT ELS AMICS TERRASSA',                team: 'División de Honor Femenina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH - C/MARIA DE BELL-LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 212, jornada: 'Jornada 15', date: '2027-02-20', time: '17:00', opponent: 'UNIÓ ESPORTIVA SANT CUGAT',             team: 'División de Honor Femenina', location: 'Visitante', venue: 'PAVELLÓ MUNICIPAL NÚMERO 1 - RAMBLA DEL CELLER - RAMBLA JAUME SABAT S/N, 08173 Sant Cugat del Vallès (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 213, jornada: 'Jornada 16', date: '2027-03-06', time: '16:00', opponent: 'COVICSA-CTT SANTA EULARIA',             team: 'División de Honor Femenina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH - C/MARIA DE BELL-LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
     { id: 214, jornada: 'Jornada 17', date: '2027-03-13', time: '16:00', opponent: 'CLUB TENNIS TAULA TRAMUNTANA FIGUERES', team: 'División de Honor Femenina', location: 'Visitante', venue: 'GIMNASIO INSTITUTO OLIVAR GRAN - AVENIDA MARIA ANGELS ANGLADA, 11, 17600 Figueres (Girona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 215, jornada: 'Jornada 18', date: '2027-04-03', time: '16:00', opponent: 'SOSMATIC BADALONA', team: 'División de Honor Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 216, jornada: 'Jornada 19', date: '2027-04-10', time: '17:00', opponent: 'MIRÓ GANXETS', team: 'División de Honor Femenina', location: 'Visitante', venue: 'CLUB TENNIS TAULA GANXETS REUS - CARRER D\'EVARIST FÀBREGAS Nº 9, 43205 Reus (Tarragona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 217, jornada: 'Jornada 20', date: '2027-04-24', time: '16:00', opponent: 'AUTOESCOLA TATCHEPOL RIPOLLET', team: 'División de Honor Femenina', location: 'Visitante', venue: 'POLIESPORTIU MUNICIPAL DE RIPOLLET - C/ MAGALLANES, 22-24, 08291 Ripollet (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 218, jornada: 'Jornada 22', date: '2027-05-09', time: '11:00', opponent: 'CTT L\'HOSPITALET', team: 'División de Honor Femenina', location: 'Visitante', venue: 'INSTITUT BISBE BERENGUER - CALLE APRESTADORA, 49, 08902 Hospitalet de Llobregat (L\') (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 215, jornada: 'Jornada 18', date: '2027-04-03', time: '16:00', opponent: 'SOSMATIC BADALONA',                     team: 'División de Honor Femenina', location: 'Local',     venue: 'SALA TENNIS TAULA CAN BALSACH - C/MARIA DE BELL-LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 216, jornada: 'Jornada 19', date: '2027-04-10', time: '17:00', opponent: 'MIRÓ GANXETS',                          team: 'División de Honor Femenina', location: 'Visitante', venue: "CLUB TENNIS TAULA GANXETS REUS - CARRER D'EVARIST FÀBREGAS Nº 9, 43205 Reus (Tarragona)", played: false, status: 'Pendiente por jugar', result: null },
+    { id: 217, jornada: 'Jornada 20', date: '2027-04-24', time: '16:00', opponent: 'AUTOESCOLA TATCHEPOL RIPOLLET',         team: 'División de Honor Femenina', location: 'Visitante', venue: 'POLIESPORTIU MUNICIPAL DE RIPOLLET - C/ MAGALLANES, 22-24, 08291 Ripollet (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 218, jornada: 'Jornada 22', date: '2027-05-09', time: '11:00', opponent: "CTT L'HOSPITALET",                      team: 'División de Honor Femenina', location: 'Visitante', venue: "INSTITUT BISBE BERENGUER - CALLE APRESTADORA, 49, 08902 Hospitalet de Llobregat (L') (Barcelona)", played: false, status: 'Pendiente por jugar', result: null },
     // ── Primera Nacional Femenina (Grupo 3) ──
-    { id: 251, jornada: 'Jornada 1', date: '2026-10-17', time: '00:00', opponent: 'CLUB TENIS TAULA CASTELLGALI', team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'Sede por confirmar', played: true, status: 'Finalizado', result: '1-5', acta: {
+    {
+        id: 301, jornada: 'Jornada 1', date: '2026-10-17', time: '11:00', opponent: 'CLUB TENNIS TAULA CASTELLGALI', team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'CTT CASTELLGALI - CALLE DELS AFORES, 11, 08297 Castellgalí (Barcelona)', played: true, status: 'Finalizado', result: '1-5',
+        acta: {
             categoria: 'Primera Nacional Femenina - Grupo 3',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -1045,8 +1099,84 @@ const defaultCalendar = [
                 { orden: 6, tipo: 'Individual', jugador_falcons: 'CAYELLAS BONILLO, CARLA (Z)', jugador_rival: 'WEISZ ROMERO, MONTSERRAT (B)', parciales: ['11-7', '8-11', '11-4', '7-11', '2-11'], sets_falcons: 2, sets_rival: 3, marcador_acumulado: '5 - 1' }
             ],
             totales: { juegos: '11 / 16', puntos: '229 / 265' }
-        } },
-    { id: 252, jornada: 'Jornada 2', date: '2026-11-14', time: '00:00', opponent: 'TENNIS TAULA CASSA', team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'FABRICA LLOBET - C/ SANT JAUME Nº 321, PRIMER PISO DE CALELLA (N-II), 08370 Calella (Barcelona)', played: true, status: 'Finalizado', result: '4-3', acta: {
+        }
+    },
+    {
+        id: 302, jornada: 'Jornada 1', date: '2026-10-17', time: '16:30', opponent: 'CLUB NATACIO SABADELL', team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'CTT CASTELLGALI - CALLE DELS AFORES, 11, 08297 Castellgalí (Barcelona)', played: true, status: 'Finalizado', result: '4-2',
+        acta: {
+            categoria: 'Primera Nacional Femenina - Grupo 3',
+            temporada: '2026-2027',
+            equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
+            jornada: 1,
+            fecha: '2026-10-17',
+            hora: '16:30',
+            pabellon: 'CTT CASTELLGALI - Calle dels Afores, 11, Castellgalí (Barcelona)',
+            condicion: 'Visitante',
+            local: 'CLUB NATACIO SABADELL',
+            visitante: 'FALCONS SABADELL - SMATSA AGORA GRUP',
+            marcador_global: '2 - 4',
+            arbitro: 'ALTARRIBA CUNILL, RAMON (Lic: 725)',
+            alineacion_falcons: [
+                { letra: 'A', licencia: '39942', nombre: 'TRALLERO GARCIA, ONA' },
+                { letra: 'B', licencia: '22767', nombre: 'MACIÀ DOMINGO, NÚRIA' },
+                { letra: 'C', licencia: '39941', nombre: 'CAYELLAS BONILLO, CARLA' }
+            ],
+            alineacion_rival: [
+                { letra: 'X', licencia: '38956', nombre: 'LLIBRE SILVA, ALICIA' },
+                { letra: 'Y', licencia: '47285', nombre: 'JURADO HERRERO, LAIA' },
+                { letra: 'Z', licencia: '32670', nombre: 'AGUILERA GONZALEZ, MARTA' }
+            ],
+            encuentros: [
+                { orden: 1, tipo: 'Individual', jugador_falcons: 'TRALLERO GARCIA, ONA (A)', jugador_rival: 'JURADO HERRERO, LAIA (Y)', parciales: ['14-12', '11-7', '11-7'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '0 - 1' },
+                { orden: 2, tipo: 'Individual', jugador_falcons: 'MACIÀ DOMINGO, NÚRIA (B)', jugador_rival: 'LLIBRE SILVA, ALICIA (X)', parciales: ['11-4', '11-8', '11-8'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '0 - 2' },
+                { orden: 3, tipo: 'Individual', jugador_falcons: 'CAYELLAS BONILLO, CARLA (C)', jugador_rival: 'AGUILERA GONZALEZ, MARTA (Z)', parciales: ['12-14', '7-11', '4-11'], sets_falcons: 0, sets_rival: 3, marcador_acumulado: '1 - 2' },
+                { orden: 4, tipo: 'Individual', jugador_falcons: 'TRALLERO GARCIA, ONA (A)', jugador_rival: 'LLIBRE SILVA, ALICIA (X)', parciales: ['11-8', '11-9', '11-9'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '1 - 3' },
+                { orden: 5, tipo: 'Individual', jugador_falcons: 'CAYELLAS BONILLO, CARLA (C)', jugador_rival: 'JURADO HERRERO, LAIA (Y)', parciales: ['5-11', '10-12', '11-9', '11-9', '3-11'], sets_falcons: 2, sets_rival: 3, marcador_acumulado: '2 - 3' },
+                { orden: 6, tipo: 'Individual', jugador_falcons: 'MACIÀ DOMINGO, NÚRIA (B)', jugador_rival: 'AGUILERA GONZALEZ, MARTA (Z)', parciales: ['11-7', '11-5', '11-6'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '2 - 4' }
+            ],
+            totales: { juegos: '14 / 6', puntos: '198 / 178' }
+        }
+    },
+    {
+        id: 303, jornada: 'Jornada 1', date: '2026-10-17', time: '19:00', opponent: "CLUB TENNIS DE TAULA L'HOSPITALET", team: 'Primera Nacional Femenina', location: 'Local', venue: 'CTT CASTELLGALI - CALLE DELS AFORES, 11, 08297 Castellgalí (Barcelona)', played: true, status: 'Finalizado', result: '4-3',
+        acta: {
+            categoria: 'Primera Nacional Femenina - Grupo 3',
+            temporada: '2026-2027',
+            equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
+            jornada: 1,
+            fecha: '2026-10-17',
+            hora: '19:00',
+            pabellon: 'CTT CASTELLGALI - Calle dels Afores, 11, Castellgalí (Barcelona)',
+            condicion: 'Local',
+            local: 'FALCONS SABADELL - SMATSA AGORA GRUP',
+            visitante: "CLUB TENNIS DE TAULA L'HOSPITALET",
+            marcador_global: '4 - 3',
+            arbitro: 'FIGUERAS TRICAS, ANTONI (Lic: 390)',
+            alineacion_falcons: [
+                { letra: 'X', licencia: '22767', nombre: 'MACIÀ DOMINGO, NÚRIA' },
+                { letra: 'Y', licencia: '37196', nombre: 'LLOVET ORTEGA, AGNÈS' },
+                { letra: 'Z', licencia: '39942', nombre: 'TRALLERO GARCIA, ONA' }
+            ],
+            alineacion_rival: [
+                { letra: 'A', licencia: '2502', nombre: 'QUIÑONERO CASAS, MONTSERRAT' },
+                { letra: 'B', licencia: '2582', nombre: 'MARTINEZ ALMORIL, ANNA' },
+                { letra: 'C', licencia: '34570', nombre: 'QUINTERO, BETHANY LYN' }
+            ],
+            encuentros: [
+                { orden: 1, tipo: 'Individual', jugador_falcons: 'LLOVET ORTEGA, AGNÈS (Y)', jugador_rival: 'QUIÑONERO CASAS, MONTSERRAT (A)', parciales: ['8-11', '6-11', '6-11'], sets_falcons: 0, sets_rival: 3, marcador_acumulado: '0 - 1' },
+                { orden: 2, tipo: 'Individual', jugador_falcons: 'MACIÀ DOMINGO, NÚRIA (X)', jugador_rival: 'MARTINEZ ALMORIL, ANNA (B)', parciales: ['11-3', '11-8', '11-2'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '1 - 1' },
+                { orden: 3, tipo: 'Individual', jugador_falcons: 'TRALLERO GARCIA, ONA (Z)', jugador_rival: 'QUINTERO, BETHANY LYN (C)', parciales: ['11-8', '9-11', '4-11', '11-9', '10-12'], sets_falcons: 2, sets_rival: 3, marcador_acumulado: '1 - 2' },
+                { orden: 4, tipo: 'Individual', jugador_falcons: 'MACIÀ DOMINGO, NÚRIA (X)', jugador_rival: 'QUIÑONERO CASAS, MONTSERRAT (A)', parciales: ['11-7', '8-11', '6-11', '8-11'], sets_falcons: 1, sets_rival: 3, marcador_acumulado: '1 - 3' },
+                { orden: 5, tipo: 'Individual', jugador_falcons: 'LLOVET ORTEGA, AGNÈS (Y)', jugador_rival: 'QUINTERO, BETHANY LYN (C)', parciales: ['9-11', '13-15', '11-4', '11-7', '11-9'], sets_falcons: 3, sets_rival: 2, marcador_acumulado: '2 - 3' },
+                { orden: 6, tipo: 'Individual', jugador_falcons: 'TRALLERO GARCIA, ONA (Z)', jugador_rival: 'MARTINEZ ALMORIL, ANNA (B)', parciales: ['11-8', '11-8', '11-2'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '3 - 3' },
+                { orden: 7, tipo: 'Dobles', jugador_falcons: 'MACIÀ DOMINGO, NÚRIA / LLOVET ORTEGA, AGNÈS (D)', jugador_rival: 'QUIÑONERO CASAS, MONTSERRAT / QUINTERO, BETHANY LYN (D)', parciales: ['11-7', '13-11', '11-8'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '4 - 3' }
+            ],
+            totales: { juegos: '15 / 11', puntos: '254 / 227' }
+        }
+    },
+    {
+        id: 304, jornada: 'Jornada 2', date: '2026-11-14', time: '16:30', opponent: 'TENNIS TAULA CASSA', team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'FABRICA LLOBET - C/ SANT JAUME Nº 321, PRIMER PISO DE CALELLA (N-II), 08370 Calella (Barcelona)', played: true, status: 'Finalizado', result: '4-3',
+        acta: {
             categoria: 'Primera Nacional Femenina - Grupo 3',
             temporada: '2026-2027',
             equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
@@ -1079,11 +1209,132 @@ const defaultCalendar = [
                 { orden: 7, tipo: 'Dobles', jugador_falcons: 'MACIÀ DOMINGO, NÚRIA / LLOVET ORTEGA, AGNÈS (D)', jugador_rival: 'PUIGMULÉ MISSIAS, THAÍS / SERRET MASSÓ, EMMA (D)', parciales: ['7-11', '12-10', '11-8', '11-5'], sets_falcons: 3, sets_rival: 1, marcador_acumulado: '3 - 4' }
             ],
             totales: { juegos: '13 / 13', puntos: '234 / 236' }
-        } },
-    { id: 253, jornada: 'Jornada 3', date: '2026-12-12', time: '16:30', opponent: 'SON CLADERA TTC', team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'LOCAL CTT ELS AMICS TERRASSA - CTRA. DE MATADEPERA, 323, 08225 Terrassa (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 254, jornada: 'Jornada 4', date: '2027-01-16', time: '11:00', opponent: 'CLUB TENIS TAULA CASTELLGALI', team: 'Primera Nacional Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 255, jornada: 'Jornada 5', date: '2027-03-06', time: '16:30', opponent: 'TENNIS TAULA CASSA', team: 'Primera Nacional Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
-    { id: 256, jornada: 'Jornada 6', date: '2027-05-08', time: '10:00', opponent: 'SON CLADERA TTC', team: 'Primera Nacional Femenina', location: 'Local', venue: 'SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL - LLOC Nº35, 08208 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+        }
+    },
+    {
+        id: 305, jornada: 'Jornada 2', date: '2026-11-14', time: '19:00', opponent: 'C.T.T. VILABLAREIX SFY', team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'FABRICA LLOBET - C/ SANT JAUME Nº 321, PRIMER PISO DE CALELLA (N-II), 08370 Calella (Barcelona)', played: true, status: 'Finalizado', result: '1-5',
+        acta: {
+            categoria: 'Primera Nacional Femenina - Grupo 3',
+            temporada: '2026-2027',
+            equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
+            jornada: 2,
+            fecha: '2026-11-14',
+            hora: '19:00',
+            pabellon: 'FABRICA LLOBET - C/ Sant Jaume Nº 321, Calella (Barcelona)',
+            condicion: 'Visitante',
+            local: 'C.T.T. VILABLAREIX SFY',
+            visitante: 'FALCONS SABADELL - SMATSA AGORA GRUP',
+            marcador_global: '5 - 1',
+            arbitro: 'PUIG POZUELO, TANIA (Lic: 1602)',
+            alineacion_falcons: [
+                { letra: 'X', licencia: '22767', nombre: 'MACIÀ DOMINGO, NÚRIA' },
+                { letra: 'Y', licencia: '37196', nombre: 'LLOVET ORTEGA, AGNÈS' },
+                { letra: 'Z', licencia: '39942', nombre: 'TRALLERO GARCIA, ONA' },
+                { letra: 'Z (Res)', licencia: '39941', nombre: 'CAYELLAS BONILLO, CARLA' }
+            ],
+            alineacion_rival: [
+                { letra: 'A', licencia: '6578', nombre: 'COLINAS CASTELLA, HELENA' },
+                { letra: 'B', licencia: '43363', nombre: 'ABEL FIGUERAS, TXELL' },
+                { letra: 'C', licencia: '42090', nombre: 'PEÑA BUSTOS, CAROLINA' }
+            ],
+            encuentros: [
+                { orden: 1, tipo: 'Individual', jugador_falcons: 'LLOVET ORTEGA, AGNÈS (Y)', jugador_rival: 'COLINAS CASTELLA, HELENA (A)', parciales: ['10-12', '11-9', '9-11', '11-9', '8-11'], sets_falcons: 2, sets_rival: 3, marcador_acumulado: '1 - 0' },
+                { orden: 2, tipo: 'Individual', jugador_falcons: 'MACIÀ DOMINGO, NÚRIA (X)', jugador_rival: 'ABEL FIGUERAS, TXELL (B)', parciales: ['8-11', '14-16', '11-7', '15-13', '6-11'], sets_falcons: 2, sets_rival: 3, marcador_acumulado: '2 - 0' },
+                { orden: 3, tipo: 'Individual', jugador_falcons: 'TRALLERO GARCIA, ONA (Z)', jugador_rival: 'PEÑA BUSTOS, CAROLINA (C)', parciales: ['5-11', '4-11', '11-5', '6-11'], sets_falcons: 1, sets_rival: 3, marcador_acumulado: '3 - 0' },
+                { orden: 4, tipo: 'Individual', jugador_falcons: 'MACIÀ DOMINGO, NÚRIA (X)', jugador_rival: 'COLINAS CASTELLA, HELENA (A)', parciales: ['7-11', '12-10', '6-11', '11-6', '11-5'], sets_falcons: 3, sets_rival: 2, marcador_acumulado: '3 - 1' },
+                { orden: 5, tipo: 'Individual', jugador_falcons: 'LLOVET ORTEGA, AGNÈS (Y)', jugador_rival: 'PEÑA BUSTOS, CAROLINA (C)', parciales: ['9-11', '11-8', '9-11', '5-11'], sets_falcons: 1, sets_rival: 3, marcador_acumulado: '4 - 1' },
+                { orden: 6, tipo: 'Individual', jugador_falcons: 'CAYELLAS BONILLO, CARLA (Z)', jugador_rival: 'ABEL FIGUERAS, TXELL (B)', parciales: ['6-11', '4-11', '5-11'], sets_falcons: 0, sets_rival: 3, marcador_acumulado: '5 - 1' }
+            ],
+            totales: { juegos: '9 / 17', puntos: '225 / 265' }
+        }
+    },
+    {
+        id: 306, jornada: 'Jornada 2', date: '2026-11-15', time: '10:00', opponent: 'SURIS CALELLA', team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'FABRICA LLOBET - C/ SANT JAUME Nº 321, PRIMER PISO DE CALELLA (N-II), 08370 Calella (Barcelona)', played: true, status: 'Finalizado', result: '2-4',
+        acta: {
+            categoria: 'Primera Nacional Femenina - Grupo 3',
+            temporada: '2026-2027',
+            equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
+            jornada: 2,
+            fecha: '2026-11-15',
+            hora: '10:00',
+            pabellon: 'FABRICA LLOBET - C/ Sant Jaume Nº 321, Calella (Barcelona)',
+            condicion: 'Visitante',
+            local: 'SURIS CALELLA',
+            visitante: 'FALCONS SABADELL - SMATSA AGORA GRUP',
+            marcador_global: '4 - 2',
+            arbitro: 'JOFRE BOTEY, JAUME (Lic: 730)',
+            alineacion_falcons: [
+                { letra: 'X', licencia: '22767', nombre: 'MACIÀ DOMINGO, NÚRIA' },
+                { letra: 'Y', licencia: '37196', nombre: 'LLOVET ORTEGA, AGNÈS' },
+                { letra: 'Z', licencia: '39942', nombre: 'TRALLERO GARCIA, ONA' }
+            ],
+            alineacion_rival: [
+                { letra: 'A', licencia: '24366', nombre: 'FONT PUIG, LAIA' },
+                { letra: 'B', licencia: '28314', nombre: 'DIEZ ARROYO, LLUNA' },
+                { letra: 'C', licencia: '49793', nombre: 'GONZÁLEZ BRETONES, LUCÍA' }
+            ],
+            encuentros: [
+                { orden: 1, tipo: 'Individual', jugador_falcons: 'LLOVET ORTEGA, AGNÈS (Y)', jugador_rival: 'FONT PUIG, LAIA (A)', parciales: ['5-11', '7-11', '7-11'], sets_falcons: 0, sets_rival: 3, marcador_acumulado: '1 - 0' },
+                { orden: 2, tipo: 'Individual', jugador_falcons: 'MACIÀ DOMINGO, NÚRIA (X)', jugador_rival: 'DIEZ ARROYO, LLUNA (B)', parciales: ['10-12', '6-11', '11-7', '11-6', '4-11'], sets_falcons: 2, sets_rival: 3, marcador_acumulado: '2 - 0' },
+                { orden: 3, tipo: 'Individual', jugador_falcons: 'TRALLERO GARCIA, ONA (Z)', jugador_rival: 'GONZÁLEZ BRETONES, LUCÍA (C)', parciales: ['11-7', '11-2', '11-8'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '2 - 1' },
+                { orden: 4, tipo: 'Individual', jugador_falcons: 'MACIÀ DOMINGO, NÚRIA (X)', jugador_rival: 'FONT PUIG, LAIA (A)', parciales: ['6-11', '11-9', '7-11', '8-11'], sets_falcons: 1, sets_rival: 3, marcador_acumulado: '3 - 1' },
+                { orden: 5, tipo: 'Individual', jugador_falcons: 'LLOVET ORTEGA, AGNÈS (Y)', jugador_rival: 'GONZÁLEZ BRETONES, LUCÍA (C)', parciales: ['11-6', '11-6', '11-7'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '3 - 2' },
+                { orden: 6, tipo: 'Individual', jugador_falcons: 'TRALLERO GARCIA, ONA (Z)', jugador_rival: 'DIEZ ARROYO, LLUNA (B)', parciales: ['7-11', '5-11', '7-11'], sets_falcons: 0, sets_rival: 3, marcador_acumulado: '4 - 2' }
+            ],
+            totales: { juegos: '9 / 12', puntos: '178 / 191' }
+        }
+    },
+    {
+        id: 307, jornada: 'Jornada 2', date: '2026-11-15', time: '12:30', opponent: 'CLUB TENNIS TAULA TRAMUNTANA FIGUERES', team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'FABRICA LLOBET - C/ SANT JAUME Nº 321, PRIMER PISO DE CALELLA (N-II), 08370 Calella (Barcelona)', played: true, status: 'Finalizado', result: '5-1',
+        acta: {
+            categoria: 'Primera Nacional Femenina - Grupo 3',
+            temporada: '2026-2027',
+            equipo: 'FALCONS SABADELL - SMATSA AGORA GRUP',
+            jornada: 2,
+            fecha: '2026-11-15',
+            hora: '12:30',
+            pabellon: 'FABRICA LLOBET - C/ Sant Jaume Nº 321, Calella (Barcelona)',
+            condicion: 'Visitante',
+            local: 'CLUB TENNIS TAULA TRAMUNTANA FIGUERES',
+            visitante: 'FALCONS SABADELL - SMATSA AGORA GRUP',
+            marcador_global: '1 - 5',
+            arbitro: 'PUIG POZUELO, TANIA (Lic: 1602)',
+            alineacion_falcons: [
+                { letra: 'A', licencia: '39942', nombre: 'TRALLERO GARCIA, ONA' },
+                { letra: 'B', licencia: '39941', nombre: 'CAYELLAS BONILLO, CARLA' },
+                { letra: 'C', licencia: '37196', nombre: 'LLOVET ORTEGA, AGNÈS' }
+            ],
+            alineacion_rival: [
+                { letra: 'X', licencia: '43360', nombre: 'PINEDA OLIVA, CLARA' },
+                { letra: 'Y', licencia: '46345', nombre: 'ARMANGUÉ PEREIRA, JUDIT' },
+                { letra: 'Z', licencia: '49969', nombre: 'SAENZ RIVAS, ABRIL' }
+            ],
+            encuentros: [
+                { orden: 1, tipo: 'Individual', jugador_falcons: 'TRALLERO GARCIA, ONA (A)', jugador_rival: 'ARMANGUÉ PEREIRA, JUDIT (Y)', parciales: ['11-4', '12-10', '10-12', '11-9'], sets_falcons: 3, sets_rival: 1, marcador_acumulado: '0 - 1' },
+                { orden: 2, tipo: 'Individual', jugador_falcons: 'CAYELLAS BONILLO, CARLA (B)', jugador_rival: 'PINEDA OLIVA, CLARA (X)', parciales: ['11-9', '11-9', '11-7'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '0 - 2' },
+                { orden: 3, tipo: 'Individual', jugador_falcons: 'LLOVET ORTEGA, AGNÈS (C)', jugador_rival: 'SAENZ RIVAS, ABRIL (Z)', parciales: ['11-2', '11-3', '11-2'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '0 - 3' },
+                { orden: 4, tipo: 'Individual', jugador_falcons: 'TRALLERO GARCIA, ONA (A)', jugador_rival: 'PINEDA OLIVA, CLARA (X)', parciales: ['11-7', '11-13', '9-11', '11-9', '7-11'], sets_falcons: 2, sets_rival: 3, marcador_acumulado: '1 - 3' },
+                { orden: 5, tipo: 'Individual', jugador_falcons: 'LLOVET ORTEGA, AGNÈS (C)', jugador_rival: 'ARMANGUÉ PEREIRA, JUDIT (Y)', parciales: ['4-11', '11-6', '13-11', '11-6'], sets_falcons: 3, sets_rival: 1, marcador_acumulado: '1 - 4' },
+                { orden: 6, tipo: 'Individual', jugador_falcons: 'CAYELLAS BONILLO, CARLA (B)', jugador_rival: 'SAENZ RIVAS, ABRIL (Z)', parciales: ['11-6', '11-6', '11-5'], sets_falcons: 3, sets_rival: 0, marcador_acumulado: '1 - 5' }
+            ],
+            totales: { juegos: '17 / 5', puntos: '231 / 169' }
+        }
+    },
+    { id: 308, jornada: 'Jornada 3', date: '2026-12-12', time: '16:30', opponent: 'SON CLADERA TTC',                        team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'LOCAL CTT ELS AMICS TERRASSA - CTRA. DE MATADEPERA, 323, 08225 Terrassa (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 309, jornada: 'Jornada 3', date: '2026-12-12', time: '19:00', opponent: 'EIVISSA-PATRIMONI DE LA HUMANITAT',      team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'LOCAL CTT ELS AMICS TERRASSA - CTRA. DE MATADEPERA, 323, 08225 Terrassa (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 310, jornada: 'Jornada 3', date: '2026-12-13', time: '10:00', opponent: 'CLUB TENNIS TAULA ELS AMICS TERRASSA',   team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'LOCAL CTT ELS AMICS TERRASSA - CTRA. DE MATADEPERA, 323, 08225 Terrassa (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 311, jornada: 'Jornada 3', date: '2026-12-13', time: '12:30', opponent: 'LLUISOS DE GRACIA',                      team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'LOCAL CTT ELS AMICS TERRASSA - CTRA. DE MATADEPERA, 323, 08225 Terrassa (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 312, jornada: 'Jornada 4', date: '2027-01-16', time: '11:00', opponent: 'CLUB TENNIS TAULA CASTELLGALI',          team: 'Primera Nacional Femenina', location: 'Local',     venue: 'CN SABADELL (CENTRE DE CAN LLONG) - CARRER DE BUDAPEST 1, 08206 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 313, jornada: 'Jornada 4', date: '2027-01-16', time: '16:30', opponent: 'CLUB NATACIO SABADELL',                  team: 'Primera Nacional Femenina', location: 'Local',     venue: 'CN SABADELL (CENTRE DE CAN LLONG) - CARRER DE BUDAPEST 1, 08206 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 314, jornada: 'Jornada 4', date: '2027-01-16', time: '19:00', opponent: "CLUB TENNIS DE TAULA L'HOSPITALET",      team: 'Primera Nacional Femenina', location: 'Visitante', venue: 'CN SABADELL (CENTRE DE CAN LLONG) - CARRER DE BUDAPEST 1, 08206 Sabadell (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 315, jornada: 'Jornada 5', date: '2027-03-06', time: '16:30', opponent: 'TENNIS TAULA CASSA',                     team: 'Primera Nacional Femenina', location: 'Local',     venue: 'FABRICA LLOBET - C/ SANT JAUME Nº 321, PRIMER PISO DE CALELLA (N-II), 08370 Calella (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 316, jornada: 'Jornada 5', date: '2027-03-06', time: '19:00', opponent: 'C.T.T. VILABLAREIX SFY',                 team: 'Primera Nacional Femenina', location: 'Local',     venue: 'FABRICA LLOBET - C/ SANT JAUME Nº 321, PRIMER PISO DE CALELLA (N-II), 08370 Calella (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 317, jornada: 'Jornada 5', date: '2027-03-07', time: '10:00', opponent: 'SURIS CALELLA',                          team: 'Primera Nacional Femenina', location: 'Local',     venue: 'FABRICA LLOBET - C/ SANT JAUME Nº 321, PRIMER PISO DE CALELLA (N-II), 08370 Calella (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 318, jornada: 'Jornada 5', date: '2027-03-07', time: '12:30', opponent: 'CLUB TENNIS TAULA TRAMUNTANA FIGUERES',  team: 'Primera Nacional Femenina', location: 'Local',     venue: 'FABRICA LLOBET - C/ SANT JAUME Nº 321, PRIMER PISO DE CALELLA (N-II), 08370 Calella (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 319, jornada: 'Jornada 6', date: '2027-05-08', time: '10:00', opponent: 'SON CLADERA TTC',                        team: 'Primera Nacional Femenina', location: 'Local',     venue: 'CTT CASTELLGALI - CALLE DELS AFORES, 11, 08297 Castellgalí (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 320, jornada: 'Jornada 6', date: '2027-05-08', time: '12:30', opponent: 'EIVISSA-PATRIMONI DE LA HUMANITAT',      team: 'Primera Nacional Femenina', location: 'Local',     venue: 'CTT CASTELLGALI - CALLE DELS AFORES, 11, 08297 Castellgalí (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 321, jornada: 'Jornada 6', date: '2027-05-08', time: '16:00', opponent: 'CLUB TENNIS TAULA ELS AMICS TERRASSA',   team: 'Primera Nacional Femenina', location: 'Local',     venue: 'CTT CASTELLGALI - CALLE DELS AFORES, 11, 08297 Castellgalí (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
+    { id: 322, jornada: 'Jornada 6', date: '2027-05-08', time: '19:00', opponent: 'LLUISOS DE GRACIA',                      team: 'Primera Nacional Femenina', location: 'Local',     venue: 'CTT CASTELLGALI - CALLE DELS AFORES, 11, 08297 Castellgalí (Barcelona)', played: false, status: 'Pendiente por jugar', result: null },
     // ── Preferente (Grupo 3) ──
     {
         id: 401, jornada: 'Jornada 1', date: '2026-09-27', time: '10:30', opponent: 'CTT CASTELLGALÍ', team: 'Preferente', location: 'Local', venue: 'LA MASIA SANT OLEGUER - C/ OSAKA, 10, 08203 SABADELL', played: true, status: 'Finalizado', result: '3-4',
@@ -1953,18 +2204,18 @@ const mockData = {
     ],
     rankings: {
         meta: {
-            'Primera Nacional Masculina': { team_fullname: 'FALCONS SABADELL - SMATSA AGORA GRUP', category: 'Primera Nacional Masculina - Grupo 4', season: '2026-2027', lastJornada: 9, pos: 4, ej: 8, eg: 5, ep: 3, pf: 27, pc: 22, pts: 10 },
-            'Tercera Nacional Masculina': { team_fullname: 'FALCONS SABADELL - SMATSA AGORA GRUP', category: 'Tercera Nacional Masculina - Grupo 1', season: '2026-2027', lastJornada: 9, pos: 2, ej: 8, eg: 7, ep: 1, pf: 36, pc: 13, pts: 14 },
-            'División de Honor Femenina': { team_fullname: 'FALCONS SABADELL - SMATSA AGORA GRUP', category: 'División de Honor Femenina - Grupo 2', season: '2026-2027', lastJornada: 9, pos: 4, ej: 7, eg: 4, ep: 3, pf: 23, pc: 19, pts: 8 },
+            'Primera Nacional Masculina': { team_fullname: 'FALCONS SABADELL - SMATSA AGORA GRUP', category: 'Primera Nacional Masculina - Grupo 4', season: '2026-2027', lastJornada: 9, pos: 6, ej: 9, eg: 5, ep: 4, pf: 29, pc: 26, pts: 10 },
+            'Tercera Nacional Masculina': { team_fullname: 'FALCONS SABADELL - SMATSA AGORA GRUP', category: 'Tercera Nacional Masculina - Grupo 1', season: '2026-2027', lastJornada: 9, pos: 2, ej: 9, eg: 8, ep: 1, pf: 40, pc: 15, pts: 16 },
+            'División de Honor Femenina': { team_fullname: 'FALCONS SABADELL - SMATSA AGORA GRUP', category: 'División de Honor Femenina - Grupo 2', season: '2026-2027', lastJornada: 9, pos: 4, ej: 8, eg: 5, ep: 3, pf: 27, pc: 22, pts: 10 },
             'Primera Nacional Femenina': { team_fullname: 'FALCONS SABADELL - SMATSA AGORA GRUP', category: 'Primera Nacional Femenina - Grupo 3', season: '2026-2027', lastJornada: 2, pos: 6, ej: 7, eg: 4, ep: 3, pf: 21, pc: 23, pts: 8 },
-            'Preferente': { team_fullname: 'FALCONS DE SABADELL', category: 'Preferente - Grupo 3', season: '2026-2027', lastJornada: 8, pos: 7, ej: 8, eg: 2, ep: 6, pf: 21, pc: 29, pts: 4 },
-            '2ª A "A"': { team_fullname: 'FALCONS DE SABADELL', category: '2ª A "A" - Grupo 2', season: '2026-2027', lastJornada: 9, pos: 3, ej: 8, eg: 6, ep: 2, pf: 30, pc: 19, pts: 12 },
-            '2ª A "B"': { team_fullname: 'FALCONS DE SABADELL', category: '2ª A "B" - Grupo 3', season: '2026-2027', lastJornada: 9, pos: 2, ej: 8, eg: 6, ep: 2, pf: 33, pc: 15, pts: 12 },
-            '2ª B': { team_fullname: 'FALCONS DE SABADELL', category: '2ª B - Grupo 1', season: '2026-2027', lastJornada: 9, pos: 4, ej: 8, eg: 4, ep: 4, pf: 24, pc: 26, pts: 8 },
-            '3ª A "A"': { team_fullname: 'FALCONS DE SABADELL', category: '3ª A "A" - Grupo 3', season: '2026-2027', lastJornada: 9, pos: 7, ej: 8, eg: 3, ep: 5, pf: 22, pc: 27, pts: 6 },
-            '3ª A "B"': { team_fullname: 'FALCONS DE SABADELL', category: '3ª A "B" - Grupo 1', season: '2026-2027', lastJornada: 8, pos: 7, ej: 8, eg: 3, ep: 5, pf: 20, pc: 28, pts: 6 },
-            'Primera Comarcal': { team_fullname: 'FALCONS DE SABADELL', category: 'Primera Comarcal - Grupo 2', season: '2026-2027', lastJornada: 8, pos: 7, ej: 7, eg: 2, ep: 5, pf: 20, pc: 23, pts: 4 },
-            'Segunda Comarcal': { team_fullname: 'FALCONS DE SABADELL', category: 'Segunda Comarcal - Grupo 1', season: '2026-2027', lastJornada: 7, pos: 7, ej: 6, eg: 2, ep: 4, pf: 11, pc: 25, pts: 4 },
+            'Preferente': { team_fullname: 'FALCONS DE SABADELL', category: 'Preferente - Grupo 3', season: '2026-2027', lastJornada: 8, pos: 8, ej: 8, eg: 2, ep: 6, pf: 21, pc: 29, pts: 4 },
+            '2ª A "A"': { team_fullname: 'FALCONS DE SABADELL', category: '2ª A "A" - Grupo 2', season: '2026-2027', lastJornada: 9, pos: 3, ej: 9, eg: 7, ep: 2, pf: 34, pc: 21, pts: 14 },
+            '2ª A "B"': { team_fullname: 'FALCONS DE SABADELL', category: '2ª A "B" - Grupo 3', season: '2026-2027', lastJornada: 9, pos: 3, ej: 9, eg: 6, ep: 3, pf: 36, pc: 19, pts: 12 },
+            '2ª B': { team_fullname: 'FALCONS DE SABADELL', category: '2ª B - Grupo 1', season: '2026-2027', lastJornada: 9, pos: 5, ej: 9, eg: 4, ep: 5, pf: 26, pc: 30, pts: 8 },
+            '3ª A "A"': { team_fullname: 'FALCONS DE SABADELL', category: '3ª A "A" - Grupo 3', season: '2026-2027', lastJornada: 9, pos: 8, ej: 9, eg: 3, ep: 6, pf: 25, pc: 31, pts: 6 },
+            '3ª A "B"': { team_fullname: 'FALCONS DE SABADELL', category: '3ª A "B" - Grupo 1', season: '2026-2027', lastJornada: 8, pos: 7, ej: 9, eg: 3, ep: 6, pf: 21, pc: 33, pts: 6 },
+            'Primera Comarcal': { team_fullname: 'FALCONS DE SABADELL', category: 'Primera Comarcal - Grupo 2', season: '2026-2027', lastJornada: 8, pos: 5, ej: 8, eg: 3, ep: 5, pf: 25, pc: 24, pts: 6 },
+            'Segunda Comarcal': { team_fullname: 'FALCONS DE SABADELL', category: 'Segunda Comarcal - Grupo 1', season: '2026-2027', lastJornada: 7, pos: 7, ej: 7, eg: 2, ep: 5, pf: 12, pc: 30, pts: 4 },
             '3ª B de Veteranos': { team_fullname: 'FALCONS DE SABADELL', category: '3ª B de Veteranos - Grupo 1', season: '2026-2027', lastJornada: 7, pos: 2, ej: 7, eg: 6, ep: 1, pf: 33, pc: 9, pts: 12 },
             '4ª C de Veteranos': { team_fullname: 'FALCONS DE SABADELL', category: '4ª C de Veteranos - Grupo 2', season: '2026-2027', lastJornada: 7, pos: 1, ej: 7, eg: 6, ep: 1, pf: 37, pc: 6, pts: 12 }
         }

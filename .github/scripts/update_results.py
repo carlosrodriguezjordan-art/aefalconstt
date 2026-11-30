@@ -243,8 +243,10 @@ def extract_standings_from_soup(soup: BeautifulSoup, falcons_regex: str) -> list
                 header_joined = " ".join(headers)
 
         looks_like_standings = (
-            ("pts" in header_joined or "punts" in header_joined or "puntos" in header_joined)
+            any(k in header_joined for k in ("pts", "ptos", "punts", "puntos"))
             and ("equip" in header_joined or "club" in header_joined)
+        ) or (
+            "ej" in header_joined and "eg" in header_joined and "ep" in header_joined
         )
         if not looks_like_standings:
             continue
@@ -301,6 +303,7 @@ def extract_matches_from_soup(
     falcons_regex = team_cfg["falcons_regex"]
     matches: list[dict[str, Any]] = []
     seen_jornadas: set[int] = set()
+    seen_match_keys: set[tuple[int, str, str]] = set()
     all_jornadas: set[int] = set()
     current_jornada = 0
 
@@ -403,8 +406,10 @@ def extract_matches_from_soup(
                 venue = c
                 break
 
-        if j_num in seen_jornadas:
+        match_key = (j_num, opponent.upper(), iso_date or "")
+        if match_key in seen_match_keys:
             continue
+        seen_match_keys.add(match_key)
         seen_jornadas.add(j_num)
 
         matches.append(
@@ -886,6 +891,7 @@ def parse_existing_calendar(data_js: str) -> dict[str, list[dict[str, Any]]]:
             continue
         team_name = team_m.group(2)
         jornada_m = re.search(r"\bjornada\s*:\s*(['\"])(.*?)\1", raw_obj)
+        time_m = re.search(r"\btime\s*:\s*(['\"])(.*?)\1", raw_obj)
         opp_m = re.search(r"\bopponent\s*:\s*(['\"])(.*?)\1", raw_obj)
         loc_m = re.search(r"\blocation\s*:\s*(['\"])(.*?)\1", raw_obj)
         venue_m = re.search(r"\bvenue\s*:\s*(['\"])(.*?)\1", raw_obj)
@@ -894,6 +900,7 @@ def parse_existing_calendar(data_js: str) -> dict[str, list[dict[str, Any]]]:
             {
                 "raw": raw_obj,
                 "jornada": jornada_m.group(2) if jornada_m else "",
+                "time": time_m.group(2) if time_m else "",
                 "opponent": opp_m.group(2) if opp_m else "",
                 "location": loc_m.group(2) if loc_m else "",
                 "venue": venue_m.group(2) if venue_m else "",
@@ -946,17 +953,25 @@ def update_data_js(
 
         lines.append(f"    // ── {tname} ({glabel}) ──")
         if scraped_matches:
-            # Conservar direcciones de sede y actas previas si el scraper no pudo obtenerlas
+            # Conservar direcciones de sede, horas reales y actas previas si el scraper no pudo obtenerlas
             existing_rows = existing_by_team.get(tname, [])
             existing_venues: dict[str, str] = {}
+            existing_times_by_j_opp: dict[str, str] = {}
+            existing_times_by_j: dict[str, str] = {}
             existing_actas_by_j_opp: dict[str, str] = {}
             existing_actas_by_j: dict[str, str] = {}
             for er in existing_rows:
                 if er["opponent"] and er["venue"] and er["location"]:
                     existing_venues[f"{er['location']}|{er['opponent'].upper()}"] = er["venue"]
+                j_key = er["jornada"].strip().upper()
+                o_key = er["opponent"].strip().upper()
+                er_time = (er.get("time") or "").strip()
+                if er_time and er_time != "00:00":
+                    if j_key and o_key:
+                        existing_times_by_j_opp[f"{j_key}|{o_key}"] = er_time
+                    if j_key and j_key not in existing_times_by_j:
+                        existing_times_by_j[j_key] = er_time
                 if er.get("acta_raw"):
-                    j_key = er["jornada"].strip().upper()
-                    o_key = er["opponent"].strip().upper()
                     if j_key and o_key:
                         existing_actas_by_j_opp[f"{j_key}|{o_key}"] = er["acta_raw"]
                     if j_key and j_key not in existing_actas_by_j:
@@ -965,13 +980,17 @@ def update_data_js(
             max_played_j = 0
             for idx, m in enumerate(scraped_matches, start=1):
                 m["id"] = team_cfg["id_base"] + idx
+                j_key = str(m.get("jornada") or "").strip().upper()
+                o_key = str(m.get("opponent") or "").strip().upper()
+                if not m.get("time") or m["time"] == "00:00":
+                    prev_time = existing_times_by_j_opp.get(f"{j_key}|{o_key}") or existing_times_by_j.get(j_key)
+                    if prev_time:
+                        m["time"] = prev_time
                 if not m["venue"]:
                     key = f"{m['location']}|{m['opponent'].upper()}"
                     m["venue"] = existing_venues.get(key, team_cfg["home_venue"] if m["location"] == "Local" else "Sede por confirmar")
                 # Preservar acta previa si el scraping de esta jornada falló o no devolvió encuentros
                 if not m.get("acta"):
-                    j_key = str(m.get("jornada") or "").strip().upper()
-                    o_key = str(m.get("opponent") or "").strip().upper()
                     prev_acta = existing_actas_by_j_opp.get(f"{j_key}|{o_key}") or existing_actas_by_j.get(j_key)
                     if prev_acta:
                         m["acta_raw"] = prev_acta
@@ -1009,6 +1028,39 @@ def update_data_js(
             rf"\g<1>{lj}",
             updated,
         )
+
+    # Actualizar pos, ej, eg, ep, pf, pc, pts en mockData.rankings.meta para Balance / Play-Off
+    for team_cfg in TEAMS:
+        tid = team_cfg["id"]
+        tname = team_cfg["team_name"]
+        standings = (scraped_by_id.get(tid) or {}).get("standings") or []
+        falcons_row = next((r for r in standings if r.get("highlight")), None)
+        if not falcons_row:
+            continue
+        try:
+            pos_v = int(falcons_row["pos"])
+            ej_v = int(falcons_row["ej"])
+            eg_v = int(falcons_row["eg"])
+            ep_v = int(falcons_row["ep"])
+            pf_v = int(falcons_row["pf"]) if str(falcons_row.get("pf", "")).lstrip("-").isdigit() else 0
+            pc_v = int(falcons_row["pc"]) if str(falcons_row.get("pc", "")).lstrip("-").isdigit() else 0
+            pts_v = int(falcons_row["pts"])
+        except (ValueError, TypeError, KeyError):
+            continue
+
+        escaped_tname = re.escape(tname)
+        meta_rx = re.compile(rf"('{escaped_tname}'\s*:\s*\{{)([^}}]*?)(\}})")
+
+        def _patch_meta(match_obj: re.Match[str]) -> str:
+            body = match_obj.group(2)
+            for k, v in (("pos", pos_v), ("ej", ej_v), ("eg", eg_v), ("ep", ep_v), ("pf", pf_v), ("pc", pc_v), ("pts", pts_v)):
+                if re.search(rf"\b{k}\s*:", body):
+                    body = re.sub(rf"(\b{k}\s*:\s*)-?\d+", rf"\g<1>{v}", body)
+                else:
+                    body = body.rstrip() + f", {k}: {v}"
+            return f"{match_obj.group(1)}{body}{match_obj.group(3)}"
+
+        updated = meta_rx.sub(_patch_meta, updated, count=1)
 
     # Solo actualizar CALENDAR_VERSION si realmente cambió el contenido
     if updated != original:

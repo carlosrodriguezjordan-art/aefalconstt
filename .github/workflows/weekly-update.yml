@@ -2,8 +2,11 @@ name: Actualización Semanal de Resultados (RFETM & FCTT)
 
 on:
   schedule:
-    # Todos los lunes a las 07:30 UTC (08:30 AM hora peninsular en horario de invierno CET)
-    - cron: '30 7 * * 1'
+    # Lunes 09:17 UTC (10:17 CET) y 18:17 UTC (19:17 CET) para resultados de fin de semana
+    - cron: '17 9 * * 1'
+    - cron: '17 18 * * 1'
+    # Jueves 08:17 UTC (09:17 CET) para resultados de Veteranos (martes/miércoles)
+    - cron: '17 8 * * 4'
   workflow_dispatch:
 
 permissions:
@@ -37,6 +40,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add js/data.js teams.html
             git commit -m "chore: actualización semanal de resultados y clasificaciones ($(date +'%Y-%m-%d'))"
+            git pull --rebase origin main
             git push
           else
             echo "Sin cambios nuevos en js/data.js ni teams.html."
