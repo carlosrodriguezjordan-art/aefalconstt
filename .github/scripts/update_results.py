@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
@@ -349,7 +350,7 @@ def extract_matches_from_soup(
             if not iso_date:
                 iso_date = parse_dmy_to_iso(c)
             if not time_str:
-                tm = re.search(r"\b(\d{1,2}:\d{2})\b", c)
+                tm = re.search(r"(\d{1,2}:\d{2})", c)
                 if tm:
                     time_str = tm.group(1)
             if score_tuple is None and re.fullmatch(r"\d+\s*[-:]\s*\d+", c):
@@ -565,108 +566,123 @@ def scrape_team(session: requests.Session, team_cfg: dict[str, Any]) -> dict[str
     }
 
 
-def scrape_rfetm_acta(
-    session: requests.Session,
-    acta_url: str,
+def _norm_cmp(s: str) -> str:
+    txt = unicodedata.normalize("NFD", str(s or ""))
+    txt = "".join(ch for ch in txt if unicodedata.category(ch) != "Mn")
+    return re.sub(r"\s+", " ", txt).strip().upper()
+
+
+def _clean_player_cell(raw_text: str, td_el: Any) -> tuple[str, str]:
+    """Extrae (nombre_limpio, licencia) de una celda de jugador en RFETM o FCTT."""
+    lic = ""
+    if td_el is not None:
+        for a in td_el.find_all("a", href=True):
+            href = a.get("href", "")
+            lm = re.search(r"(?:jugador|codi_jugador)=(\d+)", href)
+            if lm:
+                lic = lm.group(1)
+                break
+    txt = clean_text(raw_text)
+    if not lic:
+        lm_txt = re.search(r"Lic:\s*(\d+)", txt, re.IGNORECASE)
+        if lm_txt:
+            lic = lm_txt.group(1)
+    name = re.sub(r"^Lic:\s*\d+\s*", "", txt, flags=re.IGNORECASE).strip()
+    return name, lic
+
+
+def parse_embedded_acta_table(
+    table: Any,
     team_cfg: dict[str, Any],
     match_info: dict[str, Any],
+    arbitro: str = "",
 ) -> dict[str, Any] | None:
-    """Extrae el acta oficial completa de un encuentro RFETM normalizada desde la perspectiva de Falcons."""
-    try:
-        soup = fetch_soup(session, acta_url)
-    except Exception as exc:
-        print(f"  [WARN] No se pudo cargar acta {acta_url}: {exc}")
+    """Parser unificado para tablas de acta de 11 columnas (RFETM y FCTT), normalizadas a Falcons."""
+    trs = table.find_all("tr")
+    if len(trs) < 2:
         return None
 
-    full_text = clean_text(soup.get_text(" "))
-    arb_m = re.search(r"[ÁA]rbitro[:\s]+([A-ZÁÉÍÓÚÑÜ\s.,'-]{4,60}?)(?:\s{2,}|Fecha|Hora|Licencia|$)", full_text, re.IGNORECASE)
-    arbitro = clean_text(arb_m.group(1)) if arb_m else ""
+    hdr = [clean_text(c.get_text()) for c in trs[0].find_all(["th", "td"])]
+    if len(hdr) < 9:
+        return None
 
-    falcons_is_local = match_info["location"] == "Local"
-    local_name = "FALCONS SABADELL - SMATSA AGORA GRUP" if falcons_is_local else match_info["opponent"]
-    visit_name = match_info["opponent"] if falcons_is_local else "FALCONS SABADELL - SMATSA AGORA GRUP"
+    local_team = hdr[1]
+    away_team = hdr[3]
+    falcons_regex = team_cfg["falcons_regex"]
+    falcons_is_local = is_falcons(local_team, falcons_regex)
+    falcons_is_away = is_falcons(away_team, falcons_regex)
+    if falcons_is_local == falcons_is_away:
+        return None
 
-    # Extraer alineaciones (licencia, letra A/B/C o X/Y/Z, nombre)
-    alineacion_abc: list[dict[str, str]] = []
-    alineacion_xyz: list[dict[str, str]] = []
-    for tr in soup.find_all("tr"):
-        cells = [clean_text(c.get_text()) for c in tr.find_all(["td", "th"])]
-        if len(cells) < 3:
-            continue
-        for idx, c in enumerate(cells):
-            if c in ("A", "B", "C") and idx + 1 < len(cells):
-                lic = next((x for x in cells[max(0, idx - 1) : idx + 3] if re.fullmatch(r"\d{3,6}", x)), "")
-                nom = next((x for x in cells[idx + 1 :] if len(x) > 4 and not re.fullmatch(r"[\d\s-]+", x)), "")
-                if nom and not any(p["letra"] == c for p in alineacion_abc):
-                    alineacion_abc.append({"letra": c, "licencia": lic, "nombre": nom})
-            elif c in ("X", "Y", "Z") and idx + 1 < len(cells):
-                lic = next((x for x in cells[max(0, idx - 1) : idx + 3] if re.fullmatch(r"\d{3,6}", x)), "")
-                nom = next((x for x in cells[idx + 1 :] if len(x) > 4 and not re.fullmatch(r"[\d\s-]+", x)), "")
-                if nom and not any(p["letra"] == c for p in alineacion_xyz):
-                    alineacion_xyz.append({"letra": c, "licencia": lic, "nombre": nom})
+    table_opp = away_team if falcons_is_local else local_team
+    expected_opp = _norm_cmp(match_info.get("opponent") or "")
+    norm_table_opp = _norm_cmp(table_opp)
+    if expected_opp and norm_table_opp:
+        if expected_opp[:10] not in norm_table_opp and norm_table_opp[:10] not in expected_opp:
+            return None
 
-    # En RFETM el equipo local suele ocupar X/Y/Z (derecha) y el visitante A/B/C (izquierda)
-    falcons_uses_xyz = falcons_is_local
-    alineacion_falcons = alineacion_xyz if falcons_uses_xyz else alineacion_abc
-    alineacion_rival = alineacion_abc if falcons_uses_xyz else alineacion_xyz
-
-    # Extraer tabla de encuentros individuales y dobles
+    al_f: list[dict[str, str]] = []
+    al_r: list[dict[str, str]] = []
     encuentros: list[dict[str, Any]] = []
-    total_sets_f = 0
-    total_sets_r = 0
-    total_pts_f = 0
-    total_pts_r = 0
+    total_sf = total_sr = total_pf = total_pr = 0
 
-    for tr in soup.find_all("tr"):
-        cells = [clean_text(c.get_text()) for c in tr.find_all("td")]
-        if len(cells) < 6:
+    for tr in trs[1:]:
+        tds = tr.find_all("td")
+        if len(tds) < 9:
             continue
-        # Detectar filas con parciales (ej. 11-4, 8-11, etc.)
-        parciales_raw = [c for c in cells if re.fullmatch(r"\d{1,2}\s*-\s*\d{1,2}", c)]
+        cells = [clean_text(td.get_text(" ")) for td in tds]
+        parciales_raw = [c for c in cells[4:9] if re.fullmatch(r"\d{1,2}\s*-\s*\d{1,2}", c)]
         if len(parciales_raw) < 3:
             continue
 
-        order_num = len(encuentros) + 1
-        row_str = " ".join(cells)
-        is_doubles = bool(re.search(r"\b(?:DOBLES|\(D\)|/)\b", row_str, re.IGNORECASE))
-        tipo = "Dobles" if is_doubles else "Individual"
+        letter_l = cells[0].strip()
+        letter_a = cells[2].strip()
+        name_l, lic_l = _clean_player_cell(cells[1], tds[1])
+        name_a, lic_a = _clean_player_cell(cells[3], tds[3])
 
-        # Normalizar parciales (Falcons siempre primero)
+        is_doubles = bool(
+            re.search(r"^(?:D|Db)$", letter_l, re.IGNORECASE)
+            or re.search(r"^(?:D|Db)$", letter_a, re.IGNORECASE)
+            or re.search(r"(?:DOBLES|/)", f"{name_l} {name_a}", re.IGNORECASE)
+        )
+
+        f_name, f_lic, f_letter = (name_a, lic_a, letter_a) if falcons_is_away else (name_l, lic_l, letter_l)
+        r_name, r_lic, r_letter = (name_l, lic_l, letter_l) if falcons_is_away else (name_a, lic_a, letter_a)
+
+        if not is_doubles:
+            if f_name and not any(p["nombre"] == f_name for p in al_f):
+                al_f.append({"letra": f_letter, "licencia": f_lic, "nombre": f_name})
+            if r_name and not any(p["nombre"] == r_name for p in al_r):
+                al_r.append({"letra": r_letter, "licencia": r_lic, "nombre": r_name})
+
+        j_falcons = f"{f_name} ({f_letter})" if (f_letter and not is_doubles and f_name) else f_name
+        j_rival = f"{r_name} ({r_letter})" if (r_letter and not is_doubles and r_name) else r_name
+
         parciales: list[str] = []
-        sets_f = 0
-        sets_r = 0
+        sf = sr = 0
         for p_raw in parciales_raw[:5]:
-            a_str, b_str = re.split(r"\s*-\s*", p_raw)
-            a_val, b_val = int(a_str), int(b_str)
-            # En actas RFETM, si Falcons está a la derecha (X/Y/Z), invertimos los parciales
-            pf, pr = (b_val, a_val) if falcons_uses_xyz else (a_val, b_val)
+            a_s, b_s = re.split(r"\s*-\s*", p_raw)
+            a_v, b_v = int(a_s), int(b_s)
+            pf, pr = (b_v, a_v) if falcons_is_away else (a_v, b_v)
             parciales.append(f"{pf}-{pr}")
-            total_pts_f += pf
-            total_pts_r += pr
+            total_pf += pf
+            total_pr += pr
             if pf > pr:
-                sets_f += 1
+                sf += 1
             elif pr > pf:
-                sets_r += 1
+                sr += 1
 
-        total_sets_f += sets_f
-        total_sets_r += sets_r
-
-        # Nombres de jugadores en las celdas de texto
-        text_cells = [c for c in cells if len(c) > 4 and not re.fullmatch(r"[\d\s:/.-]+", c)]
-        left_p = text_cells[0] if len(text_cells) >= 1 else ""
-        right_p = text_cells[1] if len(text_cells) >= 2 else ""
-        j_falcons = right_p if falcons_uses_xyz else left_p
-        j_rival = left_p if falcons_uses_xyz else right_p
-
+        total_sf += sf
+        total_sr += sr
         encuentros.append(
             {
-                "orden": order_num,
-                "tipo": tipo,
+                "orden": len(encuentros) + 1,
+                "tipo": "Dobles" if is_doubles else "Individual",
                 "jugador_falcons": j_falcons,
                 "jugador_rival": j_rival,
                 "parciales": parciales,
-                "sets_falcons": sets_f,
-                "sets_rival": sets_r,
+                "sets_falcons": sf,
+                "sets_rival": sr,
                 "marcador_acumulado": "",
             }
         )
@@ -674,36 +690,36 @@ def scrape_rfetm_acta(
     if not encuentros:
         return None
 
-    # Calcular marcador acumulado (Local - Visitante)
-    acc_loc = 0
-    acc_vis = 0
+    condicion = "Local" if falcons_is_local else "Visitante"
+    acc_l = acc_v = 0
     for enc in encuentros:
         f_won = enc["sets_falcons"] > enc["sets_rival"]
         if (f_won and falcons_is_local) or (not f_won and not falcons_is_local):
-            acc_loc += 1
+            acc_l += 1
         else:
-            acc_vis += 1
-        enc["marcador_acumulado"] = f"{acc_loc} - {acc_vis}"
+            acc_v += 1
+        enc["marcador_acumulado"] = f"{acc_l} - {acc_v}"
 
+    falcons_club_name = local_team if falcons_is_local else away_team
     return {
         "categoria": f"{team_cfg['team_name']} - {team_cfg['group_label']}",
         "temporada": "2026-2027",
-        "equipo": "FALCONS SABADELL - SMATSA AGORA GRUP",
+        "equipo": falcons_club_name,
         "jornada": match_info["jornada_num"],
         "fecha": match_info["date"],
         "hora": match_info["time"],
         "pabellon": match_info["venue"],
-        "condicion": match_info["location"],
-        "local": local_name,
-        "visitante": visit_name,
-        "marcador_global": f"{acc_loc} - {acc_vis}",
+        "condicion": condicion,
+        "local": local_team,
+        "visitante": away_team,
+        "marcador_global": f"{acc_l} - {acc_v}",
         "arbitro": arbitro,
-        "alineacion_falcons": alineacion_falcons,
-        "alineacion_rival": alineacion_rival,
+        "alineacion_falcons": al_f,
+        "alineacion_rival": al_r,
         "encuentros": encuentros,
         "totales": {
-            "juegos": f"{total_sets_f} / {total_sets_r}",
-            "puntos": f"{total_pts_f} / {total_pts_r}",
+            "juegos": f"{total_sf} / {total_sr}",
+            "puntos": f"{total_pf} / {total_pr}",
         },
     }
 
@@ -722,7 +738,7 @@ def enrich_rfetm_actas(
     matches: list[dict[str, Any]],
     saved_acta_keys: set[tuple[str, str]] | None = None,
 ) -> None:
-    """Recorre &jornada=1..N en RFETM para localizar y parsear el acta oficial de cada partido nuevo disputado."""
+    """Recorre &jornada=1..N en RFETM y parsea las tablas de acta incrustadas (<table class='table table-bordered'>)."""
     if team_cfg.get("source") != "rfetm":
         return
     base_url = team_cfg["url"]
@@ -736,25 +752,25 @@ def enrich_rfetm_actas(
             if j_num not in soup_cache:
                 soup_cache[j_num] = fetch_soup(session, j_url)
             jsoup = soup_cache[j_num]
-            opp_key = re.sub(r"\s+", " ", (m.get("opponent") or "").upper()).strip()
-            acta_href = None
-            for tr in jsoup.find_all("tr"):
-                row_txt = clean_text(tr.get_text())
-                if is_falcons(row_txt, team_cfg["falcons_regex"]):
-                    if opp_key and opp_key[:12] not in row_txt.upper():
-                        continue
-                    for a in tr.find_all("a", href=True):
-                        if "acta" in a["href"].lower() or "encuentro" in a["href"].lower():
-                            acta_href = urljoin(j_url, a["href"])
-                            break
-                if acta_href:
-                    break
-            if acta_href:
-                acta = scrape_rfetm_acta(session, acta_href, team_cfg, m)
+            for tbl in jsoup.select("table.table.table-bordered"):
+                parent_tr = tbl.find_parent("tr")
+                meta_txt = ""
+                if parent_tr and parent_tr.find_next_sibling("tr"):
+                    meta_txt = clean_text(parent_tr.find_next_sibling("tr").get_text(" "))
+                else:
+                    meta_txt = clean_text((tbl.find_parent("table") or tbl).get_text(" "))
+                arb_m = re.search(
+                    r"[ÁA]rbitro[:\s]+([A-ZÀ-ÿa-z\s.,'-]{3,60}?)(?:\s{2,}|Lugar|Jornada|$)",
+                    meta_txt,
+                    re.IGNORECASE,
+                )
+                arbitro = clean_text(arb_m.group(1)) if arb_m else ""
+                acta = parse_embedded_acta_table(tbl, team_cfg, m, arbitro=arbitro)
                 if acta:
                     m["acta"] = acta
+                    break
         except Exception as exc:
-            print(f"  [WARN] Error buscando acta J{j_num} ({team_cfg['id']}): {exc}")
+            print(f"  [WARN] Error buscando acta RFETM J{j_num} ({team_cfg['id']}): {exc}")
 
 
 def enrich_fctt_actas(
@@ -767,142 +783,31 @@ def enrich_fctt_actas(
     if team_cfg.get("source") != "fctt":
         return
     base_url = team_cfg["url"].rstrip("/") + "/"
+    soup_cache: dict[int, BeautifulSoup] = {}
     for m in matches:
         if not m.get("played") or _match_has_saved_acta(m, saved_acta_keys):
             continue
         j_num = m["jornada_num"]
         j_url = f"{base_url}?jornada={j_num}"
         try:
-            jsoup = fetch_soup(session, j_url)
-            target_table = None
-            target_card = None
+            if j_num not in soup_cache:
+                soup_cache[j_num] = fetch_soup(session, j_url)
+            jsoup = soup_cache[j_num]
             for tbl in jsoup.select("table.match-results-table"):
-                card = tbl.find_parent(["div", "article", "section"]) or tbl
-                if is_falcons(clean_text(card.get_text()), team_cfg["falcons_regex"]):
-                    target_table = tbl
-                    target_card = card
-                    break
-            if target_table is None:
-                continue
-
-            # Determinar en qué columna (izq A/B/C vs der Y/X/Z) aparece Falcons
-            ths = [clean_text(th.get_text()) for th in target_table.find_all("th")]
-            left_hdr = ths[0] if len(ths) > 0 else ""
-            right_hdr = ths[-1] if len(ths) > 1 else ""
-            falcons_on_right = is_falcons(right_hdr, team_cfg["falcons_regex"]) and not is_falcons(
-                left_hdr, team_cfg["falcons_regex"]
-            )
-
-            card_txt = clean_text(target_card.get_text(" ")) if target_card else ""
-            arb_m = re.search(r"[ÀÁA]rbitre[:\s]+([A-ZÀ-ÿ\s.,'-]{4,60}?)(?:\s{2,}|Terreny|Descarregar|$)", card_txt, re.IGNORECASE)
-            arbitro = clean_text(arb_m.group(1)) if arb_m else ""
-
-            al_f: list[dict[str, str]] = []
-            al_r: list[dict[str, str]] = []
-            encuentros: list[dict[str, Any]] = []
-            total_sf = total_sr = total_pf = total_pr = 0
-
-            for tr in target_table.select("tbody tr"):
-                tds = tr.find_all("td")
-                if len(tds) < 6:
+                card = tbl.find_parent("div", class_="match-container") or tbl.find_parent(["div", "article", "section"]) or tbl
+                card_txt = clean_text(card.get_text(" "))
+                if not is_falcons(card_txt, team_cfg["falcons_regex"]):
                     continue
-                cells = [clean_text(td.get_text(" ")) for td in tds]
-                parciales_raw = [c for c in cells if re.fullmatch(r"\d{1,2}\s*-\s*\d{1,2}", c)]
-                if len(parciales_raw) < 3:
-                    continue
-
-                # Extraer jugadores y licencias (codi_jugador en enlaces)
-                player_links = [
-                    (clean_text(a.get_text()), re.search(r"codi_jugador=(\d+)", a.get("href", "")))
-                    for a in tr.find_all("a", href=True)
-                    if "codi_jugador=" in a.get("href", "")
-                ]
-                left_td = cells[0]
-                right_td = cells[1] if len(cells) > 1 else ""
-                for idx, c in enumerate(cells):
-                    if re.fullmatch(r"\d{1,2}\s*-\s*\d{1,2}", c):
-                        right_td = cells[idx - 1] if idx >= 2 else right_td
-                        break
-
-                j_falcons = right_td if falcons_on_right else left_td
-                j_rival = left_td if falcons_on_right else right_td
-                is_doubles = bool(re.search(r"(?:Db|Dobles|/)", f"{j_falcons} {j_rival}", re.IGNORECASE))
-
-                if not is_doubles and len(player_links) >= 2:
-                    l_name, l_lic_m = player_links[0]
-                    r_name, r_lic_m = player_links[1]
-                    f_name, f_lic = (r_name, r_lic_m.group(1) if r_lic_m else "") if falcons_on_right else (l_name, l_lic_m.group(1) if l_lic_m else "")
-                    o_name, o_lic = (l_name, l_lic_m.group(1) if l_lic_m else "") if falcons_on_right else (r_name, r_lic_m.group(1) if r_lic_m else "")
-                    f_let_m = re.search(r"\(([A-Z])\)", j_falcons)
-                    o_let_m = re.search(r"\(([A-Z])\)", j_rival)
-                    if f_name and not any(p["nombre"] == f_name for p in al_f):
-                        al_f.append({"letra": f_let_m.group(1) if f_let_m else "", "licencia": f_lic, "nombre": f_name})
-                    if o_name and not any(p["nombre"] == o_name for p in al_r):
-                        al_r.append({"letra": o_let_m.group(1) if o_let_m else "", "licencia": o_lic, "nombre": o_name})
-
-                parciales: list[str] = []
-                sf = sr = 0
-                for p_raw in parciales_raw[:5]:
-                    a_s, b_s = re.split(r"\s*-\s*", p_raw)
-                    a_v, b_v = int(a_s), int(b_s)
-                    pf, pr = (b_v, a_v) if falcons_on_right else (a_v, b_v)
-                    parciales.append(f"{pf}-{pr}")
-                    total_pf += pf
-                    total_pr += pr
-                    if pf > pr:
-                        sf += 1
-                    elif pr > pf:
-                        sr += 1
-                total_sf += sf
-                total_sr += sr
-
-                encuentros.append(
-                    {
-                        "orden": len(encuentros) + 1,
-                        "tipo": "Dobles" if is_doubles else "Individual",
-                        "jugador_falcons": j_falcons,
-                        "jugador_rival": j_rival,
-                        "parciales": parciales,
-                        "sets_falcons": sf,
-                        "sets_rival": sr,
-                        "marcador_acumulado": "",
-                    }
+                arb_m = re.search(
+                    r"[ÀÁA]rbitre[:\s]+([A-ZÀ-ÿa-z\s.,'-]{3,60}?)(?:\s{2,}|Terreny|Descarregar|$)",
+                    card_txt,
+                    re.IGNORECASE,
                 )
-
-            if not encuentros:
-                continue
-
-            falcons_is_local = m["location"] == "Local"
-            acc_l = acc_v = 0
-            for enc in encuentros:
-                f_won = enc["sets_falcons"] > enc["sets_rival"]
-                if (f_won and falcons_is_local) or (not f_won and not falcons_is_local):
-                    acc_l += 1
-                else:
-                    acc_v += 1
-                enc["marcador_acumulado"] = f"{acc_l} - {acc_v}"
-
-            m["acta"] = {
-                "categoria": f"{team_cfg['team_name']} - {team_cfg['group_label']}",
-                "temporada": "2026-2027",
-                "equipo": "FALCONS SBD - SMATSA",
-                "jornada": j_num,
-                "fecha": m["date"],
-                "hora": m["time"],
-                "pabellon": m["venue"],
-                "condicion": m["location"],
-                "local": "FALCONS SBD - SMATSA" if falcons_is_local else m["opponent"],
-                "visitante": m["opponent"] if falcons_is_local else "FALCONS SBD - SMATSA",
-                "marcador_global": f"{acc_l} - {acc_v}",
-                "arbitro": arbitro,
-                "alineacion_falcons": al_f,
-                "alineacion_rival": al_r,
-                "encuentros": encuentros,
-                "totales": {
-                    "juegos": f"{total_sf} / {total_sr}",
-                    "puntos": f"{total_pf} / {total_pr}",
-                },
-            }
+                arbitro = clean_text(arb_m.group(1)) if arb_m else ""
+                acta = parse_embedded_acta_table(tbl, team_cfg, m, arbitro=arbitro)
+                if acta:
+                    m["acta"] = acta
+                    break
         except Exception as exc:
             print(f"  [WARN] Error buscando acta FCTT J{j_num} ({team_cfg['id']}): {exc}")
 
