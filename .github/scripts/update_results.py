@@ -434,12 +434,115 @@ def extract_matches_from_soup(
     return matches, bye_jornadas
 
 
+def extract_fctt_matches_from_soup(
+    soup: BeautifulSoup, team_cfg: dict[str, Any]
+) -> tuple[list[dict[str, Any]], list[int]]:
+    """Extrae los partidos de Falcons y descansos en fctt.cat desde h2.jornada-results-title y div.match-container."""
+    falcons_regex = team_cfg["falcons_regex"]
+    matches: list[dict[str, Any]] = []
+    seen_jornadas: set[int] = set()
+    seen_match_keys: set[tuple[int, str, str]] = set()
+    all_jornadas: set[int] = set()
+    current_jornada = 0
+
+    for elem in soup.select("h2.jornada-results-title, div.match-container"):
+        if elem.name == "h2":
+            jm = re.search(r"(\d+)", clean_text(elem.get_text()))
+            if jm:
+                current_jornada = int(jm.group(1))
+                all_jornadas.add(current_jornada)
+            continue
+
+        home_el = elem.select_one(".team-home")
+        away_el = elem.select_one(".team-away")
+        if not home_el or not away_el:
+            continue
+
+        home_name = clean_text(home_el.get_text())
+        away_name = clean_text(away_el.get_text())
+
+        if is_falcons(home_name, falcons_regex):
+            location = "Local"
+            opponent = away_name
+        elif is_falcons(away_name, falcons_regex):
+            location = "Visitante"
+            opponent = home_name
+        else:
+            continue
+
+        if not opponent or re.search(r"\bDESCANSA\b", opponent, re.IGNORECASE):
+            continue
+
+        j_num = current_jornada if current_jornada > 0 else (len(matches) + 1)
+        all_jornadas.add(j_num)
+
+        dt_el = elem.select_one(".match-datetime")
+        dt_txt = clean_text(dt_el.get_text(" ")) if dt_el else ""
+        iso_date = parse_dmy_to_iso(dt_txt)
+        tm = re.search(r"\b(\d{1,2}:\d{2})\b", dt_txt)
+        time_str = tm.group(1) if tm else "00:00"
+
+        score_el = elem.select_one(".match-score")
+        score_txt = clean_text(score_el.get_text()) if score_el else ""
+        score_tuple = parse_score(score_txt)
+        played = score_tuple is not None
+        result_str = None
+        if played and score_tuple is not None:
+            loc_pts, vis_pts = score_tuple
+            result_str = f"{loc_pts}-{vis_pts}" if location == "Local" else f"{vis_pts}-{loc_pts}"
+
+        field_el = elem.select_one(".field-info")
+        venue = ""
+        if field_el:
+            venue_txt = clean_text(field_el.get_text(" "))
+            venue = re.sub(r"^Terreny\s+de\s+joc\s*:\s*", "", venue_txt, flags=re.IGNORECASE).strip()
+        if not venue and location == "Local":
+            venue = team_cfg["home_venue"]
+
+        match_key = (j_num, opponent.upper(), iso_date or "")
+        if match_key in seen_match_keys:
+            continue
+        seen_match_keys.add(match_key)
+        seen_jornadas.add(j_num)
+
+        matches.append(
+            {
+                "id": team_cfg["id_base"] + len(matches) + 1,
+                "jornada_num": j_num,
+                "jornada": f"Jornada {j_num}",
+                "date": iso_date or "",
+                "time": time_str,
+                "opponent": opponent,
+                "team": team_cfg["team_name"],
+                "location": location,
+                "venue": venue,
+                "played": played,
+                "status": "Finalizado" if played else "Pendiente por jugar",
+                "result": result_str,
+            }
+        )
+
+    matches.sort(key=lambda m: (m["jornada_num"], m["date"]))
+    bye_jornadas = sorted(j for j in all_jornadas if j not in seen_jornadas)
+    return matches, bye_jornadas
+
+
+def _extract_matches_auto(
+    soup: BeautifulSoup, team_cfg: dict[str, Any]
+) -> tuple[list[dict[str, Any]], list[int]]:
+    if team_cfg.get("source") == "fctt":
+        matches, byes = extract_fctt_matches_from_soup(soup, team_cfg)
+        if matches:
+            return matches, byes
+    return extract_matches_from_soup(soup, team_cfg)
+
+
 def scrape_team(session: requests.Session, team_cfg: dict[str, Any]) -> dict[str, Any]:
     soup = fetch_soup(session, team_cfg["url"])
 
-    # FCTT suele incrustar la competición dentro de un iframe
+    # FCTT suele incrustar la competición en bloques propios o dentro de un iframe
     standings = extract_standings_from_soup(soup, team_cfg["falcons_regex"])
-    matches, bye_jornadas = extract_matches_from_soup(soup, team_cfg)
+    matches, bye_jornadas = _extract_matches_auto(soup, team_cfg)
 
     if not standings or not matches:
         for iframe in soup.find_all("iframe", src=True):
@@ -449,7 +552,7 @@ def scrape_team(session: requests.Session, team_cfg: dict[str, Any]) -> dict[str
                 if not standings:
                     standings = extract_standings_from_soup(isoup, team_cfg["falcons_regex"])
                 if not matches:
-                    matches, bye_jornadas = extract_matches_from_soup(isoup, team_cfg)
+                    matches, bye_jornadas = _extract_matches_auto(isoup, team_cfg)
                 if standings and matches:
                     break
             except Exception as exc:
@@ -605,16 +708,27 @@ def scrape_rfetm_acta(
     }
 
 
+def _match_has_saved_acta(m: dict[str, Any], saved_keys: set[tuple[str, str]] | None) -> bool:
+    if not saved_keys:
+        return False
+    j_key = str(m.get("jornada") or "").strip().upper()
+    o_key = str(m.get("opponent") or "").strip().upper()
+    return (j_key, o_key) in saved_keys or (j_key, "") in saved_keys
+
+
 def enrich_rfetm_actas(
-    session: requests.Session, team_cfg: dict[str, Any], matches: list[dict[str, Any]]
+    session: requests.Session,
+    team_cfg: dict[str, Any],
+    matches: list[dict[str, Any]],
+    saved_acta_keys: set[tuple[str, str]] | None = None,
 ) -> None:
-    """Recorre &jornada=1..N en RFETM para localizar y parsear el acta oficial de cada partido disputado."""
+    """Recorre &jornada=1..N en RFETM para localizar y parsear el acta oficial de cada partido nuevo disputado."""
     if team_cfg.get("source") != "rfetm":
         return
     base_url = team_cfg["url"]
     soup_cache: dict[int, BeautifulSoup] = {}
     for m in matches:
-        if not m.get("played"):
+        if not m.get("played") or _match_has_saved_acta(m, saved_acta_keys):
             continue
         j_num = m["jornada_num"]
         j_url = re.sub(r"jornada=\d+", f"jornada={j_num}", base_url)
@@ -644,14 +758,17 @@ def enrich_rfetm_actas(
 
 
 def enrich_fctt_actas(
-    session: requests.Session, team_cfg: dict[str, Any], matches: list[dict[str, Any]]
+    session: requests.Session,
+    team_cfg: dict[str, Any],
+    matches: list[dict[str, Any]],
+    saved_acta_keys: set[tuple[str, str]] | None = None,
 ) -> None:
-    """Recorre ?jornada=1..N en fctt.cat y parsea table.match-results-table normalizada a Falcons."""
+    """Recorre ?jornada=1..N en fctt.cat y parsea table.match-results-table solo para actas nuevas."""
     if team_cfg.get("source") != "fctt":
         return
     base_url = team_cfg["url"].rstrip("/") + "/"
     for m in matches:
-        if not m.get("played"):
+        if not m.get("played") or _match_has_saved_acta(m, saved_acta_keys):
             continue
         j_num = m["jornada_num"]
         j_url = f"{base_url}?jornada={j_num}"
@@ -1231,18 +1348,34 @@ def main() -> int:
     scraped_by_id: dict[str, dict[str, Any]] = {}
     ok_count = 0
 
+    saved_acta_keys_by_team: dict[str, set[tuple[str, str]]] = {}
+    if DATA_JS_PATH.exists():
+        existing_by_team = parse_existing_calendar(DATA_JS_PATH.read_text(encoding="utf-8"))
+        for tname, rows in existing_by_team.items():
+            keys: set[tuple[str, str]] = set()
+            for er in rows:
+                if er.get("acta_raw"):
+                    j_key = str(er.get("jornada") or "").strip().upper()
+                    o_key = str(er.get("opponent") or "").strip().upper()
+                    if j_key:
+                        keys.add((j_key, o_key))
+                        if tname != "Primera Nacional Femenina":
+                            keys.add((j_key, ""))
+            saved_acta_keys_by_team[tname] = keys
+
     for team_cfg in TEAMS:
         tid = team_cfg["id"]
         tname = team_cfg["team_name"]
         try:
             data = scrape_team(session, team_cfg)
+            saved_keys = saved_acta_keys_by_team.get(tname)
             if team_cfg.get("source") == "rfetm" and data["matches"]:
-                enrich_rfetm_actas(session, team_cfg, data["matches"])
+                enrich_rfetm_actas(session, team_cfg, data["matches"], saved_keys)
             elif team_cfg.get("source") == "fctt" and data["matches"]:
-                enrich_fctt_actas(session, team_cfg, data["matches"])
+                enrich_fctt_actas(session, team_cfg, data["matches"], saved_keys)
             n_st = len(data["standings"])
             n_ma = len(data["matches"])
-            n_ac = sum(1 for m in data["matches"] if m.get("acta"))
+            n_ac = sum(1 for m in data["matches"] if m.get("acta")) + len(saved_keys or ())
             print(f"[OK] {tname} ({tid}): {n_st} filas clasificación, {n_ma} partidos, {n_ac} actas")
             if n_st > 0 or n_ma > 0:
                 ok_count += 1
