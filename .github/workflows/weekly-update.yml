@@ -7,10 +7,19 @@ on:
     - cron: '17 18 * * 1'
     # Jueves 08:17 UTC (09:17 CET) para resultados de Veteranos (martes/miércoles)
     - cron: '17 8 * * 4'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/weekly-update.yml'
+      - '.github/scripts/update_results.py'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: weekly-results-update
+  cancel-in-progress: false
 
 jobs:
   update-results:
@@ -19,6 +28,8 @@ jobs:
     steps:
       - name: Checkout del repositorio
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -35,13 +46,15 @@ jobs:
 
       - name: Commit y push automático si hay cambios
         run: |
-          if [ -n "$(git status --porcelain js/data.js teams.html)" ]; then
+          echo "Commit base: $(git log -1 --oneline)"
+          git add js/data.js teams.html
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add js/data.js teams.html
             git commit -m "chore: actualización semanal de resultados y clasificaciones ($(date +'%Y-%m-%d'))"
-            git pull --rebase origin main
-            git push
+            git fetch origin main
+            git rebase -X theirs origin/main
+            git push origin HEAD:main
           else
             echo "Sin cambios nuevos en js/data.js ni teams.html."
           fi

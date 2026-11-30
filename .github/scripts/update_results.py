@@ -900,6 +900,17 @@ def _extract_acta_raw(obj_raw: str) -> str | None:
     return objs[0] if objs else None
 
 
+def _extract_js_field(raw_obj: str, field: str) -> str:
+    """Extrae una propiedad string de un objeto JS respetando apóstrofes o comillas escapadas."""
+    m = re.search(rf"\b{field}\s*:\s*'((?:\\.|[^'\\])*)'", raw_obj)
+    if m:
+        return m.group(1).replace("\\'", "'").replace("\\\\", "\\")
+    m = re.search(rf'\b{field}\s*:\s*"((?:\\.|[^"\\])*)"', raw_obj)
+    if m:
+        return m.group(1).replace('\\"', '"').replace("\\\\", "\\")
+    return ""
+
+
 def parse_existing_calendar(data_js: str) -> dict[str, list[dict[str, Any]]]:
     """Extrae los partidos existentes en js/data.js (una línea o multilínea) agrupados por equipo para respaldo y preservación de actas."""
     by_team: dict[str, list[dict[str, Any]]] = {}
@@ -908,24 +919,18 @@ def parse_existing_calendar(data_js: str) -> dict[str, list[dict[str, Any]]]:
         return by_team
 
     for raw_obj in _extract_top_level_objects(m.group(1)):
-        team_m = re.search(r"\bteam\s*:\s*(['\"])(.*?)\1", raw_obj)
-        if not team_m:
+        team_name = _extract_js_field(raw_obj, "team")
+        if not team_name:
             continue
-        team_name = team_m.group(2)
-        jornada_m = re.search(r"\bjornada\s*:\s*(['\"])(.*?)\1", raw_obj)
-        time_m = re.search(r"\btime\s*:\s*(['\"])(.*?)\1", raw_obj)
-        opp_m = re.search(r"\bopponent\s*:\s*(['\"])(.*?)\1", raw_obj)
-        loc_m = re.search(r"\blocation\s*:\s*(['\"])(.*?)\1", raw_obj)
-        venue_m = re.search(r"\bvenue\s*:\s*(['\"])(.*?)\1", raw_obj)
         acta_raw = _extract_acta_raw(raw_obj)
         by_team.setdefault(team_name, []).append(
             {
                 "raw": raw_obj,
-                "jornada": jornada_m.group(2) if jornada_m else "",
-                "time": time_m.group(2) if time_m else "",
-                "opponent": opp_m.group(2) if opp_m else "",
-                "location": loc_m.group(2) if loc_m else "",
-                "venue": venue_m.group(2) if venue_m else "",
+                "jornada": _extract_js_field(raw_obj, "jornada"),
+                "time": _extract_js_field(raw_obj, "time"),
+                "opponent": _extract_js_field(raw_obj, "opponent"),
+                "location": _extract_js_field(raw_obj, "location"),
+                "venue": _extract_js_field(raw_obj, "venue"),
                 "acta_raw": acta_raw,
             }
         )
@@ -974,9 +979,12 @@ def update_data_js(
         scraped_matches = scraped.get("matches") or []
 
         lines.append(f"    // ── {tname} ({glabel}) ──")
-        if scraped_matches:
+        existing_rows = existing_by_team.get(tname, [])
+        partial_scrape = bool(scraped_matches) and len(existing_rows) >= 6 and len(scraped_matches) < len(existing_rows) // 2
+        if partial_scrape:
+            print(f"  [WARN] {tname}: scraping parcial ({len(scraped_matches)} vs {len(existing_rows)}), se conservan los partidos existentes.")
+        if scraped_matches and not partial_scrape:
             # Conservar direcciones de sede, horas reales y actas previas si el scraper no pudo obtenerlas
-            existing_rows = existing_by_team.get(tname, [])
             existing_venues: dict[str, str] = {}
             existing_times_by_j_opp: dict[str, str] = {}
             existing_times_by_j: dict[str, str] = {}
