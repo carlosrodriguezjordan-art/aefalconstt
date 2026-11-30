@@ -1749,6 +1749,78 @@ function translateLocation(loc, lang) {
     return s;
 }
 
+function normalizeTeamKey(name) {
+    return String(name || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[’‘´]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toUpperCase();
+}
+
+function deduplicateStandingsTable(leagueEl) {
+    const tbody = leagueEl.querySelector('.standings-table tbody');
+    if (!tbody || tbody.dataset.deduped === '1') return;
+    tbody.dataset.deduped = '1';
+
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const byKey = new Map();
+    const toRemove = [];
+    let mergedAny = false;
+
+    rows.forEach((tr) => {
+        const tds = tr.querySelectorAll('td');
+        if (tds.length < 8) return;
+        const key = normalizeTeamKey(tds[1].textContent);
+        if (!key) return;
+        if (!byKey.has(key)) {
+            byKey.set(key, tr);
+            return;
+        }
+        mergedAny = true;
+        const target = byKey.get(key);
+        const targetTds = target.querySelectorAll('td');
+        for (let i = 2; i <= 7; i++) {
+            const a = parseInt(targetTds[i].textContent.trim(), 10);
+            const b = parseInt(tds[i].textContent.trim(), 10);
+            if (!Number.isNaN(a) && !Number.isNaN(b)) {
+                const sum = String(a + b);
+                const strong = targetTds[i].querySelector('strong');
+                if (strong) strong.textContent = sum;
+                else targetTds[i].textContent = sum;
+            }
+        }
+        if (tr.classList.contains('highlight')) target.classList.add('highlight');
+        toRemove.push(tr);
+    });
+
+    if (!mergedAny) return;
+    toRemove.forEach((tr) => tr.remove());
+
+    const cleanRows = Array.from(tbody.querySelectorAll('tr'));
+    cleanRows.sort((ra, rb) => {
+        const ta = ra.querySelectorAll('td');
+        const tb = rb.querySelectorAll('td');
+        const ptsA = parseInt(ta[7]?.textContent.trim(), 10) || 0;
+        const ptsB = parseInt(tb[7]?.textContent.trim(), 10) || 0;
+        if (ptsB !== ptsA) return ptsB - ptsA;
+        const pfA = parseInt(ta[5]?.textContent.trim(), 10) || 0;
+        const pcA = parseInt(ta[6]?.textContent.trim(), 10) || 0;
+        const pfB = parseInt(tb[5]?.textContent.trim(), 10) || 0;
+        const pcB = parseInt(tb[6]?.textContent.trim(), 10) || 0;
+        const diffDiff = (pfB - pcB) - (pfA - pcA);
+        if (diffDiff !== 0) return diffDiff;
+        return pfB - pfA;
+    });
+    cleanRows.forEach((tr, idx) => {
+        const posTd = tr.querySelector('td');
+        if (posTd) posTd.textContent = String(idx + 1);
+        tbody.appendChild(tr);
+    });
+}
+
 function translateTeamsPage(lang) {
     const l = lang || getCurrentLang();
     const teamSelect = document.getElementById('team-select');
@@ -1760,6 +1832,7 @@ function translateTeamsPage(lang) {
     });
 
     document.querySelectorAll('.league-content').forEach(leagueEl => {
+        deduplicateStandingsTable(leagueEl);
         // 1. Subtítulo de categoría "(Nombre Equipo - Grupo X)" en h2
         const h2Span = leagueEl.querySelector('h2 span.text-primary');
         if (h2Span) {

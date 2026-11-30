@@ -231,6 +231,75 @@ def is_falcons(name: str, pattern: str) -> bool:
 # ---------------------------------------------------------------------------
 
 
+def normalize_team_key(name: str) -> str:
+    """Normaliza el nombre de un equipo para deduplicar filas (sin tildes, espacios colapsados, mayúsculas)."""
+    txt = unicodedata.normalize("NFD", str(name or ""))
+    txt = "".join(ch for ch in txt if unicodedata.category(ch) != "Mn")
+    txt = (
+        txt.replace("’", "'")
+        .replace("‘", "'")
+        .replace("´", "'")
+        .replace("“", '"')
+        .replace("”", '"')
+    )
+    return re.sub(r"\s+", " ", txt).strip().upper()
+
+
+def _parse_int_stat(val: Any) -> int | None:
+    s = str(val or "").strip()
+    return int(s) if re.fullmatch(r"-?\d+", s) else None
+
+
+def deduplicate_standings(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Fusiona equipos duplicados en la clasificación (p. ej. doble ID en FCTT) y recalcula posiciones."""
+    merged_by_key: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+    merged_any = False
+
+    for idx, r in enumerate(rows):
+        key = normalize_team_key(r.get("team", ""))
+        if not key:
+            continue
+        if key not in merged_by_key:
+            item = dict(r)
+            item["_orig_idx"] = idx
+            merged_by_key[key] = item
+            order.append(key)
+            continue
+
+        merged_any = True
+        existing = merged_by_key[key]
+        for stat_k in ("ej", "eg", "ep", "pf", "pc", "pts"):
+            a = _parse_int_stat(existing.get(stat_k))
+            b = _parse_int_stat(r.get(stat_k))
+            if a is not None and b is not None:
+                existing[stat_k] = str(a + b)
+            elif b is not None:
+                existing[stat_k] = str(b)
+        existing["highlight"] = bool(existing.get("highlight") or r.get("highlight"))
+        # Preferir la variante que conserva caracteres acentuados si difieren solo en tildes
+        cand_name = clean_text(str(r.get("team", "")))
+        if len(cand_name.encode("utf-8")) > len(str(existing.get("team", "")).encode("utf-8")):
+            existing["team"] = cand_name
+
+    if not merged_any:
+        return rows
+
+    merged_list = [merged_by_key[k] for k in order]
+    merged_list.sort(
+        key=lambda r: (
+            -(_parse_int_stat(r.get("pts")) or 0),
+            -((_parse_int_stat(r.get("pf")) or 0) - (_parse_int_stat(r.get("pc")) or 0)),
+            -(_parse_int_stat(r.get("pf")) or 0),
+            r.get("_orig_idx", 0),
+        )
+    )
+    for pos, r in enumerate(merged_list, start=1):
+        r["pos"] = pos
+        r.pop("_orig_idx", None)
+    return merged_list
+
+
 def extract_standings_from_soup(soup: BeautifulSoup, falcons_regex: str) -> list[dict[str, Any]]:
     """Extrae la tabla de clasificación desde RFETM o FCTT."""
     standings: list[dict[str, Any]] = []
@@ -291,7 +360,7 @@ def extract_standings_from_soup(soup: BeautifulSoup, falcons_regex: str) -> list
             )
 
         if len(parsed_rows) >= 4:
-            standings = parsed_rows
+            standings = deduplicate_standings(parsed_rows)
             break
 
     return standings
