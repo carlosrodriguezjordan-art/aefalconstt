@@ -3262,7 +3262,7 @@ function initBalancePage() {
                     <span class="balance-kpi-label">${t('balance_kpi_losses')}</span>
                 </div>
                 ${drawChip}
-                <div class="balance-kpi-card kpi-pct">
+                <div class="balance-kpi-card kpi-pct ${winPct >= 50 ? 'kpi-pct-good' : 'kpi-pct-low'}">
                     <span class="balance-kpi-val">${winPct}%</span>
                     <span class="balance-kpi-label">${t('balance_kpi_eff')}</span>
                 </div>
