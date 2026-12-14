@@ -69,7 +69,7 @@ El portal dedicado [noticias.html](noticias.html) publica y filtra las crónicas
 - `noticias.html`, `css/styles.css`, `js/app.js`: portal estático con buscador en tiempo real, filtros por categoría (`Torneos FCTT`, `Ligas y Equipos`, `Deporte Adaptado`, `Club y Cantera`), paginación y modal con galería.
 - `data/noticias.json`: base de datos JSON con metadatos (`ultima_actualizacion`, `total_noticias`) y el historial de artículos.
 - `scripts/actualizar_noticias.py` y `scripts/fuentes.json`: motor en Python que consulta RSS y webs federativas/locales (`fctt.cat`, `rfetm.es`, medios de Sabadell), filtra menciones al club, evita duplicados y redacta crónicas.
-- `requirements.txt`: dependencias de Python (`requests`, `beautifulsoup4`, `feedparser`, `google-genai`, `pytz`).
+- `scripts/requirements.txt`: dependencias de Python (`requests`, `beautifulsoup4`, `feedparser`, `google-genai`, `pytz`).
 - `.github/workflows/publicar-noticias.yml`: flujo diario programado a las **13:30 hora peninsular española** (`Europe/Madrid`, cubriendo horario de verano e invierno con `cron: '30 11 * * *'` y `cron: '30 12 * * *'`).
 
 ### Despliegue en GitHub Pages y configuración de secretos
