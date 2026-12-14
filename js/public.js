@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const hash = window.location.hash.replace('#', '');
         if (hash && typeof showLeagueFromSelect === 'function') {
             const selector = document.getElementById('team-select');
-            if (selector && document.getElementById('league-' + hash)) {
+            if (selector && (hash === 'resumen' || document.getElementById('league-' + hash))) {
                 selector.value = hash;
                 showLeagueFromSelect(hash);
             }
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const hash = window.location.hash.replace('#', '');
             if (hash && typeof showLeagueFromSelect === 'function') {
                 const selector = document.getElementById('team-select');
-                if (selector && document.getElementById('league-' + hash)) {
+                if (selector && (hash === 'resumen' || document.getElementById('league-' + hash))) {
                     selector.value = hash;
                     showLeagueFromSelect(hash);
                 }
@@ -646,7 +646,37 @@ const translations = {
         'ppxtt_col_venue': 'Seu',
         'ppxtt_col_places': 'Places',
         'ppxtt_no_upcoming': 'No hi ha tornejos pròxims programats.',
-        'ppxtt_solidari_tag': 'Solidari'
+        'ppxtt_solidari_tag': 'Solidari',
+        'btn_standings_summary': 'Resum de Classificacions',
+        'btn_team_detail': 'Detall per Equip',
+        'summary_select_option': '📊 Resum de Classificacions (14 Equips)',
+        'summary_kicker': 'Vista Comparativa Global · Temporada 2026-2027',
+        'summary_title': 'Resum de <span class="text-primary">Classificacions</span>',
+        'summary_subtitle': 'Posició actual dels 14 equips de l’AE Falcons Sabadell, balanç de victòries i ratxa dels últims 5 partits.',
+        'summary_kpi_teams': 'Equips',
+        'summary_kpi_top': 'Líder / Ascens (Top 2)',
+        'summary_kpi_balance': 'Balanç Global',
+        'summary_kpi_winpct': 'Efectivitat del Club',
+        'summary_col_team': 'Equip / Categoria',
+        'summary_col_pos': 'Posició',
+        'summary_col_pj': 'PJ',
+        'summary_col_w': 'G',
+        'summary_col_d': 'E',
+        'summary_col_l': 'P',
+        'summary_col_pts': 'Pts',
+        'summary_col_last5': 'Últims 5',
+        'summary_col_action': 'Detall',
+        'summary_view_team': 'Veure equip',
+        'summary_zone_leader': '🏆 Líder · Ascens',
+        'summary_zone_promo': '⬆️ Ascens / Play-Off',
+        'summary_zone_relegation': '⬇️ Zona descens',
+        'summary_form_w': 'G',
+        'summary_form_l': 'P',
+        'summary_form_d': 'E',
+        'summary_form_dir': 'Més antic → Últim',
+        'summary_no_matches': 'Sense partits disputats',
+        'summary_teams_count': 'equips',
+        'summary_j_prefix': 'J'
     },
     'es': {
         'nav_home': 'Inicio',
@@ -1186,7 +1216,37 @@ const translations = {
         'ppxtt_col_venue': 'Sede',
         'ppxtt_col_places': 'Plazas',
         'ppxtt_no_upcoming': 'No hay torneos próximos programados.',
-        'ppxtt_solidari_tag': 'Solidario'
+        'ppxtt_solidari_tag': 'Solidario',
+        'btn_standings_summary': 'Resumen de Clasificaciones',
+        'btn_team_detail': 'Detalle por Equipo',
+        'summary_select_option': '📊 Resumen de Clasificaciones (14 Equipos)',
+        'summary_kicker': 'Vista Comparativa Global · Temporada 2026-2027',
+        'summary_title': 'Resumen de <span class="text-primary">Clasificaciones</span>',
+        'summary_subtitle': 'Posición actual de los 14 equipos del AE Falcons Sabadell, balance de victorias y racha de los últimos 5 partidos.',
+        'summary_kpi_teams': 'Equipos',
+        'summary_kpi_top': 'Cabeza / Ascenso (Top 2)',
+        'summary_kpi_balance': 'Balance Global',
+        'summary_kpi_winpct': 'Efectividad del Club',
+        'summary_col_team': 'Equipo / Categoría',
+        'summary_col_pos': 'Posición',
+        'summary_col_pj': 'PJ',
+        'summary_col_w': 'V',
+        'summary_col_d': 'E',
+        'summary_col_l': 'D',
+        'summary_col_pts': 'Pts',
+        'summary_col_last5': 'Últimos 5',
+        'summary_col_action': 'Detalle',
+        'summary_view_team': 'Ver equipo',
+        'summary_zone_leader': '🏆 Líder · Ascenso',
+        'summary_zone_promo': '⬆️ Ascenso / Play-Off',
+        'summary_zone_relegation': '⬇️ Zona descenso',
+        'summary_form_w': 'V',
+        'summary_form_l': 'D',
+        'summary_form_d': 'E',
+        'summary_form_dir': 'Más antiguo → Último',
+        'summary_no_matches': 'Sin partidos disputados',
+        'summary_teams_count': 'equipos',
+        'summary_j_prefix': 'J'
     },
     'en': {
         'nav_home': 'Home',
@@ -1726,7 +1786,37 @@ const translations = {
         'ppxtt_col_venue': 'Venue',
         'ppxtt_col_places': 'Spots',
         'ppxtt_no_upcoming': 'No upcoming tournaments scheduled.',
-        'ppxtt_solidari_tag': 'Charity'
+        'ppxtt_solidari_tag': 'Charity',
+        'btn_standings_summary': 'Standings Summary',
+        'btn_team_detail': 'Team Details',
+        'summary_select_option': '📊 Standings Summary (14 Teams)',
+        'summary_kicker': 'Club-Wide Overview · 2026-2027 Season',
+        'summary_title': 'Standings <span class="text-primary">Summary</span>',
+        'summary_subtitle': 'Current standings for all 14 AE Falcons Sabadell teams, win-loss balance, and last 5 matches form.',
+        'summary_kpi_teams': 'Teams',
+        'summary_kpi_top': 'Top 2 / Promotion',
+        'summary_kpi_balance': 'Overall Record',
+        'summary_kpi_winpct': 'Club Win Rate',
+        'summary_col_team': 'Team / Category',
+        'summary_col_pos': 'Position',
+        'summary_col_pj': 'MP',
+        'summary_col_w': 'W',
+        'summary_col_d': 'T',
+        'summary_col_l': 'L',
+        'summary_col_pts': 'Pts',
+        'summary_col_last5': 'Last 5',
+        'summary_col_action': 'Detail',
+        'summary_view_team': 'View team',
+        'summary_zone_leader': '🏆 Leader · Promotion',
+        'summary_zone_promo': '⬆️ Promotion / Play-Off',
+        'summary_zone_relegation': '⬇️ Relegation zone',
+        'summary_form_w': 'W',
+        'summary_form_l': 'L',
+        'summary_form_d': 'T',
+        'summary_form_dir': 'Oldest → Latest',
+        'summary_no_matches': 'No matches played',
+        'summary_teams_count': 'teams',
+        'summary_j_prefix': 'MD'
     }
 };
 
@@ -1969,6 +2059,7 @@ function applyLanguage(lang, refreshDynamic = true) {
         if (document.querySelector('.squad-container')) renderSquads();
         if (document.getElementById('next-jornada-container')) renderNextJornadaPublic();
         if (document.getElementById('team-select')) translateTeamsPage(lang);
+        if (typeof window.__refreshStandingsSummary === 'function') window.__refreshStandingsSummary(lang);
         if (typeof window.__refreshPlayerStats === 'function') window.__refreshPlayerStats(lang);
         if (typeof window.__refreshBalancePage === 'function') window.__refreshBalancePage(lang);
         const actaOverlay = document.getElementById('acta-modal-overlay');
@@ -3889,6 +3980,442 @@ function initBalancePage() {
     renderJornada(latestPlayed);
 }
 
+// ==========================================
+// RESUMEN DE CLASIFICACIONES (teams.html)
+// ==========================================
+const STANDINGS_SUMMARY_GROUPS = [
+    {
+        titleKey: 'cat_national',
+        teams: [
+            'Primera Nacional Masculina',
+            'Tercera Nacional Masculina',
+            'División de Honor Femenina',
+            'Primera Nacional Femenina'
+        ]
+    },
+    {
+        titleKey: 'cat_provincial',
+        teams: [
+            'Preferente',
+            '2ª A "A"',
+            '2ª A "B"',
+            '2ª B',
+            '3ª A "A"',
+            '3ª A "B"',
+            'Primera Comarcal',
+            'Segunda Comarcal'
+        ]
+    },
+    {
+        titleKey: 'cat_veterans',
+        teams: [
+            '3ª B de Veteranos',
+            '4ª C de Veteranos'
+        ]
+    }
+];
+
+function formatOrdinal(pos, lang) {
+    const n = Number(pos);
+    if (!Number.isFinite(n) || n <= 0) return '—';
+    const l = lang || getCurrentLang();
+    if (l === 'ca') {
+        if (n === 1) return '1r';
+        if (n === 2) return '2n';
+        if (n === 3) return '3r';
+        if (n === 4) return '4t';
+        return `${n}è`;
+    }
+    if (l === 'en') {
+        const mod100 = n % 100;
+        if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+        const mod10 = n % 10;
+        if (mod10 === 1) return `${n}st`;
+        if (mod10 === 2) return `${n}nd`;
+        if (mod10 === 3) return `${n}rd`;
+        return `${n}th`;
+    }
+    return `${n}º`;
+}
+
+function parseTimeToMinutes(timeStr) {
+    const m = String(timeStr || '').trim().match(/^(\d{1,2}):(\d{2})/);
+    if (!m) return 0;
+    return (parseInt(m[1], 10) * 60) + parseInt(m[2], 10);
+}
+
+function matchesFalconsRowForTeam(rawCellText, teamName) {
+    const normCell = normalizeTeamKey(rawCellText);
+    if (!normCell.includes('FALCONS')) return false;
+
+    const suffixMatch = String(teamName || '').match(/"([AB])"\s*$/i);
+    if (!suffixMatch) return true;
+
+    const targetLetter = suffixMatch[1].toUpperCase();
+    const otherLetter = targetLetter === 'A' ? 'B' : 'A';
+    const hasTarget = new RegExp(`['"]${targetLetter}['"]\\s*$|\\b${targetLetter}\\b\\s*$`).test(normCell);
+    const hasOther = new RegExp(`['"]${otherLetter}['"]\\s*$|\\b${otherLetter}\\b\\s*$`).test(normCell);
+    if (hasTarget) return true;
+    if (hasOther) return false;
+    return false;
+}
+
+function extractTeamStandingStats(teamName, calendar) {
+    const rankingsMeta = (typeof mockData !== 'undefined' && mockData.rankings && mockData.rankings.meta)
+        ? mockData.rankings.meta
+        : {};
+    const meta = rankingsMeta[teamName] || null;
+    const leagueId = TEAM_LEAGUE_ID_MAP[teamName] || '';
+    const leagueEl = leagueId ? document.getElementById(leagueId) : null;
+
+    let totalTeams = 0;
+    let domRowStats = null;
+    let domGroupLabel = '';
+
+    if (leagueEl) {
+        const h2Span = leagueEl.querySelector('h2 span.text-primary');
+        if (h2Span) {
+            const rawSpan = h2Span.dataset.origText || h2Span.textContent || '';
+            const gm = rawSpan.match(/(?:Grupo|Grup|Group)\s+([^)]+)/i);
+            if (gm) domGroupLabel = gm[1].trim();
+        }
+
+        const rows = Array.from(leagueEl.querySelectorAll('.standings-table tbody tr'));
+        totalTeams = rows.length;
+
+        const targetRow = rows.find(r => r.classList.contains('highlight')) || rows.find(r => {
+            const tds = r.querySelectorAll('td');
+            return tds.length >= 2 && matchesFalconsRowForTeam(tds[1].textContent, teamName);
+        });
+
+        if (targetRow) {
+            const tds = targetRow.querySelectorAll('td');
+            if (tds.length >= 8) {
+                const parseCol = (idx) => {
+                    const v = parseInt(tds[idx].textContent.trim(), 10);
+                    return Number.isNaN(v) ? null : v;
+                };
+                domRowStats = {
+                    pos: parseCol(0),
+                    ej: parseCol(2),
+                    eg: parseCol(3),
+                    ep: parseCol(4),
+                    pf: parseCol(5),
+                    pc: parseCol(6),
+                    pts: parseCol(7)
+                };
+            }
+        }
+    }
+
+    const teamFinished = calendar.filter(m => m && m.team === teamName && parseBalanceResult(m.result).played);
+    let calcWins = 0;
+    let calcLosses = 0;
+    let calcDraws = 0;
+    teamFinished.forEach(m => {
+        const res = parseBalanceResult(m.result);
+        if (res.outcome === 'win') calcWins += 1;
+        else if (res.outcome === 'loss') calcLosses += 1;
+        else if (res.outcome === 'draw') calcDraws += 1;
+    });
+
+    const pickNum = (metaVal, domVal, fallbackVal) => {
+        if (typeof metaVal === 'number' && !Number.isNaN(metaVal)) return metaVal;
+        if (domVal !== null && domVal !== undefined && !Number.isNaN(domVal)) return domVal;
+        return fallbackVal;
+    };
+
+    const pos = pickNum(meta ? meta.pos : null, domRowStats ? domRowStats.pos : null, null);
+    const ej = pickNum(meta ? meta.ej : null, domRowStats ? domRowStats.ej : null, teamFinished.length);
+    const eg = pickNum(meta ? meta.eg : null, domRowStats ? domRowStats.eg : null, calcWins);
+    const ep = pickNum(meta ? meta.ep : null, domRowStats ? domRowStats.ep : null, calcLosses);
+    const draws = Math.max(calcDraws, (ej !== null && eg !== null && ep !== null) ? Math.max(0, ej - eg - ep) : 0);
+    const pts = pickNum(meta ? meta.pts : null, domRowStats ? domRowStats.pts : null, (eg * 2) + draws);
+
+    let groupNum = domGroupLabel;
+    if (!groupNum && meta && meta.category) {
+        const gm = String(meta.category).match(/(?:Grupo|Grup|Group)\s+(.+)$/i);
+        if (gm) groupNum = gm[1].trim();
+    }
+
+    return {
+        teamName,
+        shortId: leagueId.replace(/^league-/, ''),
+        groupNum,
+        pos,
+        totalTeams,
+        ej,
+        eg,
+        ep,
+        draws,
+        pts
+    };
+}
+
+function getTeamLastFiveMatches(teamName, calendar) {
+    return calendar
+        .filter(m => m && m.team === teamName && parseBalanceResult(m.result).played)
+        .sort((a, b) => {
+            const ma = parseBalanceIsoMs(a.date);
+            const mb = parseBalanceIsoMs(b.date);
+            if (ma !== null && mb !== null && ma !== mb) return ma - mb;
+            if (ma !== null && mb === null) return -1;
+            if (ma === null && mb !== null) return 1;
+            const ta = parseTimeToMinutes(a.time);
+            const tb = parseTimeToMinutes(b.time);
+            if (ta !== tb) return ta - tb;
+            const ja = parseBalanceJornadaNum(a.jornada);
+            const jb = parseBalanceJornadaNum(b.jornada);
+            if (ja !== jb) return ja - jb;
+            return (Number(a.id) || 0) - (Number(b.id) || 0);
+        })
+        .slice(-5)
+        .map(m => {
+            const parsed = parseBalanceResult(m.result);
+            return {
+                outcome: parsed.outcome,
+                result: String(m.result || parsed.text).trim(),
+                opponent: String(m.opponent || '').trim(),
+                jornadaNum: parseBalanceJornadaNum(m.jornada),
+                date: m.date || '',
+                location: m.location || ''
+            };
+        });
+}
+
+function hideSummaryFormTooltip() {
+    const tip = document.getElementById('summary-tooltip-popover');
+    if (tip) tip.classList.remove('open');
+}
+
+function showSummaryFormTooltip(anchorEl, text) {
+    let tip = document.getElementById('summary-tooltip-popover');
+    if (!tip) {
+        tip = document.createElement('div');
+        tip.id = 'summary-tooltip-popover';
+        tip.className = 'summary-tooltip-popover';
+        tip.setAttribute('role', 'tooltip');
+        document.body.appendChild(tip);
+    }
+
+    if (tip.classList.contains('open') && tip._anchor === anchorEl) {
+        hideSummaryFormTooltip();
+        return;
+    }
+
+    tip._anchor = anchorEl;
+    tip.textContent = text;
+    tip.classList.add('open');
+
+    const rect = anchorEl.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+    const margin = 10;
+    let left = rect.left + (rect.width / 2) - (tipRect.width / 2);
+    left = Math.max(margin, Math.min(left, window.innerWidth - tipRect.width - margin));
+    let top = rect.top - tipRect.height - 8;
+    if (top < margin) {
+        top = rect.bottom + 8;
+    }
+    tip.style.left = `${Math.round(left)}px`;
+    tip.style.top = `${Math.round(top)}px`;
+}
+
+if (!window.__summaryTooltipBound) {
+    window.__summaryTooltipBound = true;
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.summary-form-dot')) {
+            hideSummaryFormTooltip();
+        }
+    });
+    window.addEventListener('scroll', hideSummaryFormTooltip, { passive: true });
+    window.addEventListener('resize', hideSummaryFormTooltip, { passive: true });
+}
+
+function renderStandingsSummary(langOverride) {
+    const container = document.getElementById('standings-summary-view');
+    if (!container) return;
+
+    const lang = langOverride || getCurrentLang();
+    const calendar = (typeof mockData !== 'undefined' && Array.isArray(mockData.calendar))
+        ? mockData.calendar
+        : (typeof defaultCalendar !== 'undefined' && Array.isArray(defaultCalendar) ? defaultCalendar : []);
+
+    const allStats = [];
+    const statsByGroup = STANDINGS_SUMMARY_GROUPS.map(group => {
+        const items = group.teams.map(teamName => {
+            const stats = extractTeamStandingStats(teamName, calendar);
+            const lastFive = getTeamLastFiveMatches(teamName, calendar);
+            const row = { ...stats, lastFive };
+            allStats.push(row);
+            return row;
+        });
+        return {
+            titleKey: group.titleKey,
+            items
+        };
+    });
+
+    const anyDraws = allStats.some(s => s.draws > 0);
+    const totalTeamsCount = allStats.length;
+    const top2Count = allStats.filter(s => typeof s.pos === 'number' && s.pos >= 1 && s.pos <= 2).length;
+    const totalWins = allStats.reduce((acc, s) => acc + (s.eg || 0), 0);
+    const totalLosses = allStats.reduce((acc, s) => acc + (s.ep || 0), 0);
+    const totalPlayed = allStats.reduce((acc, s) => acc + (s.ej || 0), 0);
+    const winPct = totalPlayed > 0 ? Math.round((totalWins / totalPlayed) * 100) : 0;
+
+    const wShort = t('summary_form_w', lang);
+    const lShort = t('summary_form_l', lang);
+    const dShort = t('summary_form_d', lang);
+    const jPrefix = t('summary_j_prefix', lang);
+
+    const groupsHtml = statsByGroup.map(group => {
+        const rowsHtml = group.items.map(item => {
+            const displayName = translateTeamName(item.teamName, lang);
+            const groupText = item.groupNum ? `${t('group_word', lang)} ${item.groupNum}` : '';
+            const posOrd = formatOrdinal(item.pos, lang);
+            const totalSuffix = item.totalTeams ? ` <span class="summary-pos-total">/ ${item.totalTeams}</span>` : '';
+
+            let zoneBadgeHtml = '';
+            if (item.pos === 1) {
+                zoneBadgeHtml = `<span class="summary-zone-badge zone-leader">${escapeActaHtml(t('summary_zone_leader', lang))}</span>`;
+            } else if (item.pos === 2) {
+                zoneBadgeHtml = `<span class="summary-zone-badge zone-promo">${escapeActaHtml(t('summary_zone_promo', lang))}</span>`;
+            } else if (item.pos && item.totalTeams >= 6 && item.pos >= item.totalTeams - 1) {
+                zoneBadgeHtml = `<span class="summary-zone-badge zone-relegation">${escapeActaHtml(t('summary_zone_relegation', lang))}</span>`;
+            }
+
+            let formHtml = '';
+            if (item.lastFive.length === 0) {
+                formHtml = `<span class="summary-no-matches">${escapeActaHtml(t('summary_no_matches', lang))}</span>`;
+            } else {
+                const dots = item.lastFive.map((m, idx) => {
+                    const isLatest = idx === item.lastFive.length - 1;
+                    const letter = m.outcome === 'win' ? wShort : (m.outcome === 'loss' ? lShort : dShort);
+                    const outcomeWord = m.outcome === 'win' ? t('balance_title_win', lang) : (m.outcome === 'loss' ? t('balance_title_loss', lang) : t('balance_title_draw', lang));
+                    const roundPart = m.jornadaNum ? `${jPrefix}${m.jornadaNum}` : '';
+                    const oppPart = m.opponent ? ` vs ${m.opponent}` : '';
+                    const datePart = m.date ? ` · ${formatIsoShortDate(m.date)}` : '';
+                    const tipText = `${roundPart ? roundPart + ': ' : ''}${m.result}${oppPart} (${outcomeWord})${datePart}`;
+                    const arrow = (isLatest && item.lastFive.length > 1)
+                        ? `<span class="summary-form-arrow" aria-hidden="true">→</span>`
+                        : '';
+                    return `${arrow}<button type="button" class="summary-form-dot form-${m.outcome}${isLatest ? ' is-latest' : ''}" title="${escapeActaHtml(tipText)}" aria-label="${escapeActaHtml(tipText)}" data-tooltip="${escapeActaHtml(tipText)}">${escapeActaHtml(letter)}</button>`;
+                }).join('');
+                formHtml = `<div class="summary-form-strip" aria-label="${escapeActaHtml(t('summary_form_dir', lang))}">${dots}</div>`;
+            }
+
+            return `
+                <tr class="summary-team-row">
+                    <td class="summary-cell-team" data-label="${escapeActaHtml(t('summary_col_team', lang))}">
+                        <button type="button" class="summary-team-link" data-league-target="${escapeActaHtml(item.shortId)}">
+                            <span class="summary-team-title">${escapeActaHtml(displayName)}</span>
+                            ${groupText ? `<span class="summary-team-group">${escapeActaHtml(groupText)}</span>` : ''}
+                        </button>
+                    </td>
+                    <td class="summary-cell-pos" data-label="${escapeActaHtml(t('summary_col_pos', lang))}">
+                        <div class="summary-pos-wrap">
+                            <span class="summary-pos-num">${escapeActaHtml(posOrd)}${totalSuffix}</span>
+                            ${zoneBadgeHtml}
+                        </div>
+                    </td>
+                    <td class="summary-cell-num" data-label="${escapeActaHtml(t('summary_col_pj', lang))}">${item.ej}</td>
+                    <td class="summary-cell-num summary-val-win" data-label="${escapeActaHtml(t('summary_col_w', lang))}">${item.eg}</td>
+                    ${anyDraws ? `<td class="summary-cell-num summary-val-draw" data-label="${escapeActaHtml(t('summary_col_d', lang))}">${item.draws}</td>` : ''}
+                    <td class="summary-cell-num summary-val-loss" data-label="${escapeActaHtml(t('summary_col_l', lang))}">${item.ep}</td>
+                    <td class="summary-cell-pts" data-label="${escapeActaHtml(t('summary_col_pts', lang))}"><strong>${item.pts}</strong></td>
+                    <td class="summary-cell-form" data-label="${escapeActaHtml(t('summary_col_last5', lang))} (${escapeActaHtml(t('summary_form_dir', lang))})">
+                        ${formHtml}
+                    </td>
+                    <td class="summary-cell-action">
+                        <button type="button" class="summary-team-btn" data-league-target="${escapeActaHtml(item.shortId)}">
+                            ${escapeActaHtml(t('summary_view_team', lang))} &rarr;
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+
+        return `
+            <div class="summary-category-block">
+                <div class="summary-category-header">
+                    <h3 class="font-heading summary-category-title">${escapeActaHtml(t(group.titleKey, lang))}</h3>
+                    <span class="summary-category-count">${group.items.length} ${escapeActaHtml(t('summary_teams_count', lang))}</span>
+                </div>
+                <div class="summary-table-wrap">
+                    <table class="summary-standings-table">
+                        <thead>
+                            <tr>
+                                <th>${escapeActaHtml(t('summary_col_team', lang))}</th>
+                                <th>${escapeActaHtml(t('summary_col_pos', lang))}</th>
+                                <th style="text-align:center;">${escapeActaHtml(t('summary_col_pj', lang))}</th>
+                                <th style="text-align:center;">${escapeActaHtml(t('summary_col_w', lang))}</th>
+                                ${anyDraws ? `<th style="text-align:center;">${escapeActaHtml(t('summary_col_d', lang))}</th>` : ''}
+                                <th style="text-align:center;">${escapeActaHtml(t('summary_col_l', lang))}</th>
+                                <th style="text-align:center;">${escapeActaHtml(t('summary_col_pts', lang))}</th>
+                                <th>${escapeActaHtml(t('summary_col_last5', lang))} <span class="summary-th-sub">(${escapeActaHtml(t('summary_form_dir', lang))})</span></th>
+                                <th style="text-align:right;">${escapeActaHtml(t('summary_col_action', lang))}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    container.innerHTML = `
+        <div class="summary-header-card">
+            <div class="summary-header-top">
+                <div>
+                    <span class="balance-kicker">${escapeActaHtml(t('summary_kicker', lang))}</span>
+                    <h2 class="font-heading summary-main-title">${t('summary_title', lang)}</h2>
+                    <p class="summary-subtitle">${escapeActaHtml(t('summary_subtitle', lang))}</p>
+                </div>
+            </div>
+            <div class="summary-kpi-grid">
+                <div class="summary-kpi-card">
+                    <span class="summary-kpi-val">${totalTeamsCount}</span>
+                    <span class="summary-kpi-label">${escapeActaHtml(t('summary_kpi_teams', lang))}</span>
+                </div>
+                <div class="summary-kpi-card kpi-top">
+                    <span class="summary-kpi-val">${top2Count}</span>
+                    <span class="summary-kpi-label">${escapeActaHtml(t('summary_kpi_top', lang))}</span>
+                </div>
+                <div class="summary-kpi-card">
+                    <span class="summary-kpi-val"><span style="color:#66bb6a;">${totalWins}${escapeActaHtml(wShort)}</span> - <span style="color:#ef5350;">${totalLosses}${escapeActaHtml(lShort)}</span></span>
+                    <span class="summary-kpi-label">${escapeActaHtml(t('summary_kpi_balance', lang))} (${totalPlayed} ${escapeActaHtml(t('summary_col_pj', lang))})</span>
+                </div>
+                <div class="summary-kpi-card ${winPct >= 50 ? 'kpi-good' : 'kpi-low'}">
+                    <span class="summary-kpi-val">${winPct}%</span>
+                    <span class="summary-kpi-label">${escapeActaHtml(t('summary_kpi_winpct', lang))}</span>
+                </div>
+            </div>
+        </div>
+        ${groupsHtml}
+    `;
+
+    container.querySelectorAll('[data-league-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-league-target');
+            if (targetId && typeof window.showLeagueFromSelect === 'function') {
+                window.showLeagueFromSelect(targetId, true);
+            }
+        });
+    });
+
+    container.querySelectorAll('.summary-form-dot').forEach(dot => {
+        dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const text = dot.getAttribute('data-tooltip');
+            if (text) showSummaryFormTooltip(dot, text);
+        });
+    });
+}
+
+window.__refreshStandingsSummary = renderStandingsSummary;
+
 // Initial calls
 document.addEventListener('DOMContentLoaded', () => {
     initI18n();
@@ -3898,6 +4425,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMatchActas();
     initPlayerStats();
     translateTeamsPage(getCurrentLang());
+    renderStandingsSummary(getCurrentLang());
     initBalancePage();
 });
 

@@ -153,16 +153,40 @@
 
     <section class="section" style="padding-top: 20px;">
         <div class="container">
-            <div class="league-selector-wrapper"
-                style="max-width: 500px; margin: 0 auto 40px; text-align: center; background: rgba(255,255,255,0.03); padding: 30px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            <div class="league-selector-wrapper teams-controls-wrapper">
+                <div class="teams-mode-bar" role="tablist" aria-label="Vista de Equipos">
+                    <button type="button" id="btn-view-summary" class="teams-mode-btn teams-mode-btn-summary"
+                        onclick="showLeagueFromSelect('resumen')" role="tab" aria-selected="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 3v18h18" />
+                            <rect x="7" y="10" width="3" height="7" rx="1" />
+                            <rect x="12" y="6" width="3" height="11" rx="1" />
+                            <rect x="17" y="13" width="3" height="4" rx="1" />
+                        </svg>
+                        <span data-i18n="btn_standings_summary">Resumen de Clasificaciones</span>
+                    </button>
+                    <button type="button" id="btn-view-team" class="teams-mode-btn active"
+                        onclick="showLastSelectedTeam()" role="tab" aria-selected="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                            <line x1="9" y1="4" x2="9" y2="20" />
+                        </svg>
+                        <span data-i18n="btn_team_detail">Detalle por Equipo</span>
+                    </button>
+                </div>
+
                 <label for="team-select" data-i18n="select_team_label"
-                    style="display: block; margin-bottom: 15px; color: var(--color-primary); font-family: var(--font-heading); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px;">Selecciona
+                    style="display: block; margin-bottom: 12px; color: var(--color-primary); font-family: var(--font-heading); font-size: 1.15rem; text-transform: uppercase; letter-spacing: 1px;">Selecciona
                     un Equipo / Categoría</label>
                 <div style="position: relative;">
                     <select id="team-select" onchange="showLeagueFromSelect(this.value)"
-                        style="width: 100%; padding: 15px 20px; background: #1a1a1a; color: white; border: 2px solid #444; border-radius: 10px; font-size: 1.1rem; cursor: pointer; appearance: none; transition: all 0.3s; font-family: var(--font-heading);">
+                        style="width: 100%; padding: 15px 44px 15px 20px; background: #1a1a1a; color: white; border: 2px solid #444; border-radius: 10px; font-size: 1.05rem; cursor: pointer; appearance: none; transition: all 0.3s; font-family: var(--font-heading);">
+                        <option value="resumen" data-i18n="summary_select_option">📊 Resumen de Clasificaciones (14 Equipos)</option>
                         <optgroup label="EQUIPOS NACIONALES · MASCULINOS" data-i18n-label="optgroup_nat_m">
-                            <option value="primn" data-i18n="Primera Nacional Masculina">Primera Nacional Masculina</option>
+                            <option value="primn" selected data-i18n="Primera Nacional Masculina">Primera Nacional Masculina</option>
                             <option value="termn" data-i18n="Tercera Nacional Masculina">Tercera Nacional Masculina</option>
                         </optgroup>
                         <optgroup label="EQUIPOS NACIONALES · FEMENINOS" data-i18n-label="optgroup_nat_f">
@@ -194,27 +218,77 @@
                 </div>
             </div>
             <script>
-                function showLeagueFromSelect(leagueId) {
-                    // Hide all league contents
-                    let contents = document.querySelectorAll('.league-content');
+                window.__lastSelectedTeamId = 'primn';
+
+                function showLastSelectedTeam() {
+                    showLeagueFromSelect(window.__lastSelectedTeamId || 'primn');
+                }
+
+                function showLeagueFromSelect(leagueId, scrollToView = false) {
+                    const selector = document.getElementById('team-select');
+                    const summaryEl = document.getElementById('standings-summary-view');
+                    const btnSummary = document.getElementById('btn-view-summary');
+                    const btnTeam = document.getElementById('btn-view-team');
+                    const contents = document.querySelectorAll('.league-content');
+
                     contents.forEach(content => {
                         content.style.display = 'none';
                         content.style.opacity = '0';
                         content.style.transform = 'translateY(20px)';
                     });
-
-                    // Show selected league with animation
-                    const target = document.getElementById('league-' + leagueId);
-                    if (target) {
-                        target.style.display = 'block';
-                        setTimeout(() => {
-                            target.style.transition = 'all 0.5s ease';
-                            target.style.opacity = '1';
-                            target.style.transform = 'translateY(0)';
-                        }, 10);
+                    if (summaryEl) {
+                        summaryEl.style.display = 'none';
+                        summaryEl.style.opacity = '0';
+                        summaryEl.style.transform = 'translateY(20px)';
                     }
 
-                    // Update URL for sharing if needed
+                    if (leagueId === 'resumen') {
+                        if (selector) selector.value = 'resumen';
+                        if (btnSummary) {
+                            btnSummary.classList.add('active');
+                            btnSummary.setAttribute('aria-selected', 'true');
+                        }
+                        if (btnTeam) {
+                            btnTeam.classList.remove('active');
+                            btnTeam.setAttribute('aria-selected', 'false');
+                        }
+                        if (typeof window.__refreshStandingsSummary === 'function') {
+                            window.__refreshStandingsSummary();
+                        }
+                        if (summaryEl) {
+                            summaryEl.style.display = 'block';
+                            setTimeout(() => {
+                                summaryEl.style.transition = 'all 0.45s ease';
+                                summaryEl.style.opacity = '1';
+                                summaryEl.style.transform = 'translateY(0)';
+                            }, 10);
+                        }
+                    } else {
+                        const target = document.getElementById('league-' + leagueId);
+                        if (target) {
+                            window.__lastSelectedTeamId = leagueId;
+                            if (selector) selector.value = leagueId;
+                            if (btnSummary) {
+                                btnSummary.classList.remove('active');
+                                btnSummary.setAttribute('aria-selected', 'false');
+                            }
+                            if (btnTeam) {
+                                btnTeam.classList.add('active');
+                                btnTeam.setAttribute('aria-selected', 'true');
+                            }
+                            target.style.display = 'block';
+                            setTimeout(() => {
+                                target.style.transition = 'all 0.5s ease';
+                                target.style.opacity = '1';
+                                target.style.transform = 'translateY(0)';
+                            }, 10);
+                            if (scrollToView) {
+                                const controls = document.querySelector('.teams-controls-wrapper');
+                                (controls || target).scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }
+                        }
+                    }
+
                     const url = new URL(window.location);
                     url.searchParams.set('cat', leagueId);
                     window.history.pushState({}, '', url);
@@ -225,16 +299,19 @@
                     const category = urlParams.get('cat') || window.location.hash.replace('#', '');
                     const selector = document.getElementById('team-select');
 
-                    if (category && document.getElementById('league-' + category)) {
-                        selector.value = category;
+                    if (category === 'resumen' || (category && document.getElementById('league-' + category))) {
+                        if (selector) selector.value = category;
+                        showLeagueFromSelect(category);
+                    } else {
+                        showLeagueFromSelect((selector && selector.value) || 'primn');
                     }
-
-                    showLeagueFromSelect(selector.value);
                 }
 
                 document.addEventListener('DOMContentLoaded', checkCategory);
                 window.addEventListener('hashchange', checkCategory);
             </script>
+
+            <div id="standings-summary-view" class="standings-summary-view" style="display: none; margin-top: 30px;"></div>
 
 
             <!-- PRIMERA NACIONAL MASCULINA -->
