@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pr&oacute;xima Jornada - AE Falcons</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header { padding-top: 150px; padding-bottom: 50px; text-align: center; background: linear-gradient(to bottom, #111, var(--color-bg-dark)); }
+        .team-block { background-color: var(--color-bg-card); border-radius: 8px; padding: 25px; margin-bottom: 40px; border: 1px solid #333; border-top: 4px solid var(--color-primary); }
+        .standings-table { width: 100%; border-collapse: collapse; margin-top: 20px; margin-bottom: 20px; font-size: 0.95rem; white-space: nowrap;}
+        .standings-table th, .standings-table td { padding: 10px 15px; text-align: left; border-bottom: 1px solid #333; }
+        .standings-table th { background-color: rgba(211, 47, 47, 0.1); color: var(--color-primary); font-family: var(--font-heading); text-transform: uppercase;}
+        .standings-table tr.highlight { background-color: rgba(255, 255, 255, 0.05); border-left: 4px solid var(--color-primary); }
+        .match-card { padding: 20px; border-radius: 6px; background: rgba(255,255,255,0.02); border: 1px solid #222; position: relative; }
+        .match-card:hover { background: rgba(255,255,255,0.04); border-color: #444; }
+        .badge { padding: 3px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge-jornada { background: var(--color-primary); color: white; }
+        .badge-location { background: rgba(255,255,255,0.1); color: #ccc; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <a href="index.html" class="logo" style="display:flex; align-items:center;">
+            <img src="images/Logo.jpg" alt="AE Falcons">
+            <span style="color:white; margin-left:15px; font-weight:700; font-family:var(--font-heading); font-size:1.4rem;">AE Falcons Sabadell</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-i18n="nav_home">Inicio</a></li>
+            <li><a href="index.html#news" data-i18n="nav_news">Noticias</a></li>
+            <li><a href="activities.html" data-i18n="nav_activities">Actividades</a></li>
+            <li><a href="installations.html" data-i18n="nav_installations">Instalaciones</a></li>
+            <li><a href="info.html" data-i18n="nav_info">Información</a></li>
+            <li><a href="coaches.html" data-i18n="nav_coaches">Staff Técnico</a></li>
+            <li><a href="teams.html" data-i18n="nav_teams">Equipos</a></li>
+            <li><a href="next.html" data-i18n="nav_next">Próxima Jornada</a></li>
+            <li><a href="calendar.html" data-i18n="nav_fctt_calendar">Calendari FCTT</a></li>
+            <li><a href="ppxtt.html" data-i18n="nav_ppxtt">PPXTT</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="lang-switcher">
+                <a href="#" class="lang-icon" data-lang="ca" title="Català">
+                    <svg viewBox="0 0 1350 900" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="1350" height="900" fill="#f1bf00"/>
+                        <rect width="1350" height="100" y="100" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="300" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="500" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="700" fill="#d32f2f"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon active" data-lang="es" title="Español">
+                    <svg viewBox="0 0 750 500" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="750" height="500" fill="#c60b1e"/>
+                        <rect width="750" height="250" y="125" fill="#ffc400"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon" data-lang="en" title="English">
+                    <svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                    </svg>
+                </a>
+            </div>
+            <a href="login.html" class="btn btn-outline" data-i18n="nav_login">Login</a>
+        </div>
+    </nav>
+    <header class="page-header">
+        <div class="container">
+            <h1 class="section-title">Pr&oacute;xima <span class="text-primary">Jornada</span></h1>
+            <p class="text-gray" style="max-width: 600px; margin: -30px auto 0;">Consulta los detalles del pr&oacute;ximo encuentro de todos nuestros equipos.</p>
+        </div>
+    </header>
+    <section class="section">
+        <div class="container">
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"><h2 class="font-heading" style="margin: 0;">FALCONS SABADELL - SMATSA AGORA GRUP <span class="text-primary" style="font-size: 1rem; margin-left:15px; vertical-align: middle;">(División de Honor Femenina - Grup 2)</span></h2></div>
+                <h3 class="font-heading" style="font-size: 1.1rem; margin-bottom: 10px; margin-top:20px; color: var(--color-primary);">Pr&oacute;ximo Partido / Estado</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"><div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;">
+                                <span>Jornada 18 â€¢ 11/04/2026 16:00</span>
+                                <span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Pendiente</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <strong style="color: white; font-size: 0.9rem; line-height: 1.2; padding-right: 10px;">FALCONS SABADELL - C.T.T. MEDITERRANEO</strong>
+                                <span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">-</span>
+                            </div>
+                        </div>
+</div>
+            </div>
+
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"><h2 class="font-heading" style="margin: 0;">FALCONS SABADELL - SMATSA AGORA GRUP <span class="text-primary" style="font-size: 1rem; margin-left:15px; vertical-align: middle;">(Primera División Femenina - Grup 3)</span></h2></div>
+                <h3 class="font-heading" style="font-size: 1.1rem; margin-bottom: 10px; margin-top:20px; color: var(--color-primary);">Pr&oacute;ximo Partido / Estado</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"><div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>ConcentraciÃ³n 6 â€¢ 25/04/2026 11:00</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Local</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">Canaluz Tenis Mesa Arucas</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">-</span></div>
+            </div>
+<div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>ConcentraciÃ³n 6 â€¢ 25/04/2026 12:30</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Local</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">CD PeÃ±a de la Amistad</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">-</span></div>
+            </div>
+<div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>ConcentraciÃ³n 6 â€¢ 25/04/2026 19:00</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Local</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">CTM Tabor AÃ±avingo</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">-</span></div>
+            </div>
+<div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>ConcentraciÃ³n 6 â€¢ 26/04/2026 10:00</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Local</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">CTM TeneguÃ­a</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">-</span></div>
+            </div>
+<div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>ConcentraciÃ³n 6 â€¢ 26/04/2026 12:30</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Local</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">Temespin Los Llanos</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">-</span></div>
+            </div>
+</div>
+            </div>
+
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"><h2 class="font-heading" style="margin: 0;">FALCONS SBD - SMATSA AGORA GRUP <span class="text-primary" style="font-size: 1rem; margin-left:15px; vertical-align: middle;">(Copa Catalana Femenina - 2a Divisió)</span></h2></div>
+                <h3 class="font-heading" style="font-size: 1.1rem; margin-bottom: 10px; margin-top:20px; color: var(--color-primary);">Pr&oacute;ximo Partido / Estado</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"><div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>ConcentraciÃ³n 6 â€¢ 18/04/2026 10:00</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Visitante</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">LluÃ¯sos de GrÃ cia</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">-</span></div>
+            </div>
+<div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>ConcentraciÃ³n 6 â€¢ 18/04/2026 12:00</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Visitante</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">CTT Vilassar B</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">-</span></div>
+            </div>
+<div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>ConcentraciÃ³n 6 â€¢ 18/04/2026 16:00</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Local</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">El Centre-NYX</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">-</span></div>
+            </div>
+</div>
+            </div>
+
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"><h2 class="font-heading" style="margin: 0;">FALCONS SBD - SMATSA AGORA GRUP <span class="text-primary" style="font-size: 1rem; margin-left:15px; vertical-align: middle;">(Tercera Nacional Masculina - Grup 3)</span></h2></div>
+                <h3 class="font-heading" style="font-size: 1.1rem; margin-bottom: 10px; margin-top:20px; color: var(--color-primary);">Pr&oacute;ximo Partido / Estado</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"><div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>Jornada 18 â€¢ 11/04/2026</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Visitante</span></div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">CTT POBLENOU</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">Pendiente</span></div>
+                        </div>
+</div>
+            </div>
+
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"><h2 class="font-heading" style="margin: 0;">FALCONS DE SABADELL A.E. <span class="text-primary" style="font-size: 1rem; margin-left:15px; vertical-align: middle;">(Preferente - Grup 1)</span></h2></div>
+                <h3 class="font-heading" style="font-size: 1.1rem; margin-bottom: 10px; margin-top:20px; color: var(--color-primary);">Pr&oacute;ximo Partido / Estado</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"><div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;">
+                                <span>Jornada 18 â€¢ 11/04/26 16:00</span>
+                                <span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Visitante</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">GIRBAU VIC TT</strong>
+                                <span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">-</span>
+                            </div>
+                        </div>
+</div>
+            </div>
+
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"><h2 class="font-heading" style="margin: 0;">FALCONS DE SABADELL A.E. <span class="text-primary" style="font-size: 1rem; margin-left:15px; vertical-align: middle;">(Segunda B - Grup 2)</span></h2></div>
+                <h3 class="font-heading" style="font-size: 1.1rem; margin-bottom: 10px; margin-top:20px; color: var(--color-primary);">Pr&oacute;ximo Partido / Estado</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"><div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;">
+                                <span>Jornada 18 â€¢ 12/04/26</span>
+                                <span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Visitante</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">TT PRAT LISANT</strong>
+                                <span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">Pendiente</span>
+                            </div>
+                        </div>
+</div>
+            </div>
+
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"><h2 class="font-heading" style="margin: 0;">FALCONS DE SABADELL A.E. <span class="text-primary" style="font-size: 1rem; margin-left:15px; vertical-align: middle;">(Tercera A - Grup 1)</span></h2></div>
+                <h3 class="font-heading" style="font-size: 1.1rem; margin-bottom: 10px; margin-top:20px; color: var(--color-primary);">Pr&oacute;ximo Partido / Estado</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"><div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>Jornada 18 â€¢ 12/04/26</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Visitante</span></div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">CTT SANTA P. FECOSAUTO</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">Pendiente</span></div>
+                        </div>
+</div>
+            </div>
+
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"><h2 class="font-heading" style="margin: 0;">FALCONS DE SABADELL A.E. <span class="text-primary" style="font-size: 1rem; margin-left:15px; vertical-align: middle;">(Tercera B - Grup 1)</span></h2></div>
+                <h3 class="font-heading" style="font-size: 1.1rem; margin-bottom: 10px; margin-top:20px; color: var(--color-primary);">Pr&oacute;ximo Partido / Estado</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"><div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>Jornada 18 â€¢ 12/04/26</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Visitante</span></div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">CTT CASTELLDEFELS</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">Pendiente</span></div>
+                        </div>
+</div>
+            </div>
+
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"><h2 class="font-heading" style="margin: 0;">FALCONS SABADELL A.E. 'A' <span class="text-primary" style="font-size: 1rem; margin-left:15px; vertical-align: middle;">(4a "A" - Grup 6)</span></h2></div>
+                <h3 class="font-heading" style="font-size: 1.1rem; margin-bottom: 10px; margin-top:20px; color: var(--color-primary);">Pr&oacute;ximo Partido / Estado</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"><div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>Jornada 18 â€¢ 11/04/26</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Visitante</span></div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">MOLLET 2002 TT 'B'</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">Pendiente</span></div>
+                        </div>
+</div>
+            </div>
+
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"><h2 class="font-heading" style="margin: 0;">FALCONS SABADELL A.E. 'B' <span class="text-primary" style="font-size: 1rem; margin-left:15px; vertical-align: middle;">(4a "B" - Grup 5)</span></h2></div>
+                <h3 class="font-heading" style="font-size: 1.1rem; margin-bottom: 10px; margin-top:20px; color: var(--color-primary);">Pr&oacute;ximo Partido / Estado</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"><div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;">
+                                <span>Jornada 18 â€¢ 11/04/2026</span>
+                                <span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Visitante</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">MOLLET 2002 TT 'A'</strong>
+                                <span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">Pendiente</span>
+                            </div>
+                        </div>
+</div>
+            </div>
+
+            <div class="team-block">
+                <div style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"><h2 class="font-heading" style="margin: 0;">FALCONS DE SABADELL A.E. <span class="text-primary" style="font-size: 1rem; margin-left:15px; vertical-align: middle;">(Veteranos 4a "B" - Fase 2)</span></h2></div>
+                <h3 class="font-heading" style="font-size: 1.1rem; margin-bottom: 10px; margin-top:20px; color: var(--color-primary);">Pr&oacute;ximo Partido / Estado</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"><div class="card" style="padding: 15px; border-left: 4px solid #555; background: rgba(0,0,0,0.2);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; color: #888;"><span>F2-J9 â€¢ 07/04/26</span><span style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Visitante</span></div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 0.95rem; line-height: 1.2; padding-right: 10px;">CN ST. ANDREU</strong><span style="font-size: 1.2rem; font-weight: bold; color: #999; white-space: nowrap;">-</span></div>
+                        </div>
+</div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <h3 class="font-heading"><span class="text-primary">AE</span> FALCONS DE SABADELL</h3>
+        <p class="text-gray" style="margin-top: 10px; font-size: 0.9rem;">Formando campeones desde la base hasta la &eacute;lite.</p>
+    </footer>
+    <script src="js/public.js"></script>
+    <script src="js/hamburger.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

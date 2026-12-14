@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="nav_coaches">Staff Técnico - AE Falcons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header { padding-top: 150px; padding-bottom: 50px; text-align: center; background: linear-gradient(to bottom, #111, var(--color-bg-dark)); }
+        .coach-card { text-align: center; background-color: var(--color-bg-card); border-radius: 8px; overflow: hidden; padding: 0; }
+        .coach-img { width: 100%; height: 350px; object-fit: cover; }
+        .coach-info { padding: 25px; }
+        .coach-role { color: var(--color-primary); font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; display: block; text-transform: uppercase; }
+        .coach-desc { font-size: 0.95rem; color: var(--color-text-gray); margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <a href="index.html" class="logo" style="display:flex; align-items:center;">
+            <img src="images/Logo.jpg" alt="AE Falcons">
+            <span style="color:white; margin-left:15px; font-weight:700; font-family:var(--font-heading); font-size:1.4rem;">AE Falcons Sabadell</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-i18n="nav_home">Inicio</a></li>
+            <li><a href="noticias.html" data-i18n="nav_news">Noticias</a></li>
+            <li><a href="activities.html" data-i18n="nav_activities">Actividades</a></li>
+            <li><a href="installations.html" data-i18n="nav_installations">Instalaciones</a></li>
+            <li><a href="info.html" data-i18n="nav_info">Información</a></li>
+            <li><a href="coaches.html" data-i18n="nav_coaches">Staff Técnico</a></li>
+            <li><a href="teams.html" data-i18n="nav_teams">Equipos</a></li>
+            <li><a href="next.html" data-i18n="nav_next">Próxima Jornada</a></li>
+            <li><a href="balance.html" data-i18n="nav_balance">Balance Jornada</a></li>
+            <li><a href="calendar.html" data-i18n="nav_fctt_calendar">Calendari FCTT</a></li>
+            <li><a href="ppxtt.html" data-i18n="nav_ppxtt">PPXTT</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="lang-switcher">
+                <a href="#" class="lang-icon" data-lang="ca" title="Català">
+                    <svg viewBox="0 0 1350 900" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="1350" height="900" fill="#f1bf00"/>
+                        <rect width="1350" height="100" y="100" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="300" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="500" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="700" fill="#d32f2f"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon active" data-lang="es" title="Español">
+                    <svg viewBox="0 0 750 500" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="750" height="500" fill="#c60b1e"/>
+                        <rect width="750" height="250" y="125" fill="#ffc400"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon" data-lang="en" title="English">
+                    <svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                    </svg>
+                </a>
+            </div>
+            <a href="login.html" class="btn btn-outline" data-i18n="nav_login">Login</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="section-title" data-i18n="staff_title">Nuestro <span class="text-primary">Staff Técnico</span></h1>
+            <p class="text-gray" style="max-width: 600px; margin: -30px auto 0;" data-i18n="staff_p">Conoce a los profesionales que guían, entrenan y preparan a nuestros jugadores cada día para alcanzar la excelencia.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 20px;">
+        <div class="container">
+            <div class="grid">
+                <div class="card coach-card">
+                    <img src="images/Carlos Rodriguez.jpg" alt="Carlos Rodriguez" class="coach-img">
+                    <div class="coach-info">
+                        <span class="coach-role" data-i18n="role_director">Director Técnico</span>
+                        <h3>Carlos Rodriguez</h3>
+                        <p class="coach-desc" data-i18n="desc_carlos">Jugador de Primera división nacional masculina y director técnico del club.</p>
+                    </div>
+                </div>
+                <div class="card coach-card">
+                    <img src="images/Rafael Ramirez.jpg" alt="Rafael Ramirez" class="coach-img">
+                    <div class="coach-info">
+                        <span class="coach-role" data-i18n="role_head">Entrenador Principal</span>
+                        <h3>Rafael Ramirez</h3>
+                        <p class="coach-desc" data-i18n="desc_rafael">Experiencia internacional y numerosas medallas en Campeonatos de España.</p>
+                    </div>
+                </div>
+                <div class="card coach-card">
+                    <img src="images/Nuria Macià.jpg" alt="Núria Macià" class="coach-img">
+                    <div class="coach-info">
+                        <span class="coach-role" data-i18n="role_sparring_only">Sparring</span>
+                        <h3>Núria Macià</h3>
+                        <p class="coach-desc" data-i18n="desc_nuria">Experiencia en ligas nacionales y medallas en Campeonatos de Cataluña.</p>
+                    </div>
+                </div>
+                <div class="card coach-card">
+                    <img src="images/Josep Olivares.jpg" alt="Josep Olivares" class="coach-img">
+                    <div class="coach-info">
+                        <span class="coach-role" data-i18n="role_sparring">Cantera / Sparring</span>
+                        <h3>Josep Olivares</h3>
+                        <p class="coach-desc" data-i18n="desc_josep">Jugador formado en la cantera que actúa como sparring para la mejora del equipo.</p>
+                    </div>
+                </div>
+                <div class="card coach-card">
+                    <img src="images/Marti buisan.jpg" alt="Marti Buisan" class="coach-img">
+                    <div class="coach-info">
+                        <span class="coach-role" data-i18n="role_sparring">Cantera / Sparring</span>
+                        <h3>Marti Buisan</h3>
+                        <p class="coach-desc" data-i18n="desc_marti">Jugador de la cantera y sparring habitual en la preparación de competiciones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3 class="font-heading" style="display:flex; align-items:center; justify-content:center;"><img src="images/Logo.jpg" alt="AE Falcons" style="height:120px; width:auto; mix-blend-mode: screen; filter: brightness(1.1);"></h3>
+        <p class="text-gray" style="margin-top: 10px;" data-i18n="footer_rights">© 2026 Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/public.js"></script>
+</body>
+</html>
+
+
+
+

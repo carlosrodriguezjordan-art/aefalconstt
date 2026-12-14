@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Migrador a Firebase - Equipos y Clasificaciones</title>
+    <style>
+        body { background: #111; color: white; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: sans-serif; }
+        .card { background: #222; padding: 40px; border-radius: 12px; border: 2px solid #d32f2f; text-align: center; max-width: 600px; width: 100%; }
+        .status { margin: 20px 0; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 6px; font-family: monospace; font-size: 0.9rem; text-align: left; height: 300px; overflow-y: auto; }
+        button { width: 100%; padding: 15px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; background: #d32f2f; color: white; border: none; border-radius: 6px; }
+        button:hover { background: #b71c1c; }
+        button:disabled { background: #555; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Migración de Equipos y Partidos</h2>
+        <p>Este proceso extraerá las clasificaciones y partidos del archivo local <b>teams.html</b> y los subirá a Firebase en las colecciones <code>teams</code>, <code>standings</code> y <code>schedule</code>.</p>
+        
+        <div id="fallback" style="display: none; margin-bottom: 15px; text-align: left; background: #333; padding: 15px; border-radius: 6px;">
+            <p style="font-size: 0.9rem; color: #ffeb3b; margin-top: 0;">Por seguridad del navegador, selecciona tu archivo <b>teams.html</b> manualmente haciendo clic abajo:</p>
+            <input type="file" id="fileInput" accept=".html" style="width: 100%; color: white; margin-top: 10px; cursor: pointer;">
+        </div>
+
+        <div class="status" id="status">Esperando inicio...</div>
+        
+        <button id="startBtn" onclick="startMigration()">Empezar Migración</button>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+
+    <script>
+        const statusDiv = document.getElementById('status');
+        const startBtn = document.getElementById('startBtn');
+        
+        function log(msg) {
+            statusDiv.innerHTML += `<div>> ${msg}</div>`;
+            statusDiv.scrollTop = statusDiv.scrollHeight;
+        }
+
+        function slugify(text) {
+            return text.normalize('NFD').replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .replace(/\s+/g, '-')
+                .replace(/[^\w\-]+/g, '')
+                .replace(/\-\-+/g, '-')
+                .replace(/^-+/, '')
+                .replace(/-+$/, '');
+        }
+
+        async function startMigration() {
+            if (!window.db) return alert("Error: Firebase no inicializado");
+            
+            startBtn.disabled = true;
+            log("Iniciando migración...");
+
+            try {
+                log("Autenticando en Firebase...");
+                await window.auth.signInAnonymously();
+                log("Autenticación completada.");
+
+                log("Obteniendo teams.html...");
+                let htmlText = "";
+                
+                try {
+                    const response = await fetch('teams.html?t=' + new Date().getTime());
+                    if (!response.ok) throw new Error("Status " + response.status);
+                    htmlText = await response.text();
+                } catch (err) {
+                    const fallbackDiv = document.getElementById('fallback');
+                    const fileInput = document.getElementById('fileInput');
+                    
+                    if (fallbackDiv.style.display === 'none' || !fileInput.files.length) {
+                        fallbackDiv.style.display = 'block';
+                        log("Por favor, haz clic en 'Elegir archivo', selecciona teams.html y dale a Empezar de nuevo.");
+                        return; // Stop execution, wait for user
+                    } else {
+                        const file = fileInput.files[0];
+                        htmlText = await new Promise((resolve, reject) => {
+                            const reader = new FileReader();
+                            reader.onload = e => resolve(e.target.result);
+                            reader.onerror = e => reject(new Error("No se pudo leer el archivo"));
+                            reader.readAsText(file);
+                        });
+                        log("Archivo HTML leído correctamente.");
+                    }
+                }
+                
+                log("Parseando HTML...");
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlText, 'text/html');
+                
+                const leagueDivs = doc.querySelectorAll('.league-content');
+                log(`Encontradas ${leagueDivs.length} ligas.`);
+
+                const allTeams = {};
+                const allStandings = [];
+                const allMatches = [];
+
+                for (const leagueDiv of leagueDivs) {
+                    const leagueId = leagueDiv.id.replace('league-', '');
+                    const h2 = leagueDiv.querySelector('h2');
+                    let leagueName = leagueId;
+                    if (h2) {
+                        const match = h2.textContent.match(/\((.*?)\)/);
+                        if (match) leagueName = match[1].trim();
+                    }
+
+                    log(`--- Procesando Liga: ${leagueName} ---`);
+
+                    // Identificar al equipo de Falcons
+                    let falconsTeamName = "FALCONS DE SABADELL A.E.";
+                    const highlightRow = leagueDiv.querySelector('.standings-table tr.highlight');
+                    if (highlightRow) {
+                        const td2 = highlightRow.querySelector('td:nth-child(2)');
+                        if (td2) falconsTeamName = td2.textContent.trim();
+                    } else {
+                        // Respaldo por si no tiene la clase highlight
+                        const allRows = leagueDiv.querySelectorAll('.standings-table tbody tr');
+                        for (const tr of allRows) {
+                            const tds = tr.querySelectorAll('td');
+                            if (tds.length >= 2) {
+                                const tName = tds[1].textContent.trim();
+                                if (tName.toUpperCase().includes('FALCONS')) {
+                                    falconsTeamName = tName;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    // 1. Extraer Clasificaciones (Standings)
+                    const rows = leagueDiv.querySelectorAll('.standings-table tbody tr');
+                    const standingsData = [];
+                    for (const tr of rows) {
+                        const tds = tr.querySelectorAll('td');
+                        if (tds.length < 8) continue;
+
+                        const teamName = tds[1].textContent.trim();
+                        const sData = {
+                            position: parseInt(tds[0].textContent.trim()) || 0,
+                            teamName: teamName,
+                            played: parseInt(tds[2].textContent.trim()) || 0,
+                            won: parseInt(tds[3].textContent.trim()) || 0,
+                            lost: parseInt(tds[4].textContent.trim()) || 0,
+                            pf: parseInt(tds[5].textContent.trim()) || 0,
+                            pc: parseInt(tds[6].textContent.trim()) || 0,
+                            points: parseInt(tds[7].textContent.trim()) || 0,
+                            isFalcons: tr.classList.contains('highlight') || teamName.toUpperCase().includes('FALCONS')
+                        };
+                        standingsData.push(sData);
+
+                        // Registrar el equipo en allTeams
+                        const tSlug = slugify(teamName);
+                        if (!allTeams[tSlug]) {
+                            allTeams[tSlug] = {
+                                id: tSlug,
+                                name: teamName,
+                                isFalcons: sData.isFalcons,
+                                categories: []
+                            };
+                        }
+                        if (!allTeams[tSlug].categories.includes(leagueName)) {
+                            allTeams[tSlug].categories.push(leagueName);
+                        }
+                    }
+
+                    allStandings.push({
+                        id: leagueId,
+                        leagueName: leagueName,
+                        teams: standingsData,
+                        lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+
+                    // 2. Extraer Partidos (Schedule)
+                    const matchCards = leagueDiv.querySelectorAll('.matches-section .card');
+                    let i = 0;
+                    for (const card of matchCards) {
+                        i++;
+                        const topRow = card.children[0];
+                        const bottomRow = card.children[1];
+                        if (!topRow || !bottomRow) continue;
+
+                        const topSpans = topRow.querySelectorAll('span');
+                        const dateText = topSpans[0] ? topSpans[0].textContent.trim() : "";
+                        const condition = topSpans[1] ? topSpans[1].textContent.trim().toLowerCase() : "";
+
+                        let jornada = "Desconocida";
+                        let date = "";
+                        if (dateText.includes('•') || dateText.includes('·') || dateText.includes('-')) {
+                            // Split using bullet or '·' or just split by symbol
+                            const parts = dateText.split(/•|·|-/);
+                            if (parts.length >= 2) {
+                                jornada = parts[0].trim();
+                                date = parts.slice(1).join('-').trim(); // Join rest in case date has hyphens
+                            }
+                        } else {
+                            date = dateText;
+                        }
+
+                        const rivalNameElement = bottomRow.querySelector('strong');
+                        const scoreElement = bottomRow.querySelector('span');
+                        
+                        const rivalName = rivalNameElement ? rivalNameElement.textContent.trim() : "";
+                        const score = scoreElement ? scoreElement.textContent.trim() : "";
+
+                        let localTeam = "";
+                        let visitorTeam = "";
+
+                        if (condition === "local") {
+                            localTeam = falconsTeamName;
+                            visitorTeam = rivalName;
+                        } else {
+                            localTeam = rivalName;
+                            visitorTeam = falconsTeamName;
+                        }
+
+                        let resultado = "pendiente";
+                        const cardStyle = card.getAttribute('style') || '';
+                        const scoreStyle = scoreElement ? (scoreElement.getAttribute('style') || '') : '';
+                        
+                        const isWin = /#4CAF50/i.test(cardStyle) || /#4CAF50/i.test(scoreStyle);
+                        const isLoss = /#f44336/i.test(cardStyle) || /#f44336/i.test(scoreStyle);
+                        const isDraw = /#f39c12|#ff9800/i.test(cardStyle) || /#f39c12|#ff9800/i.test(scoreStyle);
+
+                        if (isWin) resultado = "victoria";
+                        else if (isLoss) resultado = "derrota";
+                        else if (isDraw) resultado = "empate";
+
+                        const matchId = slugify(`${leagueId}-${jornada}-${i}`);
+                        
+                        allMatches.push({
+                            id: matchId,
+                            leagueId: leagueId,
+                            leagueName: leagueName,
+                            jornada: jornada,
+                            date: date,
+                            localTeam: localTeam,
+                            visitorTeam: visitorTeam,
+                            score: score,
+                            condition: condition, 
+                            rivalName: rivalName,
+                            result: resultado
+                        });
+                    }
+                }
+
+                log("--- Subiendo datos a Firebase ---");
+                
+                // Subir Clasificaciones
+                log(`Subiendo ${allStandings.length} clasificaciones...`);
+                for (const st of allStandings) {
+                    await window.db.collection('standings').doc(st.id).set(st, { merge: true });
+                }
+                
+                // Subir Equipos
+                const teamsList = Object.values(allTeams);
+                log(`Subiendo ${teamsList.length} equipos...`);
+                
+                let tCount = 0;
+                let batch = window.db.batch();
+                for (const t of teamsList) {
+                    const docRef = window.db.collection('teams').doc(t.id);
+                    batch.set(docRef, t, { merge: true });
+                    tCount++;
+                    if (tCount % 50 === 0) {
+                        await batch.commit();
+                        log(`  -> ${tCount} equipos subidos...`);
+                        batch = window.db.batch();
+                    }
+                }
+                if (tCount % 50 !== 0) await batch.commit();
+                log(`  -> ${tCount} equipos subidos en total.`);
+
+                // Subir Partidos
+                log(`Subiendo ${allMatches.length} partidos...`);
+                let mCount = 0;
+                batch = window.db.batch();
+                for (const m of allMatches) {
+                    const docRef = window.db.collection('schedule').doc(m.id);
+                    batch.set(docRef, m, { merge: true });
+                    mCount++;
+                    if (mCount % 50 === 0) {
+                        await batch.commit();
+                        log(`  -> ${mCount} partidos subidos...`);
+                        batch = window.db.batch();
+                    }
+                }
+                if (mCount % 50 !== 0) await batch.commit();
+                log(`  -> ${mCount} partidos subidos en total.`);
+
+                log("--- MIGRACIÓN FINALIZADA CON ÉXITO ---");
+                alert("Extracción y migración completadas con éxito. Revisa la consola o Firestore.");
+
+            } catch (e) {
+                log("ERROR: " + e.message);
+                console.error(e);
+            } finally {
+                startBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

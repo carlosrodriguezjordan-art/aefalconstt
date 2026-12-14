@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Migrador a Firebase - AE Falcons</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background: #111; color: white; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: sans-serif; }
+        .card { background: #222; padding: 40px; border-radius: 12px; border: 2px solid var(--color-primary); text-align: center; max-width: 500px; }
+        .status { margin: 20px 0; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 6px; font-family: monospace; font-size: 0.9rem; text-align: left; max-height: 200px; overflow-y: auto; }
+        button { width: 100%; padding: 15px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Migración a Firebase</h2>
+        <p>Este paso subirá tus usuarios por defecto y datos locales a la nueva base de datos <b>web-ae-falcons</b> para que puedas iniciar sesión en Netlify.</p>
+        
+        <div class="status" id="status">Esperando inicio...</div>
+        
+        <button class="btn btn-primary" onclick="startMigration()">Empezar Migración</button>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/data.js"></script>
+
+    <script>
+        const statusDiv = document.getElementById('status');
+        function log(msg) {
+            statusDiv.innerHTML += `<div>> ${msg}</div>`;
+            statusDiv.scrollTop = statusDiv.scrollHeight;
+        }
+
+        async function startMigration() {
+            if (!window.db) return alert("Error: Firebase no inicializado");
+            
+            log("Iniciando migración...");
+
+            try {
+                // Autenticar para saltar las reglas de seguridad
+                log("Autenticando en Firebase...");
+                await firebase.auth().signInAnonymously();
+                log("Autenticación completada.");
+                // 1. Migrar Usuarios
+                log("Migrando usuarios...");
+                for (const user of mockData.users) {
+                    await window.db.collection("users").doc(String(user.id)).set(user);
+                    log(`Usuario migrado: ${user.username}`);
+                }
+
+                // 2. Migrar Calendario
+                log("Migrando calendario...");
+                for (const match of mockData.calendar) {
+                    await window.db.collection("calendar").doc(String(match.id)).set(match);
+                }
+                log("Calendario completado.");
+
+                // 3. Migrar Noticias
+                log("Migrando noticias...");
+                const news = JSON.parse(localStorage.getItem('clubNews') || '[]');
+                for (const item of news) {
+                    await window.db.collection("news").add(item);
+                }
+                log("Noticias completadas.");
+
+                // 4. Migrar Asistencia
+                log("Migrando asistencia...");
+                const attLogs = JSON.parse(localStorage.getItem('attendanceLogs') || '[]');
+                for (const logItem of attLogs) {
+                    const logId = `${logItem.date}_${logItem.shift}`.replace(/\//g, '-');
+                    await window.db.collection("attendanceLogs").doc(logId).set(logItem);
+                }
+                log("Asistencia completada.");
+
+                log("--- MIGRACIÓN FINALIZADA CON ÉXITO ---");
+                log("Ya puedes iniciar sesión en la web.");
+                alert("Migración completada. Ya puedes probar el login en Netlify.");
+
+            } catch (e) {
+                log("ERROR: " + e.message);
+                console.error(e);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "categorias_validas": [
+    "Torneos FCTT",
+    "Ligas y Equipos",
+    "Deporte Adaptado",
+    "Club y Cantera"
+  ],
+  "palabras_clave_club": [
+    "falcons",
+    "falcons sabadell",
+    "ae falcons",
+    "aina casanovas",
+    "agnès llovet",
+    "agnes llovet",
+    "zoe hernán",
+    "zoe hernan",
+    "arnau prieto",
+    "isaac chavarría",
+    "isaac chavarria",
+    "óscar ramírez",
+    "oscar ramirez",
+    "eric balart",
+    "ona trallero"
+  ],
+  "palabras_clave_contexto": [
+    "tennis taula",
+    "tenis de mesa",
+    "fctt",
+    "rfetm",
+    "classificatori",
+    "lliga",
+    "sabadell"
+  ],
+  "fuentes": [
+    {
+      "nombre": "Federació Catalana de Tennis de Taula (RSS)",
+      "url": "https://fctt.cat/feed/",
+      "tipo": "rss",
+      "requiere_contexto_tt": false
+    },
+    {
+      "nombre": "Federació Catalana de Tennis de Taula (Web)",
+      "url": "https://fctt.cat/noticies/",
+      "tipo": "html",
+      "requiere_contexto_tt": false
+    },
+    {
+      "nombre": "Real Federación Española de Tenis de Mesa",
+      "url": "https://www.rfetm.es/noticias",
+      "tipo": "html",
+      "requiere_contexto_tt": false
+    },
+    {
+      "nombre": "Diari de Sabadell Esports",
+      "url": "https://www.diaridesabadell.com/esports/feed/",
+      "tipo": "rss",
+      "requiere_contexto_tt": true
+    },
+    {
+      "nombre": "iSabadell Esports",
+      "url": "https://www.isabadell.cat/esports/feed/",
+      "tipo": "rss",
+      "requiere_contexto_tt": true
+    }
+  ]
+}

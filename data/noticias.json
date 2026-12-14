@@ -1,0 +1,76 @@
+{
+  "club": "Club Falcons Sabadell AE",
+  "ultima_actualizacion": "2026-12-07T13:30:00+01:00",
+  "total_noticias": 3,
+  "noticias": [
+    {
+      "id": "vilafranca-classificatori-2026-12-06",
+      "fecha": "2026-12-06",
+      "categoria": "Torneos FCTT",
+      "titulo": "Doble podio de Falcons Sabadell en el Torneig Classificatori Català de Vilafranca",
+      "resumen": "Aina Casanovas (plata) y Agnès Llovet (bronce) brillan en Infantil Femenino. Zoe Hernán logra la 5.ª plaza en Cadete Femenino y Arnau Prieto acaba 7.º en Juvenil Masculino en un torneo con tres billetes para el Estatal y un primer reserva.",
+      "contenido": "Durante los días 5 y 6 de diciembre se ha disputado el Torneig Classificatori Català de la Federació Catalana de Tennis de Taula (FCTT) en Vilafranca del Penedès, con una destacada actuación de la expedición del Club Falcons Sabadell AE.\n\nTres palistas del club han sellado su clasificación directa para el Torneo Estatal y el equipo suma además una plaza de primer reserva tras dos intensas jornadas de competición:\n• Aina Casanovas: subcampeona y medalla de plata (2.ª clasificada) en Infantil Femenino.\n• Agnès Llovet: medalla de bronce (3.ª clasificada) en Infantil Femenino.\n• Zoe Hernán: 5.ª clasificada en Cadete Femenino.\n• Arnau Prieto: 7.º clasificado en Juvenil Masculino (primer reserva).\n• Isaac Chavarría: 11.º clasificado en Adaptado de pie.\n• Óscar Ramírez: 12.º clasificado en Infantil Masculino.\n• Eric Balart: alcanzó los dieciseisavos de final (1/16).\n• Ona Trallero: 4.ª clasificada en fase de grupos.\n\nUn balance sobresaliente que confirma la progresión y el trabajo competitivo de la cantera y jugadores del club en las pruebas autonómicas de esta temporada 2026/2027.",
+      "imagen": "images/news/vilafranca-2026-podium.jpg",
+      "imagenes": [
+        "images/news/vilafranca-2026-podium.jpg",
+        "images/news/vilafranca-2026-equip.jpg",
+        "images/news/vilafranca-2026-accio-1.jpg",
+        "images/news/vilafranca-2026-accio-2.jpg",
+        "images/news/vilafranca-2026-jugadors.jpg"
+      ],
+      "etiquetas": [
+        "Aina Casanovas",
+        "Agnès Llovet",
+        "Zoe Hernán",
+        "Arnau Prieto",
+        "Isaac Chavarría",
+        "Óscar Ramírez",
+        "Eric Balart",
+        "Ona Trallero",
+        "Vilafranca",
+        "Estatal"
+      ],
+      "fuente_nombre": "Federació Catalana de Tennis de Taula (FCTT)",
+      "fuente_url": "https://fctt.cat/"
+    },
+    {
+      "id": "calella-adaptat-classificatori-2026-12-05",
+      "fecha": "2026-12-05",
+      "categoria": "Deporte Adaptado",
+      "titulo": "Representación de Falcons Sabadell en Deporte Adaptado en Calella",
+      "resumen": "Isaac Chavarría defendió los colores del Club Falcons Sabadell AE en la sede de Calella del Torneig Classificatori Català 2026/2027 dentro de la modalidad Adaptado de pie.",
+      "contenido": "El Club Falcons Sabadell AE volvió a tener presencia en el tenis de mesa adaptado autonómico con la participación de Isaac Chavarría en la sede de Calella del Torneig Classificatori Català 2026/2027.\n\nCompitiendo en la categoría Adaptado de pie frente a especialistas de toda Cataluña, Chavarría sumó una valiosa experiencia competitiva y cerró el torneo en la 11.ª posición final.\n• Modalidad: Adaptado de pie — Torneig Classificatori Català 2026/2027.\n• Sede: Calella (Barcelona).\n• Representante del club: Isaac Chavarría (11.º clasificado).\n\nDesde el Club Falcons Sabadell AE seguimos impulsando la inclusión y el respaldo a todos nuestros deportistas en las competiciones oficiales de la FCTT.",
+      "imagen": "",
+      "imagenes": [],
+      "etiquetas": [
+        "Isaac Chavarría",
+        "Deporte Adaptado",
+        "Calella",
+        "Classificatori Català"
+      ],
+      "fuente_nombre": "Federació Catalana de Tennis de Taula (FCTT)",
+      "fuente_url": "https://fctt.cat/"
+    },
+    {
+      "id": "arranque-temporada-cantera-2026-2027",
+      "fecha": "2026-09-20",
+      "categoria": "Club y Cantera",
+      "titulo": "Arranque de la temporada 2026/2027 de la cantera y escuelas del Club Falcons Sabadell AE",
+      "resumen": "El club pone en marcha el nuevo curso deportivo en Can Balsach y la Masia de Sant Oleguer con grupos de iniciación, tecnificación y 14 equipos oficiales en competición federada.",
+      "contenido": "El Club Falcons Sabadell AE ha dado el pistoletazo de salida oficial a la temporada 2026/2027 con el inicio de los entrenamientos de sus escuelas deportivas y grupos de base en las instalaciones de Can Balsach y la Masia de Sant Oleguer.\n\nCon un cuerpo técnico encabezado por entrenadores titulados y un proyecto centrado en el crecimiento deportivo y los valores del club, la entidad afronta el curso con una estructura sólida:\n• Escuelas de iniciación y perfeccionamiento para jóvenes palistas de Sabadell y el Vallès Occidental.\n• Grupos de tecnificación orientados a los circuitos Open BCN, Torneos Classificatoris y competiciones estatales.\n• 14 equipos oficiales en activo entre ligas nacionales (RFETM), provinciales, comarcales y de veteranos (FCTT).\n\nLas puertas del club permanecen abiertas durante toda la temporada para nuevos jugadores y familias que quieran probar el tenis de mesa en Sabadell.",
+      "imagen": "images/Foto grupal.jpg",
+      "imagenes": [
+        "images/Foto grupal.jpg"
+      ],
+      "etiquetas": [
+        "Cantera",
+        "Escuelas",
+        "Temporada 2026/2027",
+        "Can Balsach",
+        "Masia Sant Oleguer"
+      ],
+      "fuente_nombre": "Club Falcons Sabadell AE",
+      "fuente_url": "activities.html"
+    }
+  ]
+}

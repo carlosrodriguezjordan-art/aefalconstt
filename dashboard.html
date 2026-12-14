@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AE Falcons</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body { background-color: var(--color-bg-dark); margin: 0; }
+        .dash-container { display: flex; min-height: 100vh; }
+        
+        .sidebar { width: 280px; background-color: var(--color-bg-card); padding: 30px 20px; border-right: 1px solid #222; display: flex; flex-direction: column; flex-shrink: 0;}
+        .sidebar .logo { font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 40px; letter-spacing: 1px; text-align: center; color: white; text-decoration: none; display: block;}
+        .sidebar .logo:hover { opacity: 0.8; }
+        .sidebar-nav { flex-grow: 1; }
+        .sidebar-nav ul { list-style: none; padding: 0; }
+        .sidebar-nav li { margin-bottom: 8px; }
+        .sidebar-nav a { display: block; padding: 12px 20px; color: var(--color-text-gray); border-radius: 6px; transition: all 0.3s; font-weight: 500; text-transform: uppercase; font-size: 0.9rem;}
+        .sidebar-nav a:hover, .sidebar-nav a.active { background-color: rgba(211,47,47, 0.1); color: var(--color-text-white); border-left: 4px solid var(--color-primary); padding-left: 16px; }
+        
+        .user-info { margin-top: auto; padding-top: 20px; border-top: 1px solid #333; }
+        .user-name { font-weight: 600; margin-bottom: 5px; color: white;}
+        .user-role { font-size: 0.8rem; color: var(--color-primary); text-transform: uppercase; font-weight: 600; letter-spacing: 1px;}
+        .logout-btn { margin-top: 15px; cursor: pointer; color: #f44336; font-size: 0.9rem; font-weight: 500; background: none; border: none; padding: 0; display: inline-block;}
+        .logout-btn:hover { text-decoration: underline; }
+
+        
+        /* Tables */
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { padding: 15px; text-align: left; border-bottom: 1px solid #222; }
+        .data-table th { color: var(--color-text-gray); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dash-container { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #333; padding: 20px; }
+            .main-content { padding: 25px; }
+            .sidebar .logo { margin-bottom: 20px; text-align: left;}
+        }
+
+        .lang-icon.active { opacity: 1 !important; border-color: var(--color-primary) !important; transform: scale(1.1); }
+        .lang-icon:hover { opacity: 1 !important; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <div class="dash-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="logo" style="display:flex; align-items:center; padding: 20px 15px; border-bottom: 1px solid #333; margin-bottom:10px;">
+                <img src="images/Logo.jpg" alt="AE Falcons" style="height:100px; width:auto; mix-blend-mode: screen; filter: brightness(1.1);">
+                <span style="color:white; margin-left:10px; font-weight:700; font-family:var(--font-heading); font-size:1.1rem; line-height:1.2;">AE Falcons<br>Sabadell</span>
+            </a>
+            <nav class="sidebar-nav" id="sidebarNav">
+                <!-- Links injected via JS based on role -->
+            </nav>
+            <div class="user-info">
+                <div class="user-name" id="userNameDisplay">Usuario</div>
+                <div class="user-role" id="userRoleDisplay">Rol</div>
+                <button class="logout-btn" onclick="Auth.logout()" data-i18n="nav_logout">Cerrar Sesión</button>
+            </div>
+            
+            <div class="dash-lang-switcher" style="display: flex; gap: 10px; margin-top: 15px; justify-content: center;">
+                <a href="#" class="lang-icon" data-lang="ca" style="width:24px; height:24px; border-radius:50%; overflow:hidden; border:1px solid transparent; opacity:0.5; transition: opacity 0.3s;" title="Català">
+                    <svg viewBox="0 0 1350 900" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%; object-fit:cover;"><rect width="1350" height="900" fill="#f1bf00"/><rect width="1350" height="100" y="100" fill="#d32f2f"/><rect width="1350" height="100" y="300" fill="#d32f2f"/><rect width="1350" height="100" y="500" fill="#d32f2f"/><rect width="1350" height="100" y="700" fill="#d32f2f"/></svg>
+                </a>
+                <a href="#" class="lang-icon active" data-lang="es" style="width:24px; height:24px; border-radius:50%; overflow:hidden; border:1px solid transparent; opacity:0.5; transition: opacity 0.3s;" title="Español">
+                    <svg viewBox="0 0 750 500" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%; object-fit:cover;"><rect width="750" height="500" fill="#c60b1e"/><rect width="750" height="250" y="125" fill="#ffc400"/></svg>
+                </a>
+                <a href="#" class="lang-icon" data-lang="en" style="width:24px; height:24px; border-radius:50%; overflow:hidden; border:1px solid transparent; opacity:0.5; transition: opacity 0.3s;" title="English">
+                    <svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%; object-fit:cover;"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h1 class="header-title" id="pageTitle">Panel de Control</h1>
+            
+            <div id="contentArea">
+                <!-- Content injected via JS -->
+            </div>
+        </main>
+    <!-- Firebase Scripts Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+
+    <script src="js/data.js"></script>
+    <script src="js/public.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Function to refresh global mockData with Firebase Data
+        // Function to refresh global mockData with Firebase Data in Real-Time
+        window.syncDataFromFirebase = async function() {
+            try {
+                // Escuchar Usuarios en tiempo real
+                window.db.collection("users").onSnapshot((uSnap) => {
+                    if (!uSnap.empty) {
+                        mockData.users = uSnap.docs.map(d => ({id: d.id, ...d.data()}));
+                        console.log("Usuarios actualizados en tiempo real");
+                        // Forzar refresco de la vista actual si estamos viendo la lista de jugadores
+                        if (typeof currentView !== 'undefined' && (currentView === 'players' || currentView === 'tech_players')) {
+                             loadView(Auth.getCurrentUser().role, currentView);
+                        }
+                    }
+                });
+
+                // Escuchar Convocatorias en tiempo real
+                window.db.collection("callups").onSnapshot((caSnap) => {
+                    const allCallups = {};
+                    caSnap.forEach(doc => {
+                        const data = doc.data();
+                        if (data.matches) Object.assign(allCallups, data.matches);
+                    });
+                    localStorage.setItem('teamCallups', JSON.stringify(allCallups));
+                    console.log("Convocatorias actualizadas en tiempo real");
+                    if (typeof currentView !== 'undefined' && currentView === 'callups') {
+                        loadView(Auth.getCurrentUser().role, currentView);
+                    }
+                });
+
+                // Escuchar Asistencia en tiempo real
+                window.db.collection("attendanceLogs").onSnapshot((atSnap) => {
+                    const logs = atSnap.docs.map(d => d.data());
+                    localStorage.setItem('attendanceLogs', JSON.stringify(logs));
+                    console.log("Asistencia sincronizada: " + logs.length + " registros.");
+                    if (typeof currentView !== 'undefined' && currentView === 'attendance') {
+                        loadView(Auth.getCurrentUser().role, currentView);
+                    }
+                });
+
+                // Sync messages
+                const mSnap = await window.db.collection("messages").get();
+                if (!mSnap.empty) mockData.messages = mSnap.docs.map(d => ({id: d.id, ...d.data()}));
+                
+                // Sync calendar
+                const cSnap = await window.db.collection("calendar").get();
+                if (!cSnap.empty) mockData.calendar = cSnap.docs.map(d => ({id: d.id, ...d.data()}));
+                
+                // Sync news
+                const nSnap = await window.db.collection("news").get();
+                if (!nSnap.empty) mockData.news = nSnap.docs.map(d => ({id: d.id, ...d.data()}));
+
+                // Sync trialRequests, etc (mantener como .get() para no saturar si no es crítico)
+                const trSnap = await window.db.collection("trialRequests").get();
+                if (!trSnap.empty) localStorage.setItem('trialRequests', JSON.stringify(trSnap.docs.map(d => d.data())));
+
+                console.log("Sincronización inicial completada.");
+            } catch (e) {
+                console.error("Error en sincronización:", e);
+            }
+        };
+    </script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+
+
