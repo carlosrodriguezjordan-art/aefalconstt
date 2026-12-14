@@ -138,6 +138,9 @@ const translations = {
         'news_section_title': 'Últimes <span class="text-primary">Notícies</span>',
         'news_section_p': 'Informa’t de tota l’actualitat de l’AE Falcons Sabadell.',
         'read_more': 'Llegir més',
+        'news_photos_word': 'fotos',
+        'news_view_gallery': 'Veure galeria',
+        'news_view_all': 'Veure totes les notícies →',
         'footer_rights': '© 2026 Tots els drets reservats.',
         'next_jornada_title': 'Pròxima <span class="text-primary">Jornada</span>',
         'next_jornada_p': 'Consulta els detalls del pròxim encontre de tots els nostres equips.',
@@ -675,6 +678,9 @@ const translations = {
         'news_section_title': 'Últimas <span class="text-primary">Noticias</span>',
         'news_section_p': 'Infórmate de toda la actualidad del AE Falcons Sabadell.',
         'read_more': 'Leer más',
+        'news_photos_word': 'fotos',
+        'news_view_gallery': 'Ver galería',
+        'news_view_all': 'Ver todas las noticias →',
         'footer_rights': '© 2026 Todos los derechos reservados.',
         'next_jornada_title': 'Próxima <span class="text-primary">Jornada</span>',
         'next_jornada_p': 'Consulta los detalles del próximo encuentro de todos nuestros equipos.',
@@ -1212,6 +1218,9 @@ const translations = {
         'news_section_title': 'Latest <span class="text-primary">News</span>',
         'news_section_p': 'Keep up to date with all the latest news from AE Falcons Sabadell.',
         'read_more': 'Read more',
+        'news_photos_word': 'photos',
+        'news_view_gallery': 'View gallery',
+        'news_view_all': 'View all news →',
         'footer_rights': '© 2026 All rights reserved.',
         'next_jornada_title': 'Next <span class="text-primary">Matchday</span>',
         'next_jornada_p': 'Check the details of the next match of all our teams.',
@@ -2010,46 +2019,373 @@ async function loadFirebaseScripts() {
     }
 }
 
+function formatNewsDate(dateStr) {
+    const m = String(dateStr || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : String(dateStr || '');
+}
+
+function getNewsLocalizedField(field, lang) {
+    if (!field) return '';
+    if (typeof field === 'string') return field;
+    return field[lang] || field.es || field.ca || field.en || '';
+}
+
+function getNewsImages(item) {
+    if (item && Array.isArray(item.images) && item.images.length > 0) {
+        return item.images.filter(Boolean);
+    }
+    return (item && item.image) ? [item.image] : [];
+}
+
+function formatNewsContentHtml(rawText) {
+    const lines = String(rawText || '').split(/\r?\n/);
+    const chunks = [];
+    let listItems = [];
+
+    const flushList = () => {
+        if (listItems.length > 0) {
+            chunks.push(`<ul class="news-results-list">${listItems.join('')}</ul>`);
+            listItems = [];
+        }
+    };
+
+    lines.forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const bulletMatch = trimmed.match(/^(?:[•·]|-)\s*(.+)$/);
+        if (bulletMatch) {
+            listItems.push(`<li>${escapeActaHtml(bulletMatch[1])}</li>`);
+        } else {
+            flushList();
+            chunks.push(`<p>${escapeActaHtml(trimmed)}</p>`);
+        }
+    });
+    flushList();
+    return chunks.join('');
+}
+
+function getNewsExcerpt(rawText, maxLen = 160) {
+    const firstPara = String(rawText || '')
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .find(l => l && !/^(?:[•·]|-)\s*/.test(l)) || '';
+    return firstPara.length > maxLen ? `${firstPara.slice(0, maxLen).trim()}...` : firstPara;
+}
+
+let activeNewsModalState = { images: [], index: 0 };
+
+function ensureNewsModal() {
+    let overlay = document.getElementById('news-modal-overlay');
+    if (overlay) return overlay;
+
+    overlay = document.createElement('div');
+    overlay.id = 'news-modal-overlay';
+    overlay.className = 'acta-modal-overlay news-modal-overlay';
+    overlay.innerHTML = `
+        <div class="acta-modal news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+            <div class="acta-modal-header">
+                <div>
+                    <div id="news-modal-date" class="news-date" style="margin-bottom:6px;"></div>
+                    <h3 id="news-modal-title" style="margin:0; font-size:1.35rem; color:#fff; font-family:var(--font-heading);"></h3>
+                </div>
+                <button type="button" class="acta-modal-close" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="acta-modal-body news-modal-body">
+                <div class="news-gallery-stage" id="news-gallery-stage">
+                    <button type="button" class="news-gallery-nav news-gallery-prev" aria-label="Anterior">&#10094;</button>
+                    <img id="news-gallery-main" class="news-gallery-main" src="" alt="">
+                    <button type="button" class="news-gallery-nav news-gallery-next" aria-label="Siguiente">&#10095;</button>
+                    <span id="news-gallery-counter" class="news-gallery-counter"></span>
+                </div>
+                <div id="news-gallery-thumbs" class="news-gallery-thumbs"></div>
+                <div id="news-modal-article" class="news-modal-article news-body-rich"></div>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const closeModal = () => overlay.classList.remove('open');
+    const stepPhoto = (delta) => {
+        const imgs = activeNewsModalState.images;
+        if (!imgs || imgs.length <= 1) return;
+        const nextIdx = (activeNewsModalState.index + delta + imgs.length) % imgs.length;
+        setNewsModalPhoto(nextIdx);
+    };
+
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay || e.target.closest('.acta-modal-close')) {
+            closeModal();
+        }
+    });
+    overlay.querySelector('.news-gallery-prev').addEventListener('click', () => stepPhoto(-1));
+    overlay.querySelector('.news-gallery-next').addEventListener('click', () => stepPhoto(1));
+
+    document.addEventListener('keydown', (e) => {
+        if (!overlay.classList.contains('open')) return;
+        if (e.key === 'Escape') closeModal();
+        else if (e.key === 'ArrowLeft') stepPhoto(-1);
+        else if (e.key === 'ArrowRight') stepPhoto(1);
+    });
+
+    return overlay;
+}
+
+function setNewsModalPhoto(idx) {
+    const overlay = document.getElementById('news-modal-overlay');
+    if (!overlay) return;
+    const imgs = activeNewsModalState.images;
+    if (!imgs || imgs.length === 0) return;
+
+    const safeIdx = Math.max(0, Math.min(idx, imgs.length - 1));
+    activeNewsModalState.index = safeIdx;
+
+    const mainImg = overlay.querySelector('#news-gallery-main');
+    const counterEl = overlay.querySelector('#news-gallery-counter');
+    mainImg.src = imgs[safeIdx];
+    counterEl.textContent = `${safeIdx + 1} / ${imgs.length}`;
+
+    overlay.querySelectorAll('.news-gallery-thumb').forEach((btn, i) => {
+        btn.classList.toggle('active', i === safeIdx);
+    });
+}
+
+function openNewsModal(newsItem, startIdx = 0) {
+    const overlay = ensureNewsModal();
+    const lang = getCurrentLang();
+    const titleStr = getNewsLocalizedField(newsItem.title, lang);
+    const contentStr = getNewsLocalizedField(newsItem.content, lang);
+    const imgs = getNewsImages(newsItem);
+
+    activeNewsModalState = { images: imgs, index: 0 };
+
+    overlay.querySelector('#news-modal-date').textContent = formatNewsDate(newsItem.date);
+    overlay.querySelector('#news-modal-title').textContent = titleStr;
+    overlay.querySelector('#news-gallery-main').alt = titleStr;
+    overlay.querySelector('#news-modal-article').innerHTML = formatNewsContentHtml(contentStr);
+
+    const stageEl = overlay.querySelector('#news-gallery-stage');
+    const thumbsEl = overlay.querySelector('#news-gallery-thumbs');
+    const prevBtn = overlay.querySelector('.news-gallery-prev');
+    const nextBtn = overlay.querySelector('.news-gallery-next');
+    const counterEl = overlay.querySelector('#news-gallery-counter');
+
+    if (imgs.length === 0) {
+        stageEl.style.display = 'none';
+        thumbsEl.style.display = 'none';
+    } else {
+        stageEl.style.display = 'flex';
+        const showControls = imgs.length > 1;
+        prevBtn.style.display = showControls ? 'flex' : 'none';
+        nextBtn.style.display = showControls ? 'flex' : 'none';
+        counterEl.style.display = showControls ? 'inline-block' : 'none';
+
+        if (showControls) {
+            thumbsEl.style.display = 'grid';
+            thumbsEl.innerHTML = imgs.map((src, i) => `
+                <button type="button" class="news-gallery-thumb${i === 0 ? ' active' : ''}" data-index="${i}" aria-label="Foto ${i + 1}">
+                    <img src="${escapeActaHtml(src)}" alt="${escapeActaHtml(titleStr)} (${i + 1})">
+                </button>
+            `).join('');
+            thumbsEl.querySelectorAll('.news-gallery-thumb').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setNewsModalPhoto(parseInt(btn.getAttribute('data-index'), 10) || 0);
+                });
+            });
+        } else {
+            thumbsEl.style.display = 'none';
+            thumbsEl.innerHTML = '';
+        }
+        setNewsModalPhoto(startIdx);
+    }
+
+    overlay.classList.add('open');
+}
+
 async function renderNewsSection() {
     const container = document.getElementById('news-container');
     if (!container) return;
 
     const lang = getCurrentLang();
-    let news = [];
+    const localNews = (typeof mockData !== 'undefined' && Array.isArray(mockData.news)) ? mockData.news : [];
+    const mergedMap = new Map();
+    localNews.forEach(item => {
+        if (item) mergedMap.set(String(item.id ?? Math.random()), item);
+    });
+
+    try {
+        const res = await fetch('data/noticias.json', { cache: 'no-store' });
+        if (res.ok) {
+            const jsonData = await res.json();
+            const jsonNews = Array.isArray(jsonData.noticias) ? jsonData.noticias : [];
+            jsonNews.forEach(item => {
+                if (!item) return;
+                const key = String(item.id ?? Math.random());
+                if (!mergedMap.has(key)) {
+                    const imgs = Array.isArray(item.imagenes) && item.imagenes.length > 0
+                        ? item.imagenes.filter(Boolean)
+                        : (item.imagen ? [item.imagen] : []);
+                    mergedMap.set(key, {
+                        id: item.id,
+                        date: item.fecha,
+                        title: { es: item.titulo, ca: item.titulo, en: item.titulo },
+                        content: { es: item.contenido || item.resumen || '', ca: item.contenido || item.resumen || '', en: item.contenido || item.resumen || '' },
+                        image: imgs[0] || '',
+                        images: imgs,
+                        category: item.categoria || '',
+                        sourceUrl: item.fuente_url || '',
+                        sourceName: item.fuente_nombre || '',
+                    });
+                }
+            });
+        }
+    } catch (e) {
+        console.warn("No se pudo cargar data/noticias.json:", e);
+    }
 
     try {
         const loaded = await loadFirebaseScripts();
         if (loaded && window.db) {
             const querySnapshot = await window.db.collection("news").get();
-            news = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        } else {
-            throw new Error("No db");
+            querySnapshot.docs.forEach(doc => {
+                const data = { id: doc.id, ...doc.data() };
+                mergedMap.set(String(data.id), data);
+            });
         }
     } catch (e) {
         console.warn("Firebase no disponible en noticias, usando datos locales.", e);
-        news = (typeof mockData !== 'undefined' && mockData.news) ? mockData.news : [];
     }
-    
+
+    const news = Array.from(mergedMap.values());
     if (news.length === 0) {
         container.innerHTML = `<p class="text-gray" style="text-align:center;">${t('no_news_available')}</p>`;
         return;
     }
 
     const latestNews = news.slice().sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
+    const isSingle = latestNews.length === 1;
 
-    container.innerHTML = latestNews.map(n => `
-        <div class="card news-card">
-            <div style="height:200px; overflow:hidden;">
-                <img src="${n.image}" alt="${(n.title && (n.title[lang] || n.title.es)) || ''}" style="width:100%; height:100%; object-fit:cover;">
-            </div>
-            <div style="padding:20px; flex-grow:1; display:flex; flex-direction:column;">
-                <div style="font-size:0.75rem; color:var(--color-primary); font-weight:bold; margin-bottom:10px; text-transform:uppercase;">${n.date}</div>
-                <h3 style="margin-bottom:10px; font-size:1.2rem; color:white;">${(n.title && (n.title[lang] || n.title.es)) || ''}</h3>
-                <p style="font-size:0.9rem; color:var(--color-text-gray); line-height:1.6; margin-bottom:20px;">${((n.content && (n.content[lang] || n.content.es)) || '').slice(0, 100)}${((n.content && (n.content[lang] || n.content.es)) || '').length > 100 ? '...' : ''}</p>
-                <a href="#" class="btn btn-outline" style="margin-top:auto; width:fit-content; border-color:var(--color-primary); font-size:0.8rem;">${t('read_more')}</a>
-            </div>
-        </div>
-    `).join('');
+    if (isSingle) {
+        const n = latestNews[0];
+        const titleStr = getNewsLocalizedField(n.title, lang);
+        const contentStr = getNewsLocalizedField(n.content, lang);
+        const imgs = getNewsImages(n);
+        const coverSrc = imgs[0] || '';
+        const galleryLabel = imgs.length > 1
+            ? `${t('news_view_gallery')} (${imgs.length} ${t('news_photos_word')})`
+            : t('read_more');
+
+        container.innerHTML = `
+            <article class="card news-card news-card-featured" data-news-idx="0">
+                <div class="news-featured-media">
+                    <div class="news-cover-wrap" role="button" tabindex="0" aria-label="${escapeActaHtml(t('news_view_gallery'))}">
+                        <img class="news-cover-img" src="${escapeActaHtml(coverSrc)}" alt="${escapeActaHtml(titleStr)}">
+                        ${imgs.length > 1 ? `<span class="news-photo-badge">${imgs.length} ${escapeActaHtml(t('news_photos_word'))}</span>` : ''}
+                    </div>
+                    ${imgs.length > 1 ? `
+                        <div class="news-thumbs">
+                            ${imgs.map((src, i) => `
+                                <button type="button" class="news-thumb${i === 0 ? ' active' : ''}" data-thumb-idx="${i}" aria-label="Foto ${i + 1}">
+                                    <img src="${escapeActaHtml(src)}" alt="${escapeActaHtml(titleStr)} (${i + 1})">
+                                </button>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+                <div class="news-featured-body">
+                    <div class="news-date">${escapeActaHtml(formatNewsDate(n.date))}</div>
+                    <h3 class="news-title">${escapeActaHtml(titleStr)}</h3>
+                    <div class="news-body-rich">${formatNewsContentHtml(contentStr)}</div>
+                    <div class="news-actions">
+                        <button type="button" class="btn btn-outline news-gallery-btn">${escapeActaHtml(galleryLabel)}</button>
+                    </div>
+                </div>
+            </article>
+        `;
+
+        const cardEl = container.querySelector('.news-card-featured');
+        const coverWrap = cardEl.querySelector('.news-cover-wrap');
+        const coverImg = cardEl.querySelector('.news-cover-img');
+        const galleryBtn = cardEl.querySelector('.news-gallery-btn');
+        let activeIdx = 0;
+
+        const openAtActive = () => openNewsModal(n, activeIdx);
+        coverWrap.addEventListener('click', openAtActive);
+        coverWrap.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openAtActive();
+            }
+        });
+        galleryBtn.addEventListener('click', openAtActive);
+
+        cardEl.querySelectorAll('.news-thumb').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-thumb-idx'), 10) || 0;
+                activeIdx = idx;
+                coverImg.src = imgs[idx];
+                cardEl.querySelectorAll('.news-thumb').forEach((b, i) => b.classList.toggle('active', i === idx));
+            });
+            btn.addEventListener('dblclick', () => {
+                const idx = parseInt(btn.getAttribute('data-thumb-idx'), 10) || 0;
+                openNewsModal(n, idx);
+            });
+        });
+        return;
+    }
+
+    container.innerHTML = latestNews.map((n, cardIdx) => {
+        const titleStr = getNewsLocalizedField(n.title, lang);
+        const contentStr = getNewsLocalizedField(n.content, lang);
+        const imgs = getNewsImages(n);
+        const coverSrc = imgs[0] || '';
+        const mediaHtml = coverSrc
+            ? `
+                <div class="news-cover-wrap news-cover-compact" role="button" tabindex="0">
+                    <img class="news-cover-img" src="${escapeActaHtml(coverSrc)}" alt="${escapeActaHtml(titleStr)}">
+                    ${imgs.length > 1 ? `<span class="news-photo-badge">${imgs.length} ${escapeActaHtml(t('news_photos_word'))}</span>` : ''}
+                </div>
+            `
+            : `
+                <div class="news-cover-wrap news-cover-compact" role="button" tabindex="0" style="display:flex; align-items:center; justify-content:center; padding:20px; background:linear-gradient(135deg,#0f172a,#1e293b); text-align:center;">
+                    <span style="font-family:var(--font-heading); color:#e2e8f0; text-transform:uppercase; letter-spacing:1px; font-size:1rem;">${escapeActaHtml(n.category || 'AE Falcons Sabadell')}</span>
+                </div>
+            `;
+        return `
+            <article class="card news-card" data-news-idx="${cardIdx}">
+                ${mediaHtml}
+                ${imgs.length > 1 ? `
+                    <div class="news-thumbs news-thumbs-compact">
+                        ${imgs.slice(0, 5).map((src, i) => `
+                            <button type="button" class="news-thumb${i === 0 ? ' active' : ''}" data-thumb-idx="${i}" aria-label="Foto ${i + 1}">
+                                <img src="${escapeActaHtml(src)}" alt="${escapeActaHtml(titleStr)} (${i + 1})">
+                            </button>
+                        `).join('')}
+                    </div>
+                ` : ''}
+                <div class="news-card-body">
+                    <div class="news-date">${escapeActaHtml(formatNewsDate(n.date))}</div>
+                    <h3 class="news-title">${escapeActaHtml(titleStr)}</h3>
+                    <p class="news-excerpt">${escapeActaHtml(getNewsExcerpt(contentStr))}</p>
+                    <button type="button" class="btn btn-outline news-read-btn">${escapeActaHtml(t('read_more'))}</button>
+                </div>
+            </article>
+        `;
+    }).join('');
+
+    container.querySelectorAll('.news-card').forEach(cardEl => {
+        const cardIdx = parseInt(cardEl.getAttribute('data-news-idx'), 10) || 0;
+        const item = latestNews[cardIdx];
+        if (!item) return;
+
+        cardEl.querySelector('.news-cover-wrap').addEventListener('click', () => openNewsModal(item, 0));
+        cardEl.querySelector('.news-read-btn').addEventListener('click', () => openNewsModal(item, 0));
+        cardEl.querySelectorAll('.news-thumb').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-thumb-idx'), 10) || 0;
+                openNewsModal(item, idx);
+            });
+        });
+    });
 }
 
 function getPlayerStats(player, teamName, rankingsData) {
@@ -2534,6 +2870,13 @@ window.openActaModal = openActaModal;
 // =========================================================================
 function computeTeamPlayerStats(matchesWithActa) {
     const playersMap = new Map();
+    const licenseToKey = new Map();
+    const normPlayerKey = (s) => String(s || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toUpperCase();
 
     matchesWithActa.forEach(match => {
         const acta = match.acta;
@@ -2544,7 +2887,7 @@ function computeTeamPlayerStats(matchesWithActa) {
         const lineupByName = {};
         (acta.alineacion_falcons || []).forEach(p => {
             if (p.letra) lineupByLetter[String(p.letra).trim().toUpperCase()] = p;
-            if (p.nombre) lineupByName[String(p.nombre).trim().toUpperCase()] = p;
+            if (p.nombre) lineupByName[normPlayerKey(p.nombre)] = p;
         });
 
         acta.encuentros.forEach(enc => {
@@ -2552,14 +2895,21 @@ function computeTeamPlayerStats(matchesWithActa) {
             if (tipo.includes('dobl')) return; // Solo individuales
 
             const rawName = String(enc.jugador_falcons || '').trim();
-            const letterMatch = rawName.match(/\(([A-Z])\)\s*$/i);
+            const letterMatch = rawName.match(/\(([A-Z])(?:\s*\([^)]*\))?\)\s*$/i);
             const letter = letterMatch ? letterMatch[1].toUpperCase() : '';
-            const cleanName = rawName.replace(/\s*\([A-Z]\)\s*$/i, '').trim();
+            const cleanName = rawName.replace(/\s*\([A-Z](?:\s*\([^)]*\))?\)\s*$/i, '').trim();
 
-            const lineupInfo = lineupByName[cleanName.toUpperCase()] || lineupByLetter[letter] || null;
+            const lineupInfo = lineupByName[normPlayerKey(cleanName)] || lineupByLetter[letter] || null;
             const canonicalName = lineupInfo ? lineupInfo.nombre : cleanName;
-            const license = lineupInfo ? lineupInfo.licencia : '-';
-            const key = canonicalName.toUpperCase();
+            const rawLic = lineupInfo && lineupInfo.licencia ? String(lineupInfo.licencia).trim() : '';
+            const license = rawLic || '-';
+            const cleanLicense = /^\d+$/.test(rawLic) ? rawLic : '';
+            const nameKey = normPlayerKey(canonicalName);
+            const key = (cleanLicense && licenseToKey.get(cleanLicense)) || nameKey;
+            if (!key) return;
+            if (cleanLicense && !licenseToKey.has(cleanLicense)) {
+                licenseToKey.set(cleanLicense, key);
+            }
 
             if (!playersMap.has(key)) {
                 playersMap.set(key, {

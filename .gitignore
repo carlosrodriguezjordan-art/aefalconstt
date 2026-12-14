@@ -11,6 +11,7 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.env
 
 # Scripts temporales de mantenimiento en la raíz (se conserva .github/scripts/)
 /*.ps1

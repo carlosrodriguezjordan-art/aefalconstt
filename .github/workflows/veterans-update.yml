@@ -1,0 +1,79 @@
+name: Actualización de Veteranos (Martes a Jueves 08:00 España)
+
+on:
+  schedule:
+    # Martes, Miércoles y Jueves 08:00 España (06:00 UTC en CEST UTC+2 / 07:00 UTC en CET UTC+1)
+    - cron: '0 6 * * 2,3,4'
+    - cron: '0 7 * * 2,3,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ae-falcons-results-update
+  cancel-in-progress: false
+
+jobs:
+  update-veterans:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verificar horario peninsular de las 08:00 (Europe/Madrid)
+        id: tz_guard
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          SHOULD_RUN=$(python - << 'EOF'
+          import datetime
+          from zoneinfo import ZoneInfo
+
+          schedule_expr = "${{ github.event.schedule }}".strip()
+          cron_hour = int(schedule_expr.split()[1])
+          now_madrid = datetime.datetime.now(ZoneInfo("Europe/Madrid"))
+          offset_hours = int(now_madrid.utcoffset().total_seconds() // 3600)
+          target_madrid_hour = (cron_hour + offset_hours) % 24
+          print("true" if target_madrid_hour == 8 else "false")
+          EOF
+          )
+          echo "Schedule '${{ github.event.schedule }}' en Europe/Madrid -> run=$SHOULD_RUN"
+          echo "run=$SHOULD_RUN" >> "$GITHUB_OUTPUT"
+
+      - name: Instalar dependencias de scraping (solo en el runner)
+        if: steps.tz_guard.outputs.run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4
+
+      - name: Ejecutar scraping específico de Veteranos (3ª B y 4ª C)
+        if: steps.tz_guard.outputs.run == 'true'
+        run: python .github/scripts/update_results.py --only-veterans
+
+      - name: Commit y push automático si hay cambios
+        if: steps.tz_guard.outputs.run == 'true'
+        run: |
+          echo "Commit base: $(git log -1 --oneline)"
+          git add js/data.js teams.html
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            MADRID_STAMP=$(TZ=Europe/Madrid date +'%Y-%m-%d %H:%M')
+            git commit -m "chore(veteranos): actualización resultados y clasificaciones Veteranos ($MADRID_STAMP)"
+            git fetch origin main
+            git rebase -X theirs origin/main
+            git push origin HEAD:main
+          else
+            echo "Sin cambios nuevos en js/data.js ni teams.html para Veteranos."
+          fi

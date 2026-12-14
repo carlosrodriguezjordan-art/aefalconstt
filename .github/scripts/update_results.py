@@ -12,6 +12,7 @@ No requiere Node.js ni pasos de compilación; mantiene la arquitectura 100% est�
 
 from __future__ import annotations
 
+import argparse
 import datetime
 import html
 import json
@@ -22,6 +23,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
@@ -181,6 +183,15 @@ TEAMS: list[dict[str, Any]] = [
         "home_venue": "SALA TENNIS TAULA CAN BALSACH - C/ MARIA DE BELL-LLOC Nº35, 08208 SABADELL",
     },
 ]
+
+VETERAN_TEAM_IDS = {"vet3b", "vet4c"}
+
+
+def now_madrid() -> datetime.datetime:
+    try:
+        return datetime.datetime.now(ZoneInfo("Europe/Madrid"))
+    except Exception:
+        return datetime.datetime.now(datetime.timezone.utc)
 
 
 def clean_text(text: str) -> str:
@@ -678,12 +689,12 @@ def parse_embedded_acta_table(
     local_team = hdr[1]
     away_team = hdr[3]
     falcons_regex = team_cfg["falcons_regex"]
-    falcons_is_local = is_falcons(local_team, falcons_regex)
-    falcons_is_away = is_falcons(away_team, falcons_regex)
-    if falcons_is_local == falcons_is_away:
+    falcons_is_left = is_falcons(local_team, falcons_regex)
+    falcons_is_right = is_falcons(away_team, falcons_regex)
+    if falcons_is_left == falcons_is_right:
         return None
 
-    table_opp = away_team if falcons_is_local else local_team
+    table_opp = away_team if falcons_is_left else local_team
     expected_opp = _norm_cmp(match_info.get("opponent") or "")
     norm_table_opp = _norm_cmp(table_opp)
     if expected_opp and norm_table_opp:
@@ -715,8 +726,8 @@ def parse_embedded_acta_table(
             or re.search(r"(?:DOBLES|/)", f"{name_l} {name_a}", re.IGNORECASE)
         )
 
-        f_name, f_lic, f_letter = (name_a, lic_a, letter_a) if falcons_is_away else (name_l, lic_l, letter_l)
-        r_name, r_lic, r_letter = (name_l, lic_l, letter_l) if falcons_is_away else (name_a, lic_a, letter_a)
+        f_name, f_lic, f_letter = (name_a, lic_a, letter_a) if falcons_is_right else (name_l, lic_l, letter_l)
+        r_name, r_lic, r_letter = (name_l, lic_l, letter_l) if falcons_is_right else (name_a, lic_a, letter_a)
 
         if not is_doubles:
             if f_name and not any(p["nombre"] == f_name for p in al_f):
@@ -732,7 +743,7 @@ def parse_embedded_acta_table(
         for p_raw in parciales_raw[:5]:
             a_s, b_s = re.split(r"\s*-\s*", p_raw)
             a_v, b_v = int(a_s), int(b_s)
-            pf, pr = (b_v, a_v) if falcons_is_away else (a_v, b_v)
+            pf, pr = (b_v, a_v) if falcons_is_right else (a_v, b_v)
             parciales.append(f"{pf}-{pr}")
             total_pf += pf
             total_pr += pr
@@ -759,17 +770,28 @@ def parse_embedded_acta_table(
     if not encuentros:
         return None
 
-    condicion = "Local" if falcons_is_local else "Visitante"
+    loc_str = str(match_info.get("location") or "").strip().lower()
+    if loc_str == "local":
+        falcons_is_home = True
+    elif loc_str == "visitante":
+        falcons_is_home = False
+    else:
+        falcons_is_home = falcons_is_left
+
+    condicion = "Local" if falcons_is_home else "Visitante"
     acc_l = acc_v = 0
     for enc in encuentros:
         f_won = enc["sets_falcons"] > enc["sets_rival"]
-        if (f_won and falcons_is_local) or (not f_won and not falcons_is_local):
+        if (f_won and falcons_is_home) or (not f_won and not falcons_is_home):
             acc_l += 1
         else:
             acc_v += 1
         enc["marcador_acumulado"] = f"{acc_l} - {acc_v}"
 
-    falcons_club_name = local_team if falcons_is_local else away_team
+    falcons_club_name = local_team if falcons_is_left else away_team
+    rival_club_name = away_team if falcons_is_left else local_team
+    home_out = falcons_club_name if falcons_is_home else rival_club_name
+    away_out = rival_club_name if falcons_is_home else falcons_club_name
     return {
         "categoria": f"{team_cfg['team_name']} - {team_cfg['group_label']}",
         "temporada": "2026-2027",
@@ -779,8 +801,8 @@ def parse_embedded_acta_table(
         "hora": match_info["time"],
         "pabellon": match_info["venue"],
         "condicion": condicion,
-        "local": local_team,
-        "visitante": away_team,
+        "local": home_out,
+        "visitante": away_out,
         "marcador_global": f"{acc_l} - {acc_v}",
         "arbitro": arbitro,
         "alineacion_falcons": al_f,
@@ -1073,7 +1095,7 @@ def update_data_js(
                 if er.get("acta_raw"):
                     if j_key and o_key:
                         existing_actas_by_j_opp[f"{j_key}|{o_key}"] = er["acta_raw"]
-                    if j_key and j_key not in existing_actas_by_j:
+                    if j_key and tname != "Primera Nacional Femenina" and j_key not in existing_actas_by_j:
                         existing_actas_by_j[j_key] = er["acta_raw"]
 
             max_played_j = 0
@@ -1163,7 +1185,7 @@ def update_data_js(
 
     # Solo actualizar CALENDAR_VERSION si realmente cambió el contenido
     if updated != original:
-        today_tag = datetime.date.today().strftime("%Y%m%d")
+        today_tag = now_madrid().strftime("%Y%m%d-%H%M")
         updated = re.sub(
             r"const\s+CALENDAR_VERSION\s*=\s*'[^']+';",
             f"const CALENDAR_VERSION = '2026-2027-auto-{today_tag}';",
@@ -1287,7 +1309,7 @@ def update_teams_html(scraped_by_id: dict[str, dict[str, Any]]) -> bool:
         if standings:
             new_tbody = render_standings_tbody(standings)
             new_block = re.sub(
-                r"<tbody>.*?</tbody>",
+                r"[ \t]*<tbody>.*?</tbody>",
                 lambda _: new_tbody,
                 new_block,
                 count=1,
@@ -1303,8 +1325,13 @@ def update_teams_html(scraped_by_id: dict[str, dict[str, Any]]) -> bool:
             cards_html = "\n".join(c for _, c in items)
 
             new_block = re.sub(
-                r'(<div\s+style="display:\s*grid;\s*grid-template-columns:[^"]*">\s*).*?(\s*</div>\s*</div>\s*</div>)',
-                lambda m_obj: f"{m_obj.group(1)}{cards_html}{m_obj.group(2)}",
+                r'(<div\s+style="display:\s*grid;\s*grid-template-columns:[^"]*">).*?(?=(?:\s*<!--.*?-->)?\s*$)',
+                lambda m_obj: (
+                    f"{m_obj.group(1)}\n{cards_html}\n"
+                    f"                    </div>\n"
+                    f"                </div>\n"
+                    f"            </div>"
+                ),
                 new_block,
                 count=1,
                 flags=re.DOTALL,
@@ -1324,8 +1351,24 @@ def update_teams_html(scraped_by_id: dict[str, dict[str, Any]]) -> bool:
 # ---------------------------------------------------------------------------
 
 
-def main() -> int:
-    print("=== Actualización semanal AE Falcons (Temporada 2026-2027) ===")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Actualizador de resultados, clasificaciones y actas para AE Falcons Sabadell."
+    )
+    parser.add_argument(
+        "--only-veterans",
+        action="store_true",
+        help="Actualiza únicamente 3ª B de Veteranos y 4ª C de Veteranos dejando intactos los demás equipos.",
+    )
+    args = parser.parse_args(argv)
+
+    target_teams = [t for t in TEAMS if t["id"] in VETERAN_TEAM_IDS] if args.only_veterans else TEAMS
+    mode_label = (
+        "solo Veteranos (3ª B de Veteranos, 4ª C de Veteranos)"
+        if args.only_veterans
+        else f"completa ({len(target_teams)} equipos)"
+    )
+    print(f"=== Actualización semanal AE Falcons (Temporada 2026-2027) — Modo: {mode_label} ===")
     session = requests.Session()
     scraped_by_id: dict[str, dict[str, Any]] = {}
     ok_count = 0
@@ -1345,7 +1388,7 @@ def main() -> int:
                             keys.add((j_key, ""))
             saved_acta_keys_by_team[tname] = keys
 
-    for team_cfg in TEAMS:
+    for team_cfg in target_teams:
         tid = team_cfg["id"]
         tname = team_cfg["team_name"]
         try:
@@ -1357,7 +1400,7 @@ def main() -> int:
                 enrich_fctt_actas(session, team_cfg, data["matches"], saved_keys)
             n_st = len(data["standings"])
             n_ma = len(data["matches"])
-            n_ac = sum(1 for m in data["matches"] if m.get("acta")) + len(saved_keys or ())
+            n_ac = sum(1 for m in data["matches"] if m.get("acta") or _match_has_saved_acta(m, saved_keys))
             print(f"[OK] {tname} ({tid}): {n_st} filas clasificación, {n_ma} partidos, {n_ac} actas")
             if n_st > 0 or n_ma > 0:
                 ok_count += 1

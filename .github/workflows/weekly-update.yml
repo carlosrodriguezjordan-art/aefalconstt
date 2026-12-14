@@ -1,24 +1,23 @@
-name: Actualización Semanal de Resultados (RFETM & FCTT)
+name: Actualización General de Resultados (Lunes 07:00, 12:00 y 18:00 España)
 
 on:
   schedule:
-    # Lunes 09:17 UTC (10:17 CET) y 18:17 UTC (19:17 CET) para resultados de fin de semana
-    - cron: '17 9 * * 1'
-    - cron: '17 18 * * 1'
-    # Jueves 08:17 UTC (09:17 CET) para resultados de Veteranos (martes/miércoles)
-    - cron: '17 8 * * 4'
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/weekly-update.yml'
-      - '.github/scripts/update_results.py'
+    # Lunes 07:00 España (05:00 UTC en CEST UTC+2 / 06:00 UTC en CET UTC+1)
+    - cron: '0 5 * * 1'
+    - cron: '0 6 * * 1'
+    # Lunes 12:00 España (10:00 UTC en CEST UTC+2 / 11:00 UTC en CET UTC+1)
+    - cron: '0 10 * * 1'
+    - cron: '0 11 * * 1'
+    # Lunes 18:00 España (16:00 UTC en CEST UTC+2 / 17:00 UTC en CET UTC+1)
+    - cron: '0 16 * * 1'
+    - cron: '0 17 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: weekly-results-update
+  group: ae-falcons-results-update
   cancel-in-progress: false
 
 jobs:
@@ -36,22 +35,48 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Verificar horario peninsular (Europe/Madrid)
+        id: tz_guard
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          SHOULD_RUN=$(python - << 'EOF'
+          import datetime
+          from zoneinfo import ZoneInfo
+
+          schedule_expr = "${{ github.event.schedule }}".strip()
+          cron_hour = int(schedule_expr.split()[1])
+          now_madrid = datetime.datetime.now(ZoneInfo("Europe/Madrid"))
+          offset_hours = int(now_madrid.utcoffset().total_seconds() // 3600)
+          target_madrid_hour = (cron_hour + offset_hours) % 24
+          print("true" if target_madrid_hour in {7, 12, 18} else "false")
+          EOF
+          )
+          echo "Schedule '${{ github.event.schedule }}' en Europe/Madrid -> run=$SHOULD_RUN"
+          echo "run=$SHOULD_RUN" >> "$GITHUB_OUTPUT"
+
       - name: Instalar dependencias de scraping (solo en el runner)
+        if: steps.tz_guard.outputs.run == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4
 
-      - name: Ejecutar scraping de RFETM y FCTT
+      - name: Ejecutar scraping completo de RFETM y FCTT (14 equipos)
+        if: steps.tz_guard.outputs.run == 'true'
         run: python .github/scripts/update_results.py
 
       - name: Commit y push automático si hay cambios
+        if: steps.tz_guard.outputs.run == 'true'
         run: |
           echo "Commit base: $(git log -1 --oneline)"
           git add js/data.js teams.html
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: actualización semanal de resultados y clasificaciones ($(date +'%Y-%m-%d'))"
+            MADRID_STAMP=$(TZ=Europe/Madrid date +'%Y-%m-%d %H:%M')
+            git commit -m "chore: actualización general de resultados y clasificaciones ($MADRID_STAMP)"
             git fetch origin main
             git rebase -X theirs origin/main
             git push origin HEAD:main

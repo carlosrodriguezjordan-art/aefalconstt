@@ -58,3 +58,33 @@ El flujo `.github/workflows/weekly-update.yml` se ejecuta automáticamente **tod
 ## Despliegue en Netlify
 
 Netlify despliega automáticamente la raíz del repositorio (`/`) según `netlify.toml` cada vez que se actualiza la rama `main` (ya sea por un `push` manual o por el bot de GitHub Actions).
+
+---
+
+## Falcons Sabadell Noticias (Automatización Diaria 13:30)
+
+El portal dedicado [noticias.html](noticias.html) publica y filtra las crónicas oficiales del club desde `data/noticias.json` (conectado también con el bloque de portada en `index.html`).
+
+### Estructura añadida
+- `noticias.html`, `css/styles.css`, `js/app.js`: portal estático con buscador en tiempo real, filtros por categoría (`Torneos FCTT`, `Ligas y Equipos`, `Deporte Adaptado`, `Club y Cantera`), paginación y modal con galería.
+- `data/noticias.json`: base de datos JSON con metadatos (`ultima_actualizacion`, `total_noticias`) y el historial de artículos.
+- `scripts/actualizar_noticias.py` y `scripts/fuentes.json`: motor en Python que consulta RSS y webs federativas/locales (`fctt.cat`, `rfetm.es`, medios de Sabadell), filtra menciones al club, evita duplicados y redacta crónicas.
+- `requirements.txt`: dependencias de Python (`requests`, `beautifulsoup4`, `feedparser`, `google-genai`, `pytz`).
+- `.github/workflows/publicar-noticias.yml`: flujo diario programado a las **13:30 hora peninsular española** (`Europe/Madrid`, cubriendo horario de verano e invierno con `cron: '30 11 * * *'` y `cron: '30 12 * * *'`).
+
+### Despliegue en GitHub Pages y configuración de secretos
+
+1. **Subir el repositorio a GitHub** en la rama `main`.
+2. **Activar GitHub Pages** (si además de Netlify deseas servirlo desde GitHub Pages):
+   - Ve a **Settings → Pages → Build and deployment**.
+   - En **Source**, selecciona **Deploy from a branch** → rama **`main`** y carpeta **`/ (root)`** → **Save**.
+   - El portal quedará accesible en `https://<tu-usuario>.github.io/<tu-repo>/noticias.html`.
+3. **Activar permisos de escritura para GitHub Actions**:
+   - Ve a **Settings → Actions → General → Workflow permissions**.
+   - Selecciona **Read and write permissions** y guarda.
+4. **Configurar la clave opcional de Google Gemini (`GEMINI_API_KEY`)**:
+   - Ve a **Settings → Secrets and variables → Actions → New repository secret**.
+   - Crea el secreto **`GEMINI_API_KEY`** con tu clave de Google AI Studio.
+   - Si el secreto existe, `scripts/actualizar_noticias.py` usará el modelo `gemini-2.5-flash` (`google-genai`) para redactar las crónicas en español; si no existe, formateará las noticias automáticamente sin fallar.
+5. **Ejecución manual de prueba**:
+   - Ve a **Actions → Publicación Diaria de Noticias (13:30 España) → Run workflow**.

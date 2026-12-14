@@ -1,0 +1,76 @@
+name: Publicación Diaria de Noticias (13:30 España)
+
+on:
+  schedule:
+    # 13:30 CEST (horario de verano en España, UTC+2)
+    - cron: '30 11 * * *'
+    # 13:30 CET (horario de invierno en España, UTC+1)
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-noticias-diarias
+  cancel-in-progress: false
+
+jobs:
+  publicar-noticias:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verificar franja horaria de las 13:30 (Europe/Madrid)
+        id: tz_guard
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          SHOULD_RUN=$(python - << 'EOF'
+          import datetime
+          import pytz
+
+          now = datetime.datetime.now(pytz.timezone("Europe/Madrid"))
+          # Ejecutar solo en el disparo correspondiente a las 13:30 hora peninsular (con margen hasta 14:29 por colas de GitHub)
+          print("true" if (now.hour == 13 or (now.hour == 14 and now.minute < 30)) else "false")
+          EOF
+          )
+          echo "Hora Madrid verificada -> run=$SHOULD_RUN"
+          echo "run=$SHOULD_RUN" >> "$GITHUB_OUTPUT"
+
+      - name: Ejecutar recopilación y redacción de noticias
+        if: steps.tz_guard.outputs.run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/actualizar_noticias.py
+
+      - name: Commit y push automático si hay cambios en data/noticias.json
+        if: steps.tz_guard.outputs.run == 'true'
+        run: |
+          git add data/noticias.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(noticias): actualización automática diaria ($(date +'%Y-%m-%d'))"
+            git fetch origin main
+            git rebase -X theirs origin/main
+            git push origin HEAD:main
+          else
+            echo "Sin novedades para publicar en data/noticias.json."
+          fi
