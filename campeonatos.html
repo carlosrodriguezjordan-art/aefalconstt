@@ -36,7 +36,7 @@
             <li>
                 <a href="campeonatos.html" class="active" data-i18n="nav_championships">Campeonatos</a>
                 <ul class="submenu">
-                    <li><a href="campeonatos.html#campionat-catalunya" class="active" data-i18n="nav_camp_cat">Campeonato de Cataluña</a></li>
+                    <li><a href="campeonatos.html#campionat-catalunya" data-i18n="nav_camp_cat">Campeonato de Cataluña</a></li>
                 </ul>
             </li>
             <li><a href="ppxtt.html" data-i18n="nav_ppxtt">PPXTT</a></li>
@@ -77,7 +77,7 @@
             <h1 class="section-title" data-i18n="camp_page_title">Campeonatos <span class="text-primary">Oficiales</span></h1>
             <p class="text-gray camp-page-subtitle" data-i18n="camp_page_subtitle">Seguimiento oficial de los jugadores y jugadoras del AE Falcons en los campeonatos federados.</p>
             <div class="camp-subtabs" role="tablist" aria-label="Campeonatos">
-                <a href="#campionat-catalunya" id="tab-campionat-catalunya" class="camp-subtab active" role="tab" aria-selected="true" aria-controls="campionat-catalunya" data-camp-tab="campionat-catalunya">
+                <a href="#campionat-catalunya" id="tab-campionat-catalunya" class="camp-subtab" role="tab" aria-selected="false" aria-controls="campionat-catalunya" data-camp-tab="campionat-catalunya">
                     <i class="fas fa-trophy" aria-hidden="true"></i>
                     <span data-i18n="nav_camp_cat">Campeonato de Cataluña</span>
                     <span class="camp-subtab-badge">Reus 2026</span>
@@ -86,7 +86,16 @@
         </div>
     </header>
 
-    <main id="campionat-catalunya" class="campeonato-wrap" role="tabpanel" aria-labelledby="tab-campionat-catalunya" data-camp-panel="campionat-catalunya">
+    <section id="camp-empty-state" class="camp-placeholder">
+        <div class="container">
+            <div class="camp-placeholder-card">
+                <i class="fas fa-trophy camp-placeholder-icon" aria-hidden="true"></i>
+                <p data-i18n="camp_select_prompt">Selecciona un campeonato arriba para abrir su subsección con horarios, plantilla y partidos.</p>
+            </div>
+        </div>
+    </section>
+
+    <main id="campionat-catalunya" class="campeonato-wrap" role="tabpanel" aria-labelledby="tab-campionat-catalunya" data-camp-panel="campionat-catalunya" hidden>
         <div class="camp-inner">
             <header class="camp-hero">
                 <div class="kicker" data-i18n="camp_reus_kicker">Falcons SBD · Tennis taula</div>

@@ -51,8 +51,12 @@ document.addEventListener('DOMContentLoaded', () => {
     navLinks.forEach(link => {
         link.classList.remove('active');
         const href = link.getAttribute('href') || '';
-        const hrefPage = href.split('#')[0];
-        if (hrefPage === currentPath) {
+        const [hrefPage, hrefHash] = href.split('#');
+        if (hrefHash) {
+            if (hrefPage === currentPath && window.location.hash === `#${hrefHash}`) {
+                link.classList.add('active');
+            }
+        } else if (hrefPage === currentPath) {
             link.classList.add('active');
         }
     });
@@ -124,6 +128,7 @@ const translations = {
         'nav_camp_cat': 'Campionat de Catalunya',
         'camp_page_title': 'Campionats <span class="text-primary">Oficials</span>',
         'camp_page_subtitle': 'Seguiment oficial dels jugadors i jugadores de l’AE Falcons als campionats federats.',
+        'camp_select_prompt': 'Selecciona un campionat a dalt per obrir la seva subsecció amb horaris, plantilla i partits.',
         'camp_reus_kicker': 'Falcons SBD · Tennis taula',
         'camp_reus_title': 'Tots els Falcons a Reus 2026',
         'camp_reus_desc': 'Campionat de Catalunya de Joves: partits, rivals i taules dels 13 jugadors i jugadores del club, segons els documents oficials de la Federació Catalana i els canvis comunicats pel club.',
@@ -721,6 +726,7 @@ const translations = {
         'nav_camp_cat': 'Campeonato de Cataluña',
         'camp_page_title': 'Campeonatos <span class="text-primary">Oficiales</span>',
         'camp_page_subtitle': 'Seguimiento oficial de los jugadores y jugadoras del AE Falcons en los campeonatos federados.',
+        'camp_select_prompt': 'Selecciona un campeonato arriba para abrir su subsección con horarios, plantilla y partidos.',
         'camp_reus_kicker': 'Falcons SBD · Tennis taula',
         'camp_reus_title': 'Todos los Falcons en Reus 2026',
         'camp_reus_desc': 'Campionat de Catalunya de Joves: partidos, rivales y mesas de los 13 jugadores y jugadoras del club, según los documentos oficiales de la Federació Catalana y los cambios comunicados por el club.',
@@ -1318,6 +1324,7 @@ const translations = {
         'nav_camp_cat': 'Catalonia Championship',
         'camp_page_title': 'Official <span class="text-primary">Championships</span>',
         'camp_page_subtitle': 'Official tracking of AE Falcons players in federated championships.',
+        'camp_select_prompt': 'Select a championship above to open its subsection with schedules, squad and matches.',
         'camp_reus_kicker': 'Falcons SBD · Table Tennis',
         'camp_reus_title': 'All Falcons in Reus 2026',
         'camp_reus_desc': 'Catalonia Youth Championship: matches, opponents and tables for the club’s 13 players, according to official Catalan Federation documents and updates communicated by the club.',
@@ -4895,45 +4902,84 @@ function initCampeonatoReus2026() {
 function initCampeonatosTabs() {
     const tabs = Array.from(document.querySelectorAll('[data-camp-tab]'));
     const panels = Array.from(document.querySelectorAll('[data-camp-panel]'));
+    const emptyState = document.getElementById('camp-empty-state');
     if (tabs.length === 0 || panels.length === 0) return;
 
-    function activateTab(slug, updateHash = false) {
-        const hasTarget = panels.some(p => p.getAttribute('data-camp-panel') === slug);
-        const activeSlug = hasTarget ? slug : panels[0].getAttribute('data-camp-panel');
+    function syncSubmenuActive(activeSlug) {
+        document.querySelectorAll('.nav-links .submenu a').forEach(link => {
+            const href = link.getAttribute('href') || '';
+            const parts = href.split('#');
+            if (parts[0] === 'campeonatos.html' && parts[1]) {
+                link.classList.toggle('active', Boolean(activeSlug && parts[1] === activeSlug));
+            }
+        });
+    }
+
+    function clearSelection() {
+        tabs.forEach(tab => {
+            tab.classList.remove('active');
+            tab.setAttribute('aria-selected', 'false');
+        });
+        panels.forEach(panel => {
+            panel.hidden = true;
+        });
+        if (emptyState) emptyState.hidden = false;
+        syncSubmenuActive(null);
+    }
+
+    function activateTab(slug, { updateHash = false, scroll = false } = {}) {
+        const targetPanel = panels.find(p => p.getAttribute('data-camp-panel') === slug);
+        if (!targetPanel) {
+            clearSelection();
+            return;
+        }
+
+        if (emptyState) emptyState.hidden = true;
 
         tabs.forEach(tab => {
-            const isMatch = tab.getAttribute('data-camp-tab') === activeSlug;
+            const isMatch = tab.getAttribute('data-camp-tab') === slug;
             tab.classList.toggle('active', isMatch);
             tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
         });
 
         panels.forEach(panel => {
-            const isMatch = panel.getAttribute('data-camp-panel') === activeSlug;
-            panel.hidden = !isMatch;
+            panel.hidden = panel !== targetPanel;
         });
 
-        if (updateHash && activeSlug && window.location.hash !== `#${activeSlug}`) {
-            history.replaceState(null, '', `#${activeSlug}`);
+        syncSubmenuActive(slug);
+
+        if (updateHash && window.location.hash !== `#${slug}`) {
+            history.replaceState(null, '', `#${slug}`);
         }
         window.dispatchEvent(new Event('resize'));
+
+        if (scroll) {
+            targetPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     }
 
     tabs.forEach(tab => {
         tab.addEventListener('click', (e) => {
             e.preventDefault();
             const slug = tab.getAttribute('data-camp-tab');
-            if (slug) activateTab(slug, true);
+            if (slug) activateTab(slug, { updateHash: true, scroll: true });
         });
     });
 
     const initialHash = window.location.hash.replace(/^#/, '');
     if (initialHash) {
-        activateTab(initialHash, false);
+        activateTab(initialHash, { updateHash: false, scroll: false });
+    } else {
+        clearSelection();
     }
 
     window.addEventListener('hashchange', () => {
         const hashSlug = window.location.hash.replace(/^#/, '');
-        if (hashSlug) activateTab(hashSlug, false);
+        if (hashSlug) {
+            activateTab(hashSlug, { updateHash: false, scroll: true });
+        } else {
+            clearSelection();
+        }
     });
 }
 

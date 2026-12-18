@@ -35,8 +35,8 @@ Esta skill define el estándar del proyecto para añadir o actualizar cuadros de
          <span class="camp-subtab-badge">Sede Año</span>
      </a>
      ```
-   - Crea su panel `<main>` o `<section>` con `id="<slug>"`, `class="campeonato-wrap"`, `role="tabpanel"`, `aria-labelledby="tab-<slug>"`, `data-camp-panel="<slug>"` (añadiendo `hidden` si no es la pestaña activa por defecto).
-   - `initCampeonatosTabs()` en `js/public.js` gestiona automáticamente el cambio entre `[data-camp-tab]` y `[data-camp-panel]` y sincroniza el hash de la URL.
+   - Crea su panel `<main>` o `<section>` con `id="<slug>"`, `class="campeonato-wrap"`, `role="tabpanel"`, `aria-labelledby="tab-<slug>"`, `data-camp-panel="<slug>"` y el atributo `hidden` (todos los paneles empiezan ocultos y sin `.active` en su pestaña, mostrando `#camp-empty-state` hasta que el usuario seleccione un campeonato o llegue con `#<slug>` en la URL).
+   - `initCampeonatosTabs()` en `js/public.js` gestiona automáticamente la apertura de la subsección al seleccionar una pestaña, oculta `#camp-empty-state`, sincroniza el hash y actualiza `.submenu a.active`.
 2. En el `<ul class="submenu">` bajo `Campeonatos` de todas las páginas públicas con `<nav class="navbar">` (`index.html`, `activities.html`, `installations.html`, `info.html`, `coaches.html`, `teams.html`, `next.html`, `balance.html`, `calendar.html`, `campeonatos.html`, `ppxtt.html`):
    - Añade `<li><a href="campeonatos.html#<slug>" data-i18n="nav_camp_<slug>">Nombre del Campeonato</a></li>`.
    - Mantén también el enlace a `campeonatos.html` en `noticias.html` (`.topbar-links`).

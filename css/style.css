@@ -2678,6 +2678,49 @@ a[data-i18n="nav_login"] {
   color: var(--camp-ink);
   font-family: var(--font-main);
   line-height: 1.5;
+  scroll-margin-top: var(--camp-nav-offset, 110px);
+  animation: campFadeIn 0.28s ease;
+}
+
+@keyframes campFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.camp-placeholder {
+  padding: 50px 5% 80px;
+  background: var(--color-bg-dark);
+}
+
+.camp-placeholder-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--color-bg-card);
+  border: 1px solid #2b2b2b;
+  border-top: 3px solid var(--color-primary);
+  border-radius: 12px;
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.camp-placeholder-icon {
+  font-size: 2.2rem;
+  color: var(--color-primary);
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.camp-placeholder-card p {
+  margin: 0;
+  color: var(--color-text-gray);
+  font-size: 1.02rem;
+  line-height: 1.6;
 }
 
 .campeonato-wrap h1,
@@ -3261,6 +3304,8 @@ a[data-i18n="nav_login"] {
   margin-top: 14px;
 }
 
+.campeonato-wrap[hidden],
+.camp-placeholder[hidden],
 .campeonato-wrap [hidden] {
   display: none !important;
 }
