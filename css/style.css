@@ -2582,7 +2582,7 @@ a[data-i18n="nav_login"] {
 
 
 /* ==========================================
-   CAMPEONATOS — Campeonato de Cataluña (Reus 2026)
+   CAMPEONATOS — Temática oficial AE Falcons
    ========================================== */
 .camp-page-header {
   padding-top: 145px;
@@ -2612,29 +2612,32 @@ a[data-i18n="nav_login"] {
 .camp-subtab {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1.5px solid #333;
-  color: #e0e0e0;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #171717;
+  border: 1px solid #3c3c3c;
+  color: #ddd;
   font-family: var(--font-heading);
   font-size: 0.95rem;
-  letter-spacing: 1px;
+  letter-spacing: 0.9px;
   text-transform: uppercase;
+  cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .camp-subtab:hover {
   border-color: var(--color-primary);
   color: #fff;
+  background: rgba(211, 47, 47, 0.14);
 }
 
 .camp-subtab.active {
-  background: rgba(211, 47, 47, 0.16);
+  background: var(--color-primary);
   border-color: var(--color-primary);
   color: #fff;
-  box-shadow: 0 4px 16px rgba(211, 47, 47, 0.24);
+  box-shadow: 0 4px 18px rgba(211, 47, 47, 0.4);
 }
 
 .camp-subtab-badge {
@@ -2645,61 +2648,42 @@ a[data-i18n="nav_login"] {
   letter-spacing: 0.6px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--color-primary);
-  color: #fff;
+  background: rgba(211, 47, 47, 0.22);
+  color: #ff8a80;
 }
 
-/* Contenedor encapsulado del cuadro de Reus 2026 */
+.camp-subtab.active .camp-subtab-badge {
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Contenedor encapsulado con los tokens oficiales de AE Falcons */
 .campeonato-wrap {
-  --camp-bg: #eef2f5;
-  --camp-surface: #ffffff;
-  --camp-surface2: #e3ebf0;
-  --camp-ink: #12222e;
-  --camp-muted: #55707f;
-  --camp-line: #cfdde6;
-  --camp-navy: #0d3b54;
-  --camp-navy2: #082c40;
-  --camp-orange: #e85d04;
-  --camp-orange-soft: #fdeadd;
-  --camp-green: #14713c;
-  --camp-green-soft: #e0f2e6;
-  --camp-amber: #96660a;
-  --camp-amber-soft: #fbf0d3;
-  --camp-violet: #5b4a9e;
-  --camp-violet-soft: #e9e5f7;
+  --camp-bg: var(--color-bg-dark);
+  --camp-surface: var(--color-bg-card);
+  --camp-surface2: var(--color-bg-card-hover);
+  --camp-ink: var(--color-text-white);
+  --camp-muted: var(--color-text-gray);
+  --camp-line: #2b2b2b;
+  --camp-accent: var(--color-primary);
+  --camp-accent-light: #ff8a80;
+  --camp-accent-soft: rgba(211, 47, 47, 0.16);
+  --camp-green: #66bb6a;
+  --camp-green-soft: rgba(76, 175, 80, 0.16);
+  --camp-amber: #ffb74d;
+  --camp-amber-soft: rgba(255, 183, 77, 0.16);
   --camp-nav-offset: 110px;
   background: var(--camp-bg);
   color: var(--camp-ink);
-  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.45;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  .campeonato-wrap {
-    --camp-bg: #0a161d;
-    --camp-surface: #12242f;
-    --camp-surface2: #1a303e;
-    --camp-ink: #e8f1f6;
-    --camp-muted: #9db6c4;
-    --camp-line: #274354;
-    --camp-navy: #0d3b54;
-    --camp-navy2: #061e2c;
-    --camp-orange: #ff7b2e;
-    --camp-orange-soft: #3d2412;
-    --camp-green: #5fce8d;
-    --camp-green-soft: #123324;
-    --camp-amber: #f0c35c;
-    --camp-amber-soft: #38300f;
-    --camp-violet: #b7a8ef;
-    --camp-violet-soft: #2a2347;
-  }
+  font-family: var(--font-main);
+  line-height: 1.5;
 }
 
 .campeonato-wrap h1,
 .campeonato-wrap h2,
 .campeonato-wrap h3 {
-  font-family: inherit;
+  font-family: var(--font-heading);
   text-transform: none;
   margin-bottom: 0;
 }
@@ -2707,15 +2691,17 @@ a[data-i18n="nav_login"] {
 .campeonato-wrap .camp-inner {
   max-width: 1060px;
   margin: 0 auto;
-  padding: 0 16px 56px;
+  padding: 24px 16px 56px;
 }
 
 /* Hero interno */
 .campeonato-wrap .camp-hero {
-  background: linear-gradient(135deg, var(--camp-navy) 0%, var(--camp-navy2) 100%);
+  background: linear-gradient(135deg, #1b1b1b 0%, #0d0d0d 100%);
   color: #fff;
-  margin: 0 -16px;
-  padding: 26px 20px 22px;
+  border: 1px solid var(--camp-line);
+  border-top: 3px solid var(--camp-accent);
+  border-radius: 12px;
+  padding: 26px 22px 22px;
   position: relative;
   overflow: hidden;
 }
@@ -2728,8 +2714,8 @@ a[data-i18n="nav_login"] {
   width: 190px;
   height: 190px;
   border-radius: 50%;
-  background: var(--camp-orange);
-  opacity: .9;
+  background: var(--camp-accent);
+  opacity: 0.18;
 }
 
 @media (max-width: 560px) {
@@ -2749,39 +2735,42 @@ a[data-i18n="nav_login"] {
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, .22);
+  border: 3px solid rgba(211, 47, 47, 0.25);
 }
 
 .campeonato-wrap .camp-hero .kicker {
-  font-family: "Archivo Narrow", sans-serif;
-  letter-spacing: .14em;
+  font-family: var(--font-heading);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  font-size: 13px;
+  font-size: 0.82rem;
   font-weight: 700;
-  color: #ffb37e;
+  color: var(--camp-accent-light);
   position: relative;
   z-index: 1;
 }
 
 .campeonato-wrap .camp-hero h1 {
   margin: 6px 0 8px;
-  font-size: clamp(28px, 6vw, 44px);
-  line-height: 1.05;
-  font-weight: 800;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-size: clamp(28px, 5.5vw, 42px);
+  line-height: 1.08;
+  font-weight: 700;
   position: relative;
   z-index: 1;
-  max-width: 640px;
+  max-width: 680px;
   color: #fff;
 }
 
 .campeonato-wrap .camp-hero p {
   margin: 0;
-  color: #cfe2ec;
-  font-size: 15.5px;
-  line-height: 1.5;
+  color: var(--camp-muted);
+  font-size: 15px;
+  line-height: 1.55;
   position: relative;
   z-index: 1;
-  max-width: 620px;
+  max-width: 640px;
 }
 
 .campeonato-wrap .camp-hero .meta {
@@ -2794,11 +2783,12 @@ a[data-i18n="nav_login"] {
 }
 
 .campeonato-wrap .camp-hero .meta span {
-  background: rgba(255, 255, 255, .13);
-  border: 1px solid rgba(255, 255, 255, .25);
-  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(211, 47, 47, 0.35);
+  color: #f0f0f0;
+  padding: 5px 12px;
   border-radius: 999px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -2819,13 +2809,25 @@ a[data-i18n="nav_login"] {
 .campeonato-wrap .status .box {
   background: var(--camp-surface);
   border: 1px solid var(--camp-line);
-  border-radius: 14px;
+  border-left: 4px solid var(--camp-accent);
+  border-radius: 10px;
   padding: 14px 16px;
 }
 
+.campeonato-wrap .status .box.box-warn {
+  border-left-color: var(--camp-amber);
+}
+
+.campeonato-wrap .status .box.box-ok {
+  border-left-color: var(--camp-green);
+}
+
 .campeonato-wrap .status h2 {
-  margin: 0 0 5px;
-  font-size: 15px;
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 15.5px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -2864,19 +2866,20 @@ a[data-i18n="nav_login"] {
   position: sticky;
   top: var(--camp-nav-offset, 110px);
   z-index: 20;
-  background: var(--camp-bg);
-  padding: 14px 0 10px;
-  margin-top: 10px;
+  background: rgba(18, 18, 18, 0.96);
+  backdrop-filter: blur(8px);
+  padding: 14px 0 12px;
+  margin-top: 12px;
   border-bottom: 1px solid var(--camp-line);
 }
 
 .campeonato-wrap .filters .label {
-  font-family: "Archivo Narrow", sans-serif;
+  font-family: var(--font-heading);
   text-transform: uppercase;
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--camp-muted);
+  color: var(--camp-accent-light);
   margin-bottom: 8px;
 }
 
@@ -2888,26 +2891,30 @@ a[data-i18n="nav_login"] {
 
 .campeonato-wrap .chip {
   appearance: none;
-  border: 1.5px solid var(--camp-line);
-  background: var(--camp-surface);
-  color: var(--camp-ink);
+  border: 1px solid #3c3c3c;
+  background: #171717;
+  color: #ddd;
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   font: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  min-height: 38px;
+  min-height: 36px;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .campeonato-wrap .chip:hover {
-  border-color: var(--camp-orange);
+  border-color: var(--camp-accent);
+  color: #fff;
+  background: var(--camp-accent-soft);
 }
 
 .campeonato-wrap .chip[aria-pressed="true"] {
-  background: var(--camp-orange);
-  border-color: var(--camp-orange);
+  background: var(--camp-accent);
+  border-color: var(--camp-accent);
   color: #fff;
+  box-shadow: 0 3px 12px rgba(211, 47, 47, 0.35);
 }
 
 .campeonato-wrap .count {
@@ -2932,13 +2939,16 @@ a[data-i18n="nav_login"] {
   align-items: baseline;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .campeonato-wrap .sec-head h2 {
   margin: 0;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--camp-ink);
 }
 
@@ -2948,9 +2958,9 @@ a[data-i18n="nav_login"] {
 }
 
 .campeonato-wrap .tag {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 999px;
@@ -2959,23 +2969,26 @@ a[data-i18n="nav_login"] {
 .campeonato-wrap .tag.seguro {
   background: var(--camp-green-soft);
   color: var(--camp-green);
+  border: 1px solid rgba(102, 187, 106, 0.35);
 }
 
 .campeonato-wrap .tag.cond {
   background: var(--camp-amber-soft);
   color: var(--camp-amber);
+  border: 1px solid rgba(255, 183, 77, 0.35);
 }
 
 .campeonato-wrap .day {
   background: var(--camp-surface);
   border: 1px solid var(--camp-line);
-  border-radius: 16px;
+  border-radius: 10px;
   overflow: hidden;
   margin-bottom: 14px;
 }
 
 .campeonato-wrap .day-head {
-  background: var(--camp-navy);
+  background: linear-gradient(90deg, rgba(211, 47, 47, 0.22), #151515);
+  border-bottom: 1px solid rgba(211, 47, 47, 0.35);
   color: #fff;
   padding: 12px 18px;
   display: flex;
@@ -2987,15 +3000,18 @@ a[data-i18n="nav_login"] {
 
 .campeonato-wrap .day-head h3 {
   margin: 0;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   color: #fff;
 }
 
 .campeonato-wrap .day-head span {
-  color: #bcd6e4;
+  color: var(--camp-muted);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .campeonato-wrap .match {
@@ -3003,8 +3019,13 @@ a[data-i18n="nav_login"] {
   grid-template-columns: 118px 1fr;
   gap: 14px;
   padding: 12px 18px;
-  border-top: 1px solid var(--camp-line);
+  border-top: 1px solid #262626;
   align-items: start;
+  transition: background 0.15s ease;
+}
+
+.campeonato-wrap .match:hover {
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .campeonato-wrap .match:first-of-type {
@@ -3025,7 +3046,7 @@ a[data-i18n="nav_login"] {
 
 .campeonato-wrap .when .time {
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
   color: var(--camp-ink);
@@ -3033,36 +3054,37 @@ a[data-i18n="nav_login"] {
 
 .campeonato-wrap .when .mesa {
   display: inline-block;
-  margin-top: 4px;
-  background: var(--camp-orange-soft);
-  color: var(--camp-orange);
-  font-size: 12.5px;
+  margin-top: 5px;
+  background: var(--camp-accent-soft);
+  color: var(--camp-accent-light);
+  border: 1px solid rgba(211, 47, 47, 0.35);
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 6px;
 }
 
 .campeonato-wrap .what .prueba {
-  font-family: "Archivo Narrow", sans-serif;
+  font-family: var(--font-heading);
   text-transform: uppercase;
-  letter-spacing: .08em;
-  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  font-size: 12px;
   font-weight: 700;
   color: var(--camp-muted);
 }
 
 .campeonato-wrap .what .who {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   line-height: 1.35;
-  margin-top: 1px;
+  margin-top: 2px;
   color: var(--camp-ink);
 }
 
 .campeonato-wrap .what .vs {
   color: var(--camp-muted);
-  font-weight: 500;
-  font-size: 15px;
+  font-weight: 400;
+  font-size: 14.5px;
   line-height: 1.4;
 }
 
@@ -3087,14 +3109,16 @@ a[data-i18n="nav_login"] {
 .campeonato-wrap .camp-card {
   background: var(--camp-surface);
   border: 1px solid var(--camp-line);
-  border-radius: 14px;
+  border-top: 3px solid var(--camp-accent);
+  border-radius: 10px;
   padding: 15px 17px;
 }
 
 .campeonato-wrap .camp-card h3 {
   margin: 0 0 6px;
-  font-size: 16.5px;
-  font-weight: 800;
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1.3;
   color: var(--camp-ink);
 }
@@ -3102,7 +3126,7 @@ a[data-i18n="nav_login"] {
 .campeonato-wrap .camp-card p {
   margin: 0;
   color: var(--camp-muted);
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -3113,7 +3137,7 @@ a[data-i18n="nav_login"] {
 .campeonato-wrap .camp-card .when-line {
   font-weight: 700;
   color: var(--camp-amber);
-  font-size: 13.5px;
+  font-size: 13px;
   margin-bottom: 6px;
 }
 
@@ -3139,35 +3163,37 @@ a[data-i18n="nav_login"] {
 .campeonato-wrap .player {
   background: var(--camp-surface);
   border: 1px solid var(--camp-line);
-  border-radius: 14px;
+  border-radius: 10px;
   padding: 13px 15px;
   text-align: left;
   font: inherit;
   color: inherit;
   cursor: pointer;
   width: 100%;
-  transition: border-color 0.2s ease, transform 0.15s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
 }
 
 .campeonato-wrap .player:hover {
-  border-color: var(--camp-orange);
+  border-color: var(--camp-accent);
+  background: var(--camp-surface2);
+  transform: translateY(-2px);
 }
 
 .campeonato-wrap .player .name {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 15.5px;
   line-height: 1.25;
   color: var(--camp-ink);
 }
 
 .campeonato-wrap .player .cat {
-  font-family: "Archivo Narrow", sans-serif;
+  font-family: var(--font-heading);
   text-transform: uppercase;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
   font-size: 12px;
   font-weight: 700;
-  color: var(--camp-orange);
-  margin: 2px 0 5px;
+  color: var(--camp-accent-light);
+  margin: 3px 0 5px;
 }
 
 .campeonato-wrap .player .events {
@@ -3179,12 +3205,12 @@ a[data-i18n="nav_login"] {
 .campeonato-wrap .empty {
   display: none;
   background: var(--camp-surface);
-  border: 1px dashed var(--camp-line);
-  border-radius: 14px;
+  border: 1px dashed #3a3a3a;
+  border-radius: 10px;
   padding: 22px;
   text-align: center;
   color: var(--camp-muted);
-  font-size: 15px;
+  font-size: 14.5px;
   margin-top: 14px;
 }
 
@@ -3192,13 +3218,17 @@ a[data-i18n="nav_login"] {
   margin-top: 36px;
   background: var(--camp-surface);
   border: 1px solid var(--camp-line);
-  border-radius: 14px;
-  padding: 16px 18px;
+  border-top: 3px solid var(--camp-accent);
+  border-radius: 10px;
+  padding: 18px 20px;
 }
 
 .campeonato-wrap .sources h2 {
-  margin: 0 0 8px;
-  font-size: 16px;
+  margin: 0 0 10px;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--camp-ink);
 }
@@ -3213,12 +3243,14 @@ a[data-i18n="nav_login"] {
 }
 
 .campeonato-wrap .sources a {
-  color: var(--camp-orange);
+  color: var(--camp-accent-light);
   font-weight: 600;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .campeonato-wrap .sources a:hover {
+  color: #fff;
   text-decoration: underline;
 }
 

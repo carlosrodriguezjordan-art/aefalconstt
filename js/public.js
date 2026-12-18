@@ -4892,6 +4892,51 @@ function initCampeonatoReus2026() {
     syncStickyOffsets();
 }
 
+function initCampeonatosTabs() {
+    const tabs = Array.from(document.querySelectorAll('[data-camp-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-camp-panel]'));
+    if (tabs.length === 0 || panels.length === 0) return;
+
+    function activateTab(slug, updateHash = false) {
+        const hasTarget = panels.some(p => p.getAttribute('data-camp-panel') === slug);
+        const activeSlug = hasTarget ? slug : panels[0].getAttribute('data-camp-panel');
+
+        tabs.forEach(tab => {
+            const isMatch = tab.getAttribute('data-camp-tab') === activeSlug;
+            tab.classList.toggle('active', isMatch);
+            tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        panels.forEach(panel => {
+            const isMatch = panel.getAttribute('data-camp-panel') === activeSlug;
+            panel.hidden = !isMatch;
+        });
+
+        if (updateHash && activeSlug && window.location.hash !== `#${activeSlug}`) {
+            history.replaceState(null, '', `#${activeSlug}`);
+        }
+        window.dispatchEvent(new Event('resize'));
+    }
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', (e) => {
+            e.preventDefault();
+            const slug = tab.getAttribute('data-camp-tab');
+            if (slug) activateTab(slug, true);
+        });
+    });
+
+    const initialHash = window.location.hash.replace(/^#/, '');
+    if (initialHash) {
+        activateTab(initialHash, false);
+    }
+
+    window.addEventListener('hashchange', () => {
+        const hashSlug = window.location.hash.replace(/^#/, '');
+        if (hashSlug) activateTab(hashSlug, false);
+    });
+}
+
 // Initial calls
 document.addEventListener('DOMContentLoaded', () => {
     initI18n();
@@ -4903,6 +4948,7 @@ document.addEventListener('DOMContentLoaded', () => {
     translateTeamsPage(getCurrentLang());
     renderStandingsSummary(getCurrentLang());
     initBalancePage();
+    initCampeonatosTabs();
     initCampeonatoReus2026();
 });
 
