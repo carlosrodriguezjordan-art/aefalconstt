@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-i18n="nav_championships">Campeonatos - AE Falcons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <a href="index.html" class="logo" style="display:flex; align-items:center;">
+            <img src="images/Logo.jpg" alt="AE Falcons">
+            <span style="color:white; margin-left:15px; font-weight:700; font-family:var(--font-heading); font-size:1.4rem;">AE Falcons Sabadell</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-i18n="nav_home">Inicio</a></li>
+            <li><a href="noticias.html" data-i18n="nav_news">Noticias</a></li>
+            <li><a href="activities.html" data-i18n="nav_activities">Actividades</a></li>
+            <li><a href="installations.html" data-i18n="nav_installations">Instalaciones</a></li>
+            <li><a href="info.html" data-i18n="nav_info">Información</a></li>
+            <li><a href="coaches.html" data-i18n="nav_coaches">Staff Técnico</a></li>
+            <li><a href="teams.html" data-i18n="nav_teams">Equipos</a></li>
+            <li><a href="next.html" data-i18n="nav_next">Próxima Jornada</a></li>
+            <li><a href="balance.html" data-i18n="nav_balance">Balance Jornada</a></li>
+            <li><a href="calendar.html" data-i18n="nav_fctt_calendar">Calendari FCTT</a></li>
+            <li>
+                <a href="campeonatos.html" class="active" data-i18n="nav_championships">Campeonatos</a>
+                <ul class="submenu">
+                    <li><a href="campeonatos.html#campionat-catalunya" class="active" data-i18n="nav_camp_cat">Campeonato de Cataluña</a></li>
+                </ul>
+            </li>
+            <li><a href="ppxtt.html" data-i18n="nav_ppxtt">PPXTT</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="lang-switcher">
+                <a href="#" class="lang-icon" data-lang="ca" title="Català">
+                    <svg viewBox="0 0 1350 900" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="1350" height="900" fill="#f1bf00"/>
+                        <rect width="1350" height="100" y="100" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="300" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="500" fill="#d32f2f"/>
+                        <rect width="1350" height="100" y="700" fill="#d32f2f"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon active" data-lang="es" title="Español">
+                    <svg viewBox="0 0 750 500" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="750" height="500" fill="#c60b1e"/>
+                        <rect width="750" height="250" y="125" fill="#ffc400"/>
+                    </svg>
+                </a>
+                <a href="#" class="lang-icon" data-lang="en" title="English">
+                    <svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                    </svg>
+                </a>
+            </div>
+            <a href="login.html" class="btn btn-outline" data-i18n="nav_login">Login</a>
+        </div>
+    </nav>
+
+    <header class="page-header camp-page-header">
+        <div class="container">
+            <h1 class="section-title" data-i18n="camp_page_title">Campeonatos <span class="text-primary">Oficiales</span></h1>
+            <p class="text-gray camp-page-subtitle" data-i18n="camp_page_subtitle">Seguimiento oficial de los jugadores y jugadoras del AE Falcons en los campeonatos federados.</p>
+            <div class="camp-subtabs" role="tablist" aria-label="Campeonatos">
+                <a href="#campionat-catalunya" id="tab-campionat-catalunya" class="camp-subtab active" role="tab" aria-selected="true" aria-controls="campionat-catalunya">
+                    <i class="fas fa-trophy" aria-hidden="true"></i>
+                    <span data-i18n="nav_camp_cat">Campeonato de Cataluña</span>
+                    <span class="camp-subtab-badge">Reus 2026</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="campionat-catalunya" class="campeonato-wrap" role="tabpanel" aria-labelledby="tab-campionat-catalunya">
+        <div class="camp-inner">
+            <header class="camp-hero">
+                <div class="kicker" data-i18n="camp_reus_kicker">Falcons SBD · Tennis taula</div>
+                <h1 data-i18n="camp_reus_title">Todos los Falcons en Reus 2026</h1>
+                <p data-i18n="camp_reus_desc">Campionat de Catalunya de Joves: partidos, rivales y mesas de los 13 jugadores y jugadoras del club, según los documentos oficiales de la Federació Catalana y los cambios comunicados por el club.</p>
+                <div class="meta">
+                    <span data-i18n="camp_reus_meta_dates">19–24 diciembre 2026</span>
+                    <span data-i18n="camp_reus_meta_venue">Pavelló Olímpic de Reus</span>
+                    <span data-i18n="camp_reus_meta_updated">Actualizado el 18/12/2026 · cambios del club aplicados</span>
+                </div>
+            </header>
+
+            <div class="status">
+                <div class="box">
+                    <h2><span class="dot a"></span><span data-i18n="camp_reus_status1_title">Cambios de última hora (17–18/12)</span></h2>
+                    <p><b>Aina Casanovas es baixa</b> en individual cadete e infantil, y su dobles cadete con Zoe Hernan queda fuera. El dobles infantil femenino se ha resorteado (ver martes 22) y <b>Falcons «B» de equipos infantil femenino (Ona Trallero / Carla Cayellas) figura como baixa</b>: no juega el grupo del miércoles 23. En equipos cadete femenino, <b>Llovet sustituye a Casanovas</b> junto a Hernan; en equipos sub-21 femenino juegan únicamente <b>Macià y Trallero</b>.</p>
+                </div>
+                <div class="box">
+                    <h2><span class="dot g"></span><span data-i18n="camp_reus_status2_title">Equipo infantil «A» confirmado</span></h2>
+                    <p><b>Ona Trallero, Agnès Llovet y Carla Cayellas</b> forman Falcons «A» de equipos infantil femenino, directo a cuartos el miércoles 23 a las 19:00, sin fase de grupos (semifinal posible jueves 24 a las 09:00 y final posible a las 10:30, mesa 9). En benjamí y prebenjamí no hay Falcons, ni equipo juvenil femenino.</p>
+                </div>
+            </div>
+
+            <div class="filters" id="filtros">
+                <div class="label" data-i18n="camp_reus_filter_label">Filtrar por jugador/a</div>
+                <div class="chips" id="playerChips"></div>
+                <div class="count" id="countLine" aria-live="polite"></div>
+            </div>
+
+            <section id="plantilla">
+                <div class="sec-head">
+                    <h2 data-i18n="camp_reus_roster_title">La plantilla</h2>
+                    <span class="sub" data-i18n="camp_reus_roster_sub">Toca un nombre para ver solo sus partidos</span>
+                </div>
+                <div class="roster" id="roster"></div>
+            </section>
+
+            <section id="seguros">
+                <div class="sec-head">
+                    <h2 data-i18n="camp_reus_seguros_title">Partidos seguros</h2>
+                    <span class="tag seguro" data-i18n="camp_reus_seguros_tag">Hora y mesa publicadas</span>
+                </div>
+                <div id="days"></div>
+                <div class="empty" id="emptySeguros" data-i18n="camp_reus_empty_seguros">Sin partidos seguros publicados para esta selección.</div>
+            </section>
+
+            <section id="condicionadas">
+                <div class="sec-head">
+                    <h2 data-i18n="camp_reus_cond_title">Eliminatorias posibles</h2>
+                    <span class="tag cond" data-i18n="camp_reus_cond_tag">Si se clasifican</span>
+                    <span class="sub" data-i18n="camp_reus_cond_sub">Rondas condicionadas a los resultados de grupos y cruces anteriores</span>
+                </div>
+                <div class="camp-grid" id="condGrid"></div>
+                <div class="empty" id="emptyCond" data-i18n="camp_reus_empty_cond">Sin eliminatorias condicionadas para esta selección.</div>
+            </section>
+
+            <div class="sources">
+                <h2 data-i18n="camp_reus_sources_title">Fuentes oficiales (fctt.cat)</h2>
+                <ul>
+                    <li><a href="https://fctt.cat/competicions/campionat-de-catalunya-de-joves-3-2/" target="_blank" rel="noopener">Ficha oficial del campeonato</a></li>
+                    <li><a href="https://fctt.cat/wp-content/uploads/2026/09/CCJoves2627_Inscripcions.pdf" target="_blank" rel="noopener">Inscripciones 2026/2027 (PDF)</a></li>
+                    <li><a href="https://fctt.cat/wp-content/uploads/2026/09/CCJoves2627_Sorteig.pdf" target="_blank" rel="noopener">Sorteos (PDF)</a></li>
+                    <li><a href="https://fctt.cat/wp-content/uploads/2026/09/CCJOVES2627_Calendaris_01_InDb_AleCadS21.pdf" target="_blank" rel="noopener">Calendarios individual y dobles aleví–cadete–sub-21 (PDF)</a></li>
+                    <li><a href="https://fctt.cat/wp-content/uploads/2026/09/CCJOVES2627_Calendaris_02_Eq_AleCadS21.pdf" target="_blank" rel="noopener">Calendarios de equipos aleví–cadete–sub-21 (PDF)</a></li>
+                    <li><a href="https://fctt.cat/wp-content/uploads/2026/09/CCJOVES2627_Calendaris_03_InDb_PreBenInfJuv.pdf" target="_blank" rel="noopener">Calendarios individual y dobles infantil–juvenil (PDF, actualizado 18/12/2026 09:20)</a></li>
+                    <li><a href="https://fctt.cat/wp-content/uploads/2026/09/CCJOVES2627_Calendaris_04_Eq_BenInfJuv.pdf" target="_blank" rel="noopener">Calendarios de equipos benjamí–infantil–juvenil (PDF, actualizado 17/12/2026 por la tarde)</a></li>
+                </ul>
+                <p class="note">Ona Trallero es baja en el individual cadete, por lo que esa prueba no aparece en el cuadro. Bajas de última hora: Aina Casanovas (individual cadete e infantil y dobles cadete con Zoe Hernan) y Falcons «B» de equipos infantil femenino (Trallero/Cayellas). El dobles infantil femenino se resorteó el 17–18/12: Trallero/Cayellas vs Judit/Aina Rocabert y Llovet ahora con Ariadna Arnau. La composición de Falcons «A» de equipos infantil (Trallero, Llovet y Cayellas) la confirmó Sergio el 18/12/2026. El club comunicó también ese día que Llovet sustituye a Casanovas en equipos cadete femenino (con Hernan) y que el equipo sub-21 femenino lo forman solo Macià y Trallero.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <h3 class="font-heading" style="display:flex; align-items:center; justify-content:center;"><img src="images/Logo.jpg" alt="AE Falcons" style="height:120px; width:auto; mix-blend-mode: screen; filter: brightness(1.1);"></h3>
+        <p class="text-gray" style="margin-top: 10px; font-size: 0.9rem;" data-i18n="footer_slogan">Formando campeones desde la base hasta la élite.</p>
+    </footer>
+
+    <!-- Core Scripts -->
+    <script src="js/public.js"></script>
+</body>
+</html>

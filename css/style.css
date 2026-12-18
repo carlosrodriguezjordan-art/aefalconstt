@@ -166,7 +166,7 @@ h1, h2, h3, h4, .font-heading {
 
 .nav-links .submenu {
   list-style: none;
-  padding: 15px 0 0;
+  padding: 8px 0 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -181,14 +181,16 @@ h1, h2, h3, h4, .font-heading {
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 1px;
-  opacity: 0.5;
+  opacity: 0.72;
   text-transform: none;
   display: block;
   padding: 5px 0;
 }
 
-.nav-links .submenu a:hover {
+.nav-links .submenu a:hover,
+.nav-links .submenu a.active {
   opacity: 1;
+  color: var(--color-primary);
 }
 
 .nav-links a {
@@ -2575,5 +2577,669 @@ a[data-i18n="nav_login"] {
     margin-left: auto;
     padding: 4px 0 0;
     border: none;
+  }
+}
+
+
+/* ==========================================
+   CAMPEONATOS — Campeonato de Cataluña (Reus 2026)
+   ========================================== */
+.camp-page-header {
+  padding-top: 145px;
+  padding-bottom: 34px;
+  text-align: center;
+  background: linear-gradient(to bottom, #111, var(--color-bg-dark));
+  border-bottom: 1px solid #222;
+}
+
+.camp-page-header .section-title {
+  margin-bottom: 14px;
+}
+
+.camp-page-subtitle {
+  max-width: 680px;
+  margin: 0 auto 24px;
+  font-size: 1rem;
+}
+
+.camp-subtabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.camp-subtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid #333;
+  color: #e0e0e0;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.camp-subtab:hover {
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.camp-subtab.active {
+  background: rgba(211, 47, 47, 0.16);
+  border-color: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(211, 47, 47, 0.24);
+}
+
+.camp-subtab-badge {
+  font-family: var(--font-main);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Contenedor encapsulado del cuadro de Reus 2026 */
+.campeonato-wrap {
+  --camp-bg: #eef2f5;
+  --camp-surface: #ffffff;
+  --camp-surface2: #e3ebf0;
+  --camp-ink: #12222e;
+  --camp-muted: #55707f;
+  --camp-line: #cfdde6;
+  --camp-navy: #0d3b54;
+  --camp-navy2: #082c40;
+  --camp-orange: #e85d04;
+  --camp-orange-soft: #fdeadd;
+  --camp-green: #14713c;
+  --camp-green-soft: #e0f2e6;
+  --camp-amber: #96660a;
+  --camp-amber-soft: #fbf0d3;
+  --camp-violet: #5b4a9e;
+  --camp-violet-soft: #e9e5f7;
+  --camp-nav-offset: 110px;
+  background: var(--camp-bg);
+  color: var(--camp-ink);
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.45;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  .campeonato-wrap {
+    --camp-bg: #0a161d;
+    --camp-surface: #12242f;
+    --camp-surface2: #1a303e;
+    --camp-ink: #e8f1f6;
+    --camp-muted: #9db6c4;
+    --camp-line: #274354;
+    --camp-navy: #0d3b54;
+    --camp-navy2: #061e2c;
+    --camp-orange: #ff7b2e;
+    --camp-orange-soft: #3d2412;
+    --camp-green: #5fce8d;
+    --camp-green-soft: #123324;
+    --camp-amber: #f0c35c;
+    --camp-amber-soft: #38300f;
+    --camp-violet: #b7a8ef;
+    --camp-violet-soft: #2a2347;
+  }
+}
+
+.campeonato-wrap h1,
+.campeonato-wrap h2,
+.campeonato-wrap h3 {
+  font-family: inherit;
+  text-transform: none;
+  margin-bottom: 0;
+}
+
+.campeonato-wrap .camp-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 16px 56px;
+}
+
+/* Hero interno */
+.campeonato-wrap .camp-hero {
+  background: linear-gradient(135deg, var(--camp-navy) 0%, var(--camp-navy2) 100%);
+  color: #fff;
+  margin: 0 -16px;
+  padding: 26px 20px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.campeonato-wrap .camp-hero::after {
+  content: "";
+  position: absolute;
+  right: -84px;
+  top: -84px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--camp-orange);
+  opacity: .9;
+}
+
+@media (max-width: 560px) {
+  .campeonato-wrap .camp-hero::after {
+    width: 150px;
+    height: 150px;
+    right: -72px;
+    top: -72px;
+  }
+}
+
+.campeonato-wrap .camp-hero::before {
+  content: "";
+  position: absolute;
+  right: 78px;
+  bottom: -86px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, .22);
+}
+
+.campeonato-wrap .camp-hero .kicker {
+  font-family: "Archivo Narrow", sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffb37e;
+  position: relative;
+  z-index: 1;
+}
+
+.campeonato-wrap .camp-hero h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(28px, 6vw, 44px);
+  line-height: 1.05;
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  color: #fff;
+}
+
+.campeonato-wrap .camp-hero p {
+  margin: 0;
+  color: #cfe2ec;
+  font-size: 15.5px;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+.campeonato-wrap .camp-hero .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.campeonato-wrap .camp-hero .meta span {
+  background: rgba(255, 255, 255, .13);
+  border: 1px solid rgba(255, 255, 255, .25);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* Estado */
+.campeonato-wrap .status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0 6px;
+}
+
+@media (max-width: 640px) {
+  .campeonato-wrap .status {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campeonato-wrap .status .box {
+  background: var(--camp-surface);
+  border: 1px solid var(--camp-line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.campeonato-wrap .status h2 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--camp-ink);
+}
+
+.campeonato-wrap .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.campeonato-wrap .dot.g {
+  background: var(--camp-green);
+}
+
+.campeonato-wrap .dot.a {
+  background: var(--camp-amber);
+}
+
+.campeonato-wrap .status p {
+  margin: 0;
+  color: var(--camp-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.campeonato-wrap .status p b {
+  color: var(--camp-ink);
+}
+
+/* Filtros sticky debajo de la navbar */
+.campeonato-wrap .filters {
+  position: sticky;
+  top: var(--camp-nav-offset, 110px);
+  z-index: 20;
+  background: var(--camp-bg);
+  padding: 14px 0 10px;
+  margin-top: 10px;
+  border-bottom: 1px solid var(--camp-line);
+}
+
+.campeonato-wrap .filters .label {
+  font-family: "Archivo Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--camp-muted);
+  margin-bottom: 8px;
+}
+
+.campeonato-wrap .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.campeonato-wrap .chip {
+  appearance: none;
+  border: 1.5px solid var(--camp-line);
+  background: var(--camp-surface);
+  color: var(--camp-ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.campeonato-wrap .chip:hover {
+  border-color: var(--camp-orange);
+}
+
+.campeonato-wrap .chip[aria-pressed="true"] {
+  background: var(--camp-orange);
+  border-color: var(--camp-orange);
+  color: #fff;
+}
+
+.campeonato-wrap .count {
+  margin-top: 10px;
+  font-size: 13.5px;
+  color: var(--camp-muted);
+}
+
+.campeonato-wrap .count strong {
+  color: var(--camp-ink);
+}
+
+/* Secciones */
+.campeonato-wrap section {
+  margin-top: 30px;
+  padding: 0;
+  scroll-margin-top: calc(var(--camp-nav-offset, 110px) + 150px);
+}
+
+.campeonato-wrap .sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.campeonato-wrap .sec-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--camp-ink);
+}
+
+.campeonato-wrap .sec-head .sub {
+  color: var(--camp-muted);
+  font-size: 14px;
+}
+
+.campeonato-wrap .tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.campeonato-wrap .tag.seguro {
+  background: var(--camp-green-soft);
+  color: var(--camp-green);
+}
+
+.campeonato-wrap .tag.cond {
+  background: var(--camp-amber-soft);
+  color: var(--camp-amber);
+}
+
+.campeonato-wrap .day {
+  background: var(--camp-surface);
+  border: 1px solid var(--camp-line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.campeonato-wrap .day-head {
+  background: var(--camp-navy);
+  color: #fff;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.campeonato-wrap .day-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.campeonato-wrap .day-head span {
+  color: #bcd6e4;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.campeonato-wrap .match {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 14px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--camp-line);
+  align-items: start;
+}
+
+.campeonato-wrap .match:first-of-type {
+  border-top: none;
+}
+
+@media (max-width: 560px) {
+  .campeonato-wrap .match {
+    grid-template-columns: 86px 1fr;
+    gap: 10px;
+    padding: 11px 14px;
+  }
+}
+
+.campeonato-wrap .when {
+  text-align: left;
+}
+
+.campeonato-wrap .when .time {
+  font-size: 19px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--camp-ink);
+}
+
+.campeonato-wrap .when .mesa {
+  display: inline-block;
+  margin-top: 4px;
+  background: var(--camp-orange-soft);
+  color: var(--camp-orange);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.campeonato-wrap .what .prueba {
+  font-family: "Archivo Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--camp-muted);
+}
+
+.campeonato-wrap .what .who {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 1px;
+  color: var(--camp-ink);
+}
+
+.campeonato-wrap .what .vs {
+  color: var(--camp-muted);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.campeonato-wrap .what .vs b {
+  color: var(--camp-ink);
+  font-weight: 600;
+}
+
+/* Tarjetas eliminatorias */
+.campeonato-wrap .camp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .campeonato-wrap .camp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campeonato-wrap .camp-card {
+  background: var(--camp-surface);
+  border: 1px solid var(--camp-line);
+  border-radius: 14px;
+  padding: 15px 17px;
+}
+
+.campeonato-wrap .camp-card h3 {
+  margin: 0 0 6px;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--camp-ink);
+}
+
+.campeonato-wrap .camp-card p {
+  margin: 0;
+  color: var(--camp-muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.campeonato-wrap .camp-card p b {
+  color: var(--camp-ink);
+}
+
+.campeonato-wrap .camp-card .when-line {
+  font-weight: 700;
+  color: var(--camp-amber);
+  font-size: 13.5px;
+  margin-bottom: 6px;
+}
+
+/* Plantilla */
+.campeonato-wrap .roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .campeonato-wrap .roster {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .campeonato-wrap .roster {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campeonato-wrap .player {
+  background: var(--camp-surface);
+  border: 1px solid var(--camp-line);
+  border-radius: 14px;
+  padding: 13px 15px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  width: 100%;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.campeonato-wrap .player:hover {
+  border-color: var(--camp-orange);
+}
+
+.campeonato-wrap .player .name {
+  font-weight: 800;
+  font-size: 15.5px;
+  line-height: 1.25;
+  color: var(--camp-ink);
+}
+
+.campeonato-wrap .player .cat {
+  font-family: "Archivo Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--camp-orange);
+  margin: 2px 0 5px;
+}
+
+.campeonato-wrap .player .events {
+  color: var(--camp-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.campeonato-wrap .empty {
+  display: none;
+  background: var(--camp-surface);
+  border: 1px dashed var(--camp-line);
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  color: var(--camp-muted);
+  font-size: 15px;
+  margin-top: 14px;
+}
+
+.campeonato-wrap .sources {
+  margin-top: 36px;
+  background: var(--camp-surface);
+  border: 1px solid var(--camp-line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.campeonato-wrap .sources h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--camp-ink);
+}
+
+.campeonato-wrap .sources ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--camp-muted);
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+
+.campeonato-wrap .sources a {
+  color: var(--camp-orange);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.campeonato-wrap .sources a:hover {
+  text-decoration: underline;
+}
+
+.campeonato-wrap .note {
+  color: var(--camp-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-top: 14px;
+}
+
+.campeonato-wrap [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .camp-page-header {
+    padding-top: 120px;
+    padding-bottom: 24px;
+  }
+
+  .campeonato-wrap {
+    --camp-nav-offset: 90px;
   }
 }
