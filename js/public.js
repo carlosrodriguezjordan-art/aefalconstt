@@ -134,13 +134,17 @@ const translations = {
         'camp_reus_desc': 'Campionat de Catalunya de Joves: partits, rivals i taules dels 13 jugadors i jugadores del club, segons els documents oficials de la Federació Catalana i els canvis comunicats pel club.',
         'camp_reus_meta_dates': '19–24 desembre 2026',
         'camp_reus_meta_venue': 'Pavelló Olímpic de Reus',
-        'camp_reus_meta_updated': 'Actualitzat el 18/12/2026 · canvis del club aplicats',
-        'camp_reus_status1_title': 'Canvis d’última hora (17–18/12)',
+        'camp_reus_meta_updated': 'Actualitzat el 19/12/2026 · auditoria completa contra Calendaris 01 (18/12 13:15), 02 (18/12 13:10), 03 (18/12 11:12) i 04 (18/12 11:13)',
+        'camp_reus_meta_live': 'Avui (matí «MATI»): directes a les taules 3, 4, 10 i 11',
+        'camp_reus_status1_title': 'Canvis d’última hora (17–19/12)',
         'camp_reus_status2_title': 'Equip infantil «A» confirmat',
         'camp_reus_filter_label': 'Filtrar per jugador/a',
         'camp_reus_all_club': 'Tot el club',
         'camp_reus_count_seguros': 'partits segurs',
         'camp_reus_count_cond': 'eliminatòries possibles',
+        'camp_reus_count_yt': 'a YouTube',
+        'camp_reus_count_yt_poss': 'possible a YouTube',
+        'camp_reus_no_play': 'No es juga',
         'camp_reus_roster_title': 'La plantilla',
         'camp_reus_roster_sub': 'Toca un nom per veure només els seus partits',
         'camp_reus_seguros_title': 'Partits segurs',
@@ -732,13 +736,17 @@ const translations = {
         'camp_reus_desc': 'Campionat de Catalunya de Joves: partidos, rivales y mesas de los 13 jugadores y jugadoras del club, según los documentos oficiales de la Federació Catalana y los cambios comunicados por el club.',
         'camp_reus_meta_dates': '19–24 diciembre 2026',
         'camp_reus_meta_venue': 'Pavelló Olímpic de Reus',
-        'camp_reus_meta_updated': 'Actualizado el 18/12/2026 · cambios del club aplicados',
-        'camp_reus_status1_title': 'Cambios de última hora (17–18/12)',
+        'camp_reus_meta_updated': 'Actualizado el 19/12/2026 · auditoría completa contra Calendaris 01 (18/12 13:15), 02 (18/12 13:10), 03 (18/12 11:12) y 04 (18/12 11:13)',
+        'camp_reus_meta_live': 'Hoy (mañana «MATI»): directos en mesas 3, 4, 10 y 11',
+        'camp_reus_status1_title': 'Cambios de última hora (17–19/12)',
         'camp_reus_status2_title': 'Equipo infantil «A» confirmado',
         'camp_reus_filter_label': 'Filtrar por jugador/a',
         'camp_reus_all_club': 'Todo el club',
         'camp_reus_count_seguros': 'partidos seguros',
         'camp_reus_count_cond': 'eliminatorias posibles',
+        'camp_reus_count_yt': 'en YouTube',
+        'camp_reus_count_yt_poss': 'posible en YouTube',
+        'camp_reus_no_play': 'No se juega',
         'camp_reus_roster_title': 'La plantilla',
         'camp_reus_roster_sub': 'Toca un nombre para ver solo sus partidos',
         'camp_reus_seguros_title': 'Partidos seguros',
@@ -1330,13 +1338,17 @@ const translations = {
         'camp_reus_desc': 'Catalonia Youth Championship: matches, opponents and tables for the club’s 13 players, according to official Catalan Federation documents and updates communicated by the club.',
         'camp_reus_meta_dates': '19–24 December 2026',
         'camp_reus_meta_venue': 'Pavelló Olímpic de Reus',
-        'camp_reus_meta_updated': 'Updated 18/12/2026 · club changes applied',
-        'camp_reus_status1_title': 'Last-minute changes (17–18/12)',
+        'camp_reus_meta_updated': 'Updated 19/12/2026 · full audit against Calendaris 01 (18/12 13:15), 02 (18/12 13:10), 03 (18/12 11:12) & 04 (18/12 11:13)',
+        'camp_reus_meta_live': 'Today (morning “MATI”): live streams on tables 3, 4, 10 & 11',
+        'camp_reus_status1_title': 'Last-minute changes (17–19/12)',
         'camp_reus_status2_title': 'U13 girls “A” team confirmed',
         'camp_reus_filter_label': 'Filter by player',
         'camp_reus_all_club': 'Whole club',
         'camp_reus_count_seguros': 'confirmed matches',
         'camp_reus_count_cond': 'possible knockout rounds',
+        'camp_reus_count_yt': 'on YouTube',
+        'camp_reus_count_yt_poss': 'possible on YouTube',
+        'camp_reus_no_play': 'Not played',
         'camp_reus_roster_title': 'The squad',
         'camp_reus_roster_sub': 'Tap a name to view only their matches',
         'camp_reus_seguros_title': 'Confirmed matches',
@@ -4525,56 +4537,60 @@ function initCampeonatoReus2026() {
 
     const PLAYERS = [
         { id: "delmoral", name: "Bruno Del Moral", short: "Del Moral", cat: "Aleví masc.", events: "Individual, dobles y equipos" },
-        { id: "balart", name: "Eric Balart", short: "Balart", cat: "Aleví masc.", events: "Individual, dobles y equipos" },
+        { id: "balart", name: "Eric Balart", short: "Balart", cat: "Aleví masc.", events: "Individual (grupo 10), dobles y equipos" },
         { id: "pascual", name: "Leandre Pascual", short: "Pascual", cat: "Cadete masc.", events: "Individual, dobles y equipos cadete; equipos juvenil" },
         { id: "ramirez", name: "Oscar Ramírez", short: "Ramírez", cat: "Infantil y cadete masc.", events: "Individual, dobles y equipos cadete; individual y dobles infantil; equipos juvenil" },
         { id: "soler", name: "Marcel Soler", short: "Soler", cat: "Infantil masc.", events: "Equipos cadete; individual, dobles y equipos infantil" },
         { id: "pages", name: "Arnau Pagès", short: "Pagès", cat: "Infantil masc.", events: "Equipos infantil" },
         { id: "casanovas", name: "Aina Casanovas", short: "Casanovas", cat: "Infantil y cadete fem.", events: "Baixa en individual cadete e infantil y en dobles cadete; sustituida por Llovet en equipos cadete" },
         { id: "llovet", name: "Agnès Llovet", short: "Llovet", cat: "Infantil y cadete fem.", events: "Individual, dobles y equipos cadete; individual infantil, dobles infantil con Ariadna Arnau y equipos infantil «A»" },
-        { id: "hernan", name: "Zoe Hernan", short: "Hernan", cat: "Cadete fem.", events: "Individual y equipos cadete con Llovet (dobles cadete, baixa de su pareja)" },
+        { id: "hernan", name: "Zoe Hernan", short: "Hernan", cat: "Cadete fem.", events: "Individual cadete (grupo 2) y equipos cadete (grupo 1) con Llovet; dobles cadete no se juega por la baixa de Casanovas" },
         { id: "trallero", name: "Ona Trallero", short: "Trallero", cat: "Infantil fem.", events: "Dobles cadete; equipos sub-21 con Macià; individual y dobles infantil; equipos infantil «A» con Llovet y Cayellas" },
         { id: "cayellas", name: "Carla Cayellas", short: "Cayellas", cat: "Infantil fem.", events: "Individual y dobles infantil; equipos infantil «A» con Trallero y Llovet" },
         { id: "prieto", name: "Arnau Prieto", short: "Prieto", cat: "Juvenil y sub-21 masc.", events: "Individual y dobles sub-21; individual, dobles y equipos juvenil" },
         { id: "macia", name: "Núria Macià", short: "Macià", cat: "Sub-21 fem.", events: "Equipos sub-21 con Trallero" }
     ];
 
-    /* [hora, mesa, prueba, falcons, rival, jugadores] */
+    /* [hora, mesa, prueba, falcons, rival, jugadores, estadoOpcional] */
     const DAYS = [
         {
             title: "Sábado 19 de diciembre",
             sub: "Individuales y dobles · aleví, cadete y sub-21",
             matches: [
                 ["09:00", "9", "Individual aleví masc.", "Del Moral", "Jan Amadoz (Lluïsos)", "delmoral"],
+                ["09:00", "12", "Individual aleví masc. · grupo 10 · arbitraje", "Balart (árbitro)", "Romeo Jurado vs Marc Adrià Siles", "balart", "arbitraje"],
                 ["09:00", "28", "Individual cadete masc.", "Ramírez", "Tomàs Massanas (CTT Barcelona)", "ramirez"],
-                ["09:25", "12", "Individual aleví masc.", "Balart", "Adrián Sequera (Santa Perpètua)", "balart"],
                 ["09:25", "20", "Individual cadete masc.", "Pascual", "Guillem Vergés (Vilablareix)", "pascual"],
                 ["09:50", "9", "Individual aleví masc.", "Del Moral", "Martí Casanelles (Sant Cugat)", "delmoral"],
-                ["09:50", "12", "Individual aleví masc.", "Balart", "Romeo Jurado (Igualada)", "balart"],
+                ["09:50", "12", "Individual aleví masc. · grupo 10", "Balart", "Romeo Jurado (CPP Igualada)", "balart"],
                 ["10:15", "20", "Individual cadete masc.", "Pascual", "Dylan Bertolín (L'Hospitalet)", "pascual"],
                 ["10:15", "28", "Individual cadete masc.", "Ramírez", "Iu Yuste (Badalona)", "ramirez"],
+                ["10:40", "12", "Individual aleví masc. · grupo 10", "Balart", "Adrián Sequera (CTT Santa Perpètua)", "balart"],
                 ["11:05", "9", "Individual aleví masc.", "Del Moral", "Nil Peregrí (Cambrils)", "delmoral"],
                 ["11:05", "20", "Individual cadete masc.", "Pascual", "Quim Barberà (CN Sabadell)", "pascual"],
-                ["11:30", "12", "Individual aleví masc.", "Balart", "Marc Adrià Siles (Esparreguera)", "balart"],
+                ["11:30", "12", "Individual aleví masc. · grupo 10", "Balart", "Marc Adrià Siles (CETT Esparreguera)", "balart"],
                 ["11:30", "28", "Individual cadete masc.", "Ramírez", "Axel Garrido (Els Joves)", "ramirez"],
                 ["11:55", "9", "Individual aleví masc.", "Del Moral", "Martí Collell (Girbau Vic)", "delmoral"],
-                ["12:20", "12", "Individual aleví masc.", "Balart", "Miquel Muñoz (Gimnàstic Tarragona)", "balart"],
+                ["11:55", "12", "Individual aleví masc. · grupo 10 · arbitraje", "Balart (árbitro)", "Romeo Jurado vs Adrián Sequera", "balart", "arbitraje"],
+                ["12:20", "12", "Individual aleví masc. · grupo 10", "Balart", "Miquel Muñoz (Club Gimnàstic)", "balart"],
                 ["12:20", "20", "Individual cadete masc.", "Pascual", "Yago Isern (Els 8)", "pascual"],
                 ["12:45", "28", "Individual cadete masc.", "Ramírez", "Adrià Benet (Borges)", "ramirez"],
                 ["13:10", "1", "Individual cadete fem.", "Llovet", "Jana Manresa (Ganxets)", "llovet"],
-                ["13:10", "6", "Individual cadete fem.", "Hernan", "Gala Martínez (Els Joves)", "hernan"],
+                ["13:10", "8", "Individual cadete fem. · grupo 2", "Hernan", "Laia Font (CTT Calella)", "hernan"],
                 ["13:10", "20", "Individual sub-21 masc.", "Prieto", "Pau Riudavets (CTT Barcelona)", "prieto"],
-                ["13:35", "6", "Individual cadete fem.", "Hernan", "Maria Martínez (Calella)", "hernan"],
                 ["13:35", "20", "Individual sub-21 masc.", "Prieto", "Pol Bonavila (Ateneu 1882)", "prieto"],
-                ["14:00", "6", "Individual cadete fem.", "Hernan", "Vika Sorribes (Esparreguera)", "hernan"],
+                ["14:00", "8", "Individual cadete fem. · grupo 2 · arbitraje", "Hernan (árbitra)", "Laia Font vs Karen Yang", "hernan", "arbitraje"],
                 ["14:00", "21", "Individual sub-21 masc.", "Prieto", "Joan Rivas (Ulldecona)", "prieto"],
                 ["14:25", "1", "Individual cadete fem.", "Llovet", "Mar Sierra (Borges)", "llovet"],
+                ["14:25", "8", "Individual cadete fem. · grupo 2", "Hernan", "Aina Araque (CTT Ganxets)", "hernan"],
                 ["14:25", "21", "Individual sub-21 masc.", "Prieto", "Pablo Lucas (Badalona)", "prieto"],
-                ["14:50", "5", "Individual cadete fem.", "Hernan", "Anna Monné (Borges)", "hernan"],
+                ["14:50", "8", "Individual cadete fem. · grupo 2 · arbitraje", "Hernan (árbitra)", "Laia Font vs Aina Araque", "hernan", "arbitraje"],
                 ["15:15", "1", "Individual cadete fem.", "Llovet", "Ariadna Arnau (Ripollet)", "llovet"],
-                ["16:10", "12", "Dobles cadete masc.", "Pascual / Ramírez", "Freitas / He (L'Hospitalet)", "pascual ramirez"],
+                ["15:15", "8", "Individual cadete fem. · grupo 2", "Hernan", "Karen Yang (CN Sabadell)", "hernan"],
+                ["16:10", "12", "Dobles cadete masc.", "Pascual / Ramírez", "Romeu Martí / Oriol Roger (Girbau Vic TT)", "pascual ramirez"],
                 ["17:40", "4", "Dobles aleví masc.", "Del Moral / Balart", "ganador de Glantz / Glantz (Esparreguera) o Villarroya / Cañada (Ripollet)", "delmoral balart"],
                 ["19:10", "6", "Dobles sub-21 masc.", "Prieto / Pau González (Vilablareix)", "Pous / Guinart (Els 8)", "prieto"],
+                ["19:10", "11", "Dobles cadete fem. · octavos · baixa — no se juega", "Hernan / Casanovas", "Nikolaewna / Araque (avanzan sin jugar)", "hernan casanovas", "baixa"],
                 ["20:10", "2", "Dobles cadete fem. · cuartos", "Trallero / Llovet", "Arnau / Barreda (Ripollet)", "trallero llovet"]
             ]
         },
@@ -4587,11 +4603,11 @@ function initCampeonatoReus2026() {
                 ["13:00", "1", "Equipos aleví masc.", "Del Moral / Balart", "Sosmatic Badalona", "delmoral balart"],
                 ["13:00", "24", "Equipos cadete masc.", "Soler / Pascual / Ramírez", "Girbau Vic TT", "soler pascual ramirez"],
                 ["14:15", "3", "Equipos aleví masc.", "Del Moral / Balart", "UE Sant Cugat B", "delmoral balart"],
-                ["14:15", "23", "Equipos cadete masc.", "Soler / Pascual / Ramírez", "Euroclima Badalona", "soler pascual ramirez"],
-                ["16:00", "4", "Equipos cadete fem.", "Hernan / Llovet", "Autoescola Tatchepol Ripollet", "hernan llovet"],
-                ["16:00", "3", "Equipos sub-21 fem.", "Macià / Trallero", "Girbau Vic TT", "macia trallero"],
+                ["14:15", "24", "Equipos cadete masc.", "Soler / Pascual / Ramírez", "Euroclima Badalona", "soler pascual ramirez"],
+                ["16:00", "4", "Equipos cadete fem. · grupo 1", "Hernan / Llovet", "Autoescola Tatchepol Ripollet", "hernan llovet"],
+                ["16:00", "3", "Equipos sub-21 fem. · baixa — no se juega", "Macià / Trallero", "Girbau Vic TT (baixa)", "macia trallero", "baixa"],
                 ["17:30", "2", "Equipos sub-21 fem.", "Macià / Trallero", "CTT Amics Terrassa", "macia trallero"],
-                ["19:00", "4", "Equipos cadete fem.", "Hernan / Llovet", "TT Cassà", "hernan llovet"],
+                ["19:00", "4", "Equipos cadete fem. · grupo 1", "Hernan / Llovet", "TT Cassà", "hernan llovet"],
                 ["19:00", "1", "Equipos sub-21 fem.", "Macià / Trallero", "Sosmatic Badalona", "macia trallero"]
             ]
         },
@@ -4633,7 +4649,7 @@ function initCampeonatoReus2026() {
                 ["12:45", "12", "Individual infantil fem. · grupo 5", "Trallero", "Mar Sierra", "trallero"],
                 ["16:00", "19", "Dobles juvenil masc. · octavos", "Prieto / Pablo Lucas", "ganadores del cruce previo de las 13:10", "prieto"],
                 ["16:30", "12", "Dobles infantil fem. · octavos", "Trallero / Cayellas", "Judit Rocabert / Aina Rocabert", "trallero cayellas"],
-                ["17:30", "26", "Dobles infantil fem. · cuartos", "Llovet / Ariadna Arnau", "por determinar (directas a cuartos)", "llovet"]
+                ["17:30", "26", "Dobles infantil fem. · cuartos", "Llovet / Ariadna Arnau", "ganadoras de Benet / Nikolaewna o Riba / Tarrago (directas a cuartos)", "llovet"]
             ]
         },
         {
@@ -4655,94 +4671,120 @@ function initCampeonatoReus2026() {
         {
             when: "Sábado 19, tarde · 16:40–20:40",
             title: "Eliminatorias individuales",
-            body: "Previas, dieciseisavos, octavos y cuartos según la categoría, para quienes pasen de grupo: <b>Del Moral, Balart, Pascual, Ramírez, Llovet, Hernan y Prieto</b>.",
+            yt: "Posible YouTube según la mesa que toque",
+            body: "Previas, dieciseisavos, octavos y cuartos según la categoría, para quienes pasen de grupo: <b>Del Moral, Balart, Pascual, Ramírez, Llovet, Hernan y Prieto</b>. En el grupo 2 cadete femenino de <b>Hernan</b> (hoy sábado, mesa 8) se clasifican las dos primeras.",
             players: "delmoral balart pascual ramirez llovet hernan prieto"
         },
         {
             when: "Domingo 20 · 09:30 y 10:30",
             title: "Semifinales y finales individuales",
+            yt: "Posible YouTube según la mesa que toque",
             body: "Semifinales a las 09:30 y finales a las 10:30 en aleví, cadete y sub-21, si los Falcons llegan hasta ahí.",
             players: "delmoral balart pascual ramirez llovet hernan prieto"
         },
         {
             when: "Sábado 19, tarde/noche · domingo 20, 09:00 y 10:00",
             title: "Rondas de dobles",
-            body: "Rondas siguientes de dobles el sábado por la tarde y la noche; semifinales el domingo a las 09:00 y finales a las 10:00. En dobles cadete femenino, si <b>Trallero / Llovet</b> ganan los cuartos del sábado (20:10, mesa 2, vs Arnau/Barreda), la posible final es el <b>domingo 20 a las 10:00 en la mesa 11</b>.",
-            players: "delmoral balart pascual ramirez hernan trallero llovet prieto"
+            yt: "YouTube si llegan a la final de dobles cadete femenino: domingo 20 a las 10:00, mesa 11; la semifinal posible es en la mesa 9, sin cámara. El resto de rondas, según la mesa que toque",
+            body: "Rondas siguientes de dobles el sábado por la tarde y la noche; semifinales el domingo a las 09:00 y finales a las 10:00. En dobles cadete femenino, si <b>Trallero / Llovet</b> ganan los cuartos del sábado (20:10, mesa 2, vs Arnau/Barreda), la semifinal posible es el <b>domingo 20 a las 09:00 en la mesa 9</b> y la final posible el <b>domingo 20 a las 10:00 en la mesa 11</b>. El dobles cadete femenino <b>Hernan / Casanovas no se juega</b> por la baixa de Casanovas: Nikolaewna/Araque avanzan sin jugar (octavos hoy sábado a las 19:10, mesa 11).",
+            players: "delmoral balart pascual ramirez trallero llovet prieto"
         },
         {
             when: "Domingo 20, 17:30 y 19:00 · lunes 21, 09:00, 10:30 y 12:00",
             title: "Eliminatorias de equipos aleví y cadete masc.",
-            body: "Cruces de equipos aleví (<b>Del Moral / Balart</b>) y cadete masculino (<b>Soler / Pascual / Ramírez</b>) según la clasificación del grupo.",
+            yt: "YouTube si llegan a las finales: lunes 21 a las 12:00, mesa 11 (aleví) y mesa 10 (cadete masculino), ambas con cámara",
+            body: "Cruces de equipos aleví (<b>Del Moral / Balart</b>) y cadete masculino (<b>Soler / Pascual / Ramírez</b>) según la clasificación del grupo. Las finales posibles son el <b>lunes 21 a las 12:00</b>: la aleví en la <b>mesa 11</b> y la cadete masculina en la <b>mesa 10</b>, ambas con cámara.",
             players: "delmoral balart soler pascual ramirez"
         },
         {
             when: "Lunes 21 · 10:30 y 12:00",
             title: "Semifinal y final de equipos cadete fem.",
-            body: "Si <b>Hernan / Llovet</b> pasan de grupo: semifinal el lunes a las 10:30 y final a las 12:00.",
+            yt: "YouTube si llegan a la final: lunes 21 a las 12:00, mesa 3; la semifinal, si toca la mesa 3",
+            body: "<b>Hernan / Llovet</b> juegan el grupo 1 el domingo en la mesa 4 (con cámara), y se clasifican los dos primeros. Si pasan: semifinal el lunes a las <b>10:30 (mesa 2 o 3)</b> y final a las <b>12:00 en la mesa 3</b>.",
             players: "hernan llovet"
         },
         {
             when: "Martes 22 · desde las 09:50",
             title: "Eliminatorias individual infantil masc.",
+            yt: "YouTube si llegan a la final: martes 22 a las 20:45, mesa 3",
             body: "Se clasifican los dos primeros de cada grupo. Si <b>Soler</b> o <b>Ramírez</b> pasan: previas el martes desde las 09:50, octavos a las 16:30/17:00, cuartos a las 18:00, semifinal a las 19:00 y final a las 20:45 en la mesa 3.",
             players: "soler ramirez"
         },
         {
             when: "Martes 22 · desde las 11:05",
             title: "Rondas de dobles infantil masc.",
+            yt: "YouTube si llegan a la final: martes 22 a las 20:15, mesa 10",
             body: "Si <b>Soler / Ramírez</b> ganan su primer partido (09:25, mesa 22): siguiente ronda a las 11:05 en la mesa 28, y después a las 12:45, 16:00 y 17:30, semifinal a las 19:00 y final a las 20:15 en la mesa 10.",
             players: "soler ramirez"
         },
         {
             when: "Martes 22 · desde las 17:00",
             title: "Eliminatorias individual infantil fem.",
+            yt: "YouTube si llegan a la final: martes 22 a las 20:45, mesa 4",
             body: "Se clasifican las dos primeras de cada grupo: octavos a las 17:00, cuartos a las 18:30, semifinal a las 19:30 y final a las 20:45 en la mesa 4. <b>Llovet, Cayellas y Trallero</b> necesitan pasar de grupo. <b>Casanovas es baixa</b> en esta prueba.",
             players: "llovet cayellas trallero"
         },
         {
             when: "Martes 22 · desde las 17:30",
             title: "Rondas de dobles infantil fem. Trallero / Cayellas",
-            body: "Tras el resorteo, si <b>Trallero / Cayellas</b> ganan los octavos (16:30, mesa 12, vs Judit Rocabert / Aina Rocabert): cuartos a las 17:30 en la mesa 27 contra Sitjà/Abel, y después semifinal a las 19:00 y final a las 20:15.",
+            yt: "YouTube si llegan a la final: martes 22 a las 20:15, mesa 3; la semifinal posible es en la mesa 12, sin cámara",
+            body: "Tras el resorteo, si <b>Trallero / Cayellas</b> ganan los octavos (16:30, mesa 12, vs Judit Rocabert / Aina Rocabert): cuartos a las 17:30 en la mesa 27 contra Sitjà/Abel, semifinal posible a las <b>19:00 en la mesa 12</b> (sin cámara) y final posible a las <b>20:15 en la mesa 3</b> (YouTube si llegan).",
             players: "trallero cayellas"
         },
         {
             when: "Martes 22 · 19:00 y 20:15",
             title: "Semifinal y final de dobles infantil fem. Llovet / Arnau",
-            body: "<b>Llovet</b> juega ahora con <b>Ariadna Arnau</b>, directas a cuartos (17:30, mesa 26). Si ganan: semifinal a las 19:00 y final a las 20:15.",
+            yt: "YouTube si llegan: semifinal posible martes 22 a las 19:00, mesa 11, y final posible a las 20:15, mesa 3",
+            body: "<b>Llovet</b> juega ahora con <b>Ariadna Arnau</b>, directas a cuartos el martes a las <b>17:30 en la mesa 26</b>, contra las ganadoras de <b>Benet / Nikolaewna</b> o <b>Riba / Tarrago</b>. Si ganan: semifinal posible a las <b>19:00 en la mesa 11</b> y final posible a las <b>20:15 en la mesa 3</b>, ambas por YouTube si llegan.",
             players: "llovet"
         },
         {
             when: "Martes 22 · desde las 09:25",
             title: "Eliminatorias individual juvenil masc.",
-            body: "Si <b>Prieto</b> pasa de grupo: previas el martes a las 09:25, dieciseisavos a las 12:20, octavos a las 17:30, cuartos a las 18:30 y semifinal a las 19:30.",
+            yt: "Posible YouTube según la mesa que toque; la final posible es en la mesa 5, sin cámara",
+            body: "Si <b>Prieto</b> pasa de grupo: previas el martes a las 09:25, dieciseisavos a las 12:20, octavos a las 17:30, cuartos a las 18:30, semifinal a las 19:30 y final posible el <b>martes 22 a las 20:45 en la mesa 5</b>.",
             players: "prieto"
         },
         {
             when: "Martes 22 · desde las 18:00",
             title: "Rondas de dobles juvenil masc. Prieto / Lucas",
+            yt: "YouTube si avanzan: cuartos el martes 22 a las 18:00, mesa 3, y final a las 20:15, mesa 4",
             body: "Si <b>Prieto / Pablo Lucas</b> ganan los octavos (16:00, mesa 19): cuartos a las 18:00 en la mesa 3, semifinal a las 19:00 en la mesa 26 y final a las 20:15 en la mesa 4.",
             players: "prieto"
         },
         {
             when: "Jueves 24 · 09:00 y 10:30",
             title: "Semifinal y final de equipos infantil fem. A",
+            yt: "Posible YouTube en la semifinal según la mesa que toque; la final es en la mesa 9, sin cámara",
             body: "Falcons SBD – Smatsa «A» (<b>Trallero / Llovet / Cayellas</b>, composición confirmada) ya está en cuartos (miércoles 19:00, partido fijo, sin fase de grupos). Si gana los cuartos: semifinal el jueves a las 09:00 y final a las 10:30 en la mesa 9. Falcons «B» figura como <b>baixa</b> y no juega el grupo del miércoles.",
             players: "trallero llovet cayellas"
         },
         {
             when: "Miércoles 23, tarde · jueves 24, 09:00 y 10:30",
             title: "Eliminatorias de equipos infantil masc.",
+            yt: "YouTube si llegan a la final: jueves 24 a las 10:30, mesa 4",
             body: "Se clasifican los dos primeros del grupo G07. Si <b>Soler / Pagès</b> pasan: eliminatorias el miércoles por la tarde (rondas a las 16:00, 17:30 y 19:00 según la posición y la ronda, cuadro aún sin nombres), semifinal el jueves a las 09:00 (mesa 5/6) y final a las 10:30 en la mesa 4.",
             players: "soler pages"
         },
         {
             when: "Miércoles 23, tarde · jueves 24, 09:00 y 10:30",
             title: "Eliminatorias de equipos juvenil masc.",
+            yt: "YouTube si llegan a la final: jueves 24 a las 10:30, mesa 11; la semifinal, si toca la mesa 11",
             body: "Se clasifican los dos primeros del grupo G01. Si <b>Prieto / Pascual / Ramírez</b> pasan: eliminatorias el miércoles (16:00 y 17:30/19:00 según la posición, cuadro aún sin nombres), semifinal el jueves a las 09:00 (mesa 11/12) y final a las 10:30 en la mesa 11.",
             players: "prieto pascual ramirez"
         }
     ];
+
+    const PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>';
+    const CAM_TABLES = { "3": 1, "4": 1, "10": 1, "11": 1 };
+    /* Enlaces YouTube sábado 19/12/2026, solo sesión de mañana «MATI» (canal FCTT).
+       Los de la tarde aún no están publicados: no reutilizar estos para la tarde. */
+    const YT_SAT_MORNING = {
+        "3": "https://www.youtube.com/watch?v=iJOcf7MQCvI",
+        "4": "https://www.youtube.com/watch?v=3TUrNzdgTAA",
+        "10": "https://www.youtube.com/watch?v=wXylFOYFNhU",
+        "11": "https://www.youtube.com/watch?v=vtqibIsaRtg"
+    };
 
     function esc(s) {
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -4804,16 +4846,36 @@ function initCampeonatoReus2026() {
     // Partidos seguros
     daysEl.innerHTML = '';
     const tableWord = t('camp_reus_table_word');
-    DAYS.forEach(day => {
+    const noPlayWord = t('camp_reus_no_play');
+    DAYS.forEach((day, dayIdx) => {
         const sec = document.createElement('div');
         sec.className = 'day';
         let html = `<div class="day-head"><h3>${esc(day.title)}</h3><span>${esc(day.sub)}</span></div>`;
         day.matches.forEach(m => {
-            html += `<div class="match" data-players="${esc(m[5])}">`
-                + `<div class="when"><div class="time">${esc(m[0])}</div><span class="mesa" data-mesa-num="${esc(m[1])}">${esc(tableWord)} ${esc(m[1])}</span></div>`
+            const isBaixa = m[6] === 'baixa';
+            const isArbitraje = m[6] === 'arbitraje';
+            const mesas = String(m[1]).split('/');
+            const camCount = mesas.filter(tb => CAM_TABLES[tb]).length;
+            const ytKind = (!isBaixa && camCount === mesas.length) ? '1'
+                : (!isBaixa && camCount > 0) ? 'possible' : '';
+            const isSatMorning = dayIdx === 0 && parseInt(m[0], 10) < 16;
+            const isSatAfternoon = dayIdx === 0 && parseInt(m[0], 10) >= 16;
+            let ytBadge = '';
+            if (ytKind === '1' && isSatMorning && YT_SAT_MORNING[m[1]]) {
+                ytBadge = `<a class="yt-badge" href="${YT_SAT_MORNING[m[1]]}" target="_blank" rel="noopener" title="Ver en YouTube: mesa ${esc(m[1])}, sesión de mañana «MATI» del sábado 19">${PLAY_SVG}YouTube · mañana</a>`;
+            } else if (ytKind === '1' && isSatAfternoon) {
+                ytBadge = `<span class="yt-badge pending" title="Mesa con cámara: enlace de YouTube de la tarde aún sin publicar">${PLAY_SVG}YouTube tarde: pendiente</span>`;
+            } else if (ytKind === '1') {
+                ytBadge = `<span class="yt-badge" title="Retransmitido por YouTube: mesa con cámara">${PLAY_SVG}YouTube</span>`;
+            } else if (ytKind === 'possible') {
+                ytBadge = `<span class="yt-badge possible" title="Posible retransmisión por YouTube según la mesa que toque">${PLAY_SVG}Posible YouTube</span>`;
+            }
+            const mesaLabel = isBaixa ? `${noPlayWord} · ${tableWord} ${m[1]}` : `${tableWord} ${m[1]}`;
+            html += `<div class="match${isBaixa ? ' baixa' : ''}${isArbitraje ? ' arbitraje' : ''}" data-players="${esc(m[5])}"${isBaixa ? ' data-baixa="1"' : ''}${isArbitraje ? ' data-arbitraje="1"' : ''}${ytKind ? ` data-yt="${ytKind}"` : ''}>`
+                + `<div class="when"><div class="time">${esc(m[0])}</div><span class="mesa" data-mesa-num="${esc(m[1])}"${isBaixa ? ' data-baixa-mesa="1"' : ''}>${esc(mesaLabel)}</span>${ytBadge ? `<br>${ytBadge}` : ''}</div>`
                 + `<div class="what"><div class="prueba">${esc(m[2])}</div>`
                 + `<div class="who">${esc(m[3])}</div>`
-                + `<div class="vs">vs <b>${esc(m[4])}</b></div></div></div>`;
+                + `<div class="vs">${isArbitraje ? '' : 'vs '}<b>${esc(m[4])}</b></div></div></div>`;
         });
         sec.innerHTML = html;
         daysEl.appendChild(sec);
@@ -4826,6 +4888,7 @@ function initCampeonatoReus2026() {
         d.className = 'camp-card cond-card';
         d.dataset.players = it.players;
         d.innerHTML = `<div class="when-line">${esc(it.when)}</div>`
+            + (it.yt ? `<div class="yt-line${it.yt.indexOf('Posible') === 0 ? ' possible' : ''}">${PLAY_SVG}<span>${esc(it.yt)}</span></div>` : '')
             + `<h3>${esc(it.title)}</h3><p>${it.body}</p>`;
         condGridEl.appendChild(d);
     });
@@ -4839,6 +4902,8 @@ function initCampeonatoReus2026() {
 
     function applyFilter() {
         let nSeg = 0;
+        let nYT = 0;
+        let nYTPoss = 0;
         daysEl.querySelectorAll('.day').forEach(day => {
             let visible = 0;
             day.querySelectorAll('.match').forEach(m => {
@@ -4846,7 +4911,9 @@ function initCampeonatoReus2026() {
                 m.hidden = !show;
                 if (show) {
                     visible++;
-                    nSeg++;
+                    if (!m.dataset.baixa && !m.dataset.arbitraje) nSeg++;
+                    if (m.dataset.yt === '1') nYT++;
+                    if (m.dataset.yt === 'possible') nYTPoss++;
                 }
             });
             day.hidden = visible === 0;
@@ -4864,7 +4931,9 @@ function initCampeonatoReus2026() {
 
         const playerObj = PLAYERS.find(p => p.id === current);
         const who = current === 'all' ? t('camp_reus_all_club') : (playerObj ? playerObj.name : '');
-        countLineEl.innerHTML = `<strong>${esc(who)}</strong> · ${nSeg} ${esc(t('camp_reus_count_seguros'))} · ${nCond} ${esc(t('camp_reus_count_cond'))}`;
+        countLineEl.innerHTML = `<strong>${esc(who)}</strong> · ${nSeg} ${esc(t('camp_reus_count_seguros'))} · ${nCond} ${esc(t('camp_reus_count_cond'))}`
+            + (nYT ? ` · ${nYT} ${esc(t('camp_reus_count_yt'))}` : '')
+            + (nYTPoss ? ` · ${nYTPoss} ${esc(t('camp_reus_count_yt_poss'))}` : '');
     }
 
     function setFilter(id) {
@@ -4885,8 +4954,10 @@ function initCampeonatoReus2026() {
     window.__refreshCampeonatoReus = function () {
         allChip.textContent = t('camp_reus_all_club');
         const tw = t('camp_reus_table_word');
+        const np = t('camp_reus_no_play');
         daysEl.querySelectorAll('.mesa[data-mesa-num]').forEach(el => {
-            el.textContent = `${tw} ${el.getAttribute('data-mesa-num')}`;
+            const num = el.getAttribute('data-mesa-num');
+            el.textContent = el.hasAttribute('data-baixa-mesa') ? `${np} · ${tw} ${num}` : `${tw} ${num}`;
         });
         applyFilter();
         syncStickyOffsets();

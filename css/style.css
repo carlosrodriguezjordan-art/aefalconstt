@@ -3136,6 +3136,225 @@ a[data-i18n="nav_login"] {
   font-weight: 600;
 }
 
+.campeonato-wrap .match.arbitraje {
+  opacity: 0.78;
+}
+
+.campeonato-wrap .match.arbitraje .who {
+  color: var(--camp-muted);
+  font-weight: 600;
+}
+
+.campeonato-wrap .match.baixa {
+  opacity: 0.68;
+}
+
+.campeonato-wrap .match.baixa .time,
+.campeonato-wrap .match.baixa .vs b {
+  text-decoration: line-through;
+}
+
+.campeonato-wrap .match.baixa .mesa {
+  background: var(--camp-amber-soft);
+  color: var(--camp-amber);
+  border: 1px solid rgba(255, 183, 77, 0.35);
+}
+
+/* YouTube / mesas con cámara */
+.campeonato-wrap .yt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  background: var(--camp-accent);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.campeonato-wrap a.yt-badge:hover {
+  background: #b71c1c;
+  text-decoration: underline;
+}
+
+.campeonato-wrap .yt-badge svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+  flex: none;
+}
+
+.campeonato-wrap .yt-badge.possible,
+.campeonato-wrap .yt-badge.pending {
+  background: var(--camp-accent-soft);
+  color: var(--camp-accent-light);
+  border: 1px solid rgba(211, 47, 47, 0.5);
+}
+
+.campeonato-wrap .live {
+  background: var(--camp-surface);
+  border: 1.5px solid var(--camp-accent);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 14px;
+}
+
+.campeonato-wrap .live .live-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.campeonato-wrap .live h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--camp-ink);
+}
+
+.campeonato-wrap .live .tag.live-tag {
+  background: var(--camp-accent);
+  color: #fff;
+}
+
+.campeonato-wrap .live p {
+  margin: 9px 0 0;
+  color: var(--camp-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.campeonato-wrap .live p b {
+  color: var(--camp-ink);
+}
+
+.campeonato-wrap .live-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 13px;
+}
+
+@media (max-width: 560px) {
+  .campeonato-wrap .live-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.campeonato-wrap .live-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--camp-accent);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+  min-height: 52px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.campeonato-wrap .live-card:hover {
+  background: #b71c1c;
+  text-decoration: underline;
+  transform: translateY(-1px);
+}
+
+.campeonato-wrap .live-card svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex: none;
+}
+
+.campeonato-wrap .live-card small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.campeonato-wrap .yt-note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--camp-surface);
+  border: 1px solid var(--camp-line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.campeonato-wrap .yt-note .yt-icon {
+  flex: none;
+  width: 40px;
+  height: 29px;
+  border-radius: 6px;
+  background: var(--camp-accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.campeonato-wrap .yt-note .yt-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.campeonato-wrap .yt-note p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--camp-muted);
+}
+
+.campeonato-wrap .yt-note p b {
+  color: var(--camp-ink);
+}
+
+.campeonato-wrap .yt-line {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  background: var(--camp-accent);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 7px 10px;
+  border-radius: 8px;
+  margin-bottom: 9px;
+}
+
+.campeonato-wrap .yt-line svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  flex: none;
+  margin-top: 2px;
+}
+
+.campeonato-wrap .yt-line.possible {
+  background: var(--camp-accent-soft);
+  color: var(--camp-accent-light);
+  border: 1px solid rgba(211, 47, 47, 0.45);
+}
+
 /* Tarjetas eliminatorias */
 .campeonato-wrap .camp-grid {
   display: grid;
